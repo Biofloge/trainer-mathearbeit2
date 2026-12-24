@@ -3,426 +3,408 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mathe-Trainer 8a · 2. Klassenarbeit</title>
+  <title>Mathe-Mission 8a – Neue Wege 8</title>
   <style>
-    /* ===== DESIGN TOKENS & THEME ===== */
+    /* ===== DESIGN TOKENS (LIGHT & DARK) ===== */
     :root {
-      --bg: #F6F5F1;
-      --surface: #FFFFFF;
-      --surface-alt: #EFEDE6;
-      --border: #E2DFD7;
-      --text: #1F2933;
-      --text-muted: #5C6773;
-      --accent: #2A6F68;
-      --accent-hover: #215953;
-      --accent-soft: #E6F2F0;
-      --ochre: #C88A2E;
-      --ochre-bg: #FDF6E7;
-      --ochre-border: #EBD3A5;
-      --error: #B84A3E;
-      --error-bg: #FBECEB;
-      --error-border: #E6BCB7;
-      --success: #2E7D4F;
-      --success-bg: #EAF5EE;
-      --success-border: #B7DEC5;
-      --shadow: 0 2px 10px rgba(31, 41, 51, 0.05);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --nav-h: 64px;
-      --header-h: 58px;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --border: #d5dce4;
+      --text: #14202e;
+      --muted: #526173;
+      --accent: #0f766e;
+      --accent-2: #115e59;
+      --accent-soft: #e6f4f2;
+      --blue: #1d4ed8;
+      --blue-soft: #e8f0fe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --amber-border: #f59e0b;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --red-border: #f87171;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --green-border: #4ade80;
+      --shadow: 0 2px 10px rgba(20, 32, 46, 0.06);
+      --r: 14px;
+      --r-sm: 10px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --nav-h: 64px;
     }
 
     body.dark {
-      --bg: #151A1E;
-      --surface: #1E252B;
-      --surface-alt: #273038;
-      --border: #333E47;
-      --text: #F0F4F8;
-      --text-muted: #9AA5B1;
-      --accent: #4AA69D;
-      --accent-hover: #5DB9B0;
-      --accent-soft: #1B3331;
-      --ochre: #E0A84E;
-      --ochre-bg: #2E2517;
-      --ochre-border: #594422;
-      --error: #E07A6E;
-      --error-bg: #311E1C;
-      --error-border: #5C312D;
-      --success: #56B87E;
-      --success-bg: #192E22;
-      --success-border: #2C543D;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --bg: #0f1720;
+      --surface: #18222f;
+      --surface-2: #223041;
+      --border: #314256;
+      --text: #ecf2f8;
+      --muted: #9eb0c4;
+      --accent: #2dd4bf;
+      --accent-2: #14b8a6;
+      --accent-soft: #103230;
+      --blue: #60a5fa;
+      --blue-soft: #172b46;
+      --amber: #fbbf24;
+      --amber-soft: #362811;
+      --amber-border: #b45309;
+      --red: #f87171;
+      --red-soft: #3a1919;
+      --red-border: #b91c1c;
+      --green: #4ade80;
+      --green-soft: #123120;
+      --green-border: #15803d;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
-      font-family: var(--font);
-      font-size: 15px; line-height: 1.5;
-      overflow-x: hidden;
-      min-height: 100vh;
+      font-family: var(--font); font-size: 15px; line-height: 1.48;
+      min-height: 100vh; overflow-x: hidden;
     }
 
-    /* ===== LAYOUT ===== */
-    .app-header {
+    /* ===== TOP HEADER & DESKTOP NAV ===== */
+    .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      height: var(--header-h);
-      display: flex; align-items: center; justify-content: center;
-      padding: 0 14px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
     }
-    .header-inner {
-      width: 100%; max-width: 920px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .topbar-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand {
-      display: flex; flex-direction: column;
-    }
-    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
-    .brand-sub { font-size: 11px; color: var(--text-muted); }
-    .header-badges { display: flex; align-items: center; gap: 6px; }
-    .badge {
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px 9px; border-radius: 999px;
-      background: var(--surface-alt); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
     }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
     .icon-btn {
-      min-width: 40px; min-height: 40px;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-alt); color: var(--text);
+      min-width: 44px; min-height: 44px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); cursor: pointer; font-size: 17px;
       display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 16px;
-    }
-    .icon-btn:active { transform: scale(0.96); }
-
-    .app-main {
-      width: 100%; max-width: 920px;
-      margin: 0 auto;
-      padding: 14px 14px calc(var(--nav-h) + 28px);
     }
 
-    /* ===== BOTTOM NAV ===== */
+    .desktop-nav { display: none; gap: 6px; }
+    .desktop-nav button {
+      min-height: 40px; padding: 0 13px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .desktop-nav button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    @media (min-width: 760px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      .main { padding-bottom: 32px !important; }
+    }
+
+    /* ===== MOBILE BOTTOM NAV ===== */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      height: var(--nav-h);
-      background: var(--surface);
+      height: var(--nav-h); background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex; justify-content: center;
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .nav-inner {
-      width: 100%; max-width: 920px;
-      display: grid; grid-template-columns: repeat(5, 1fr);
+    .bnav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 11px; font-weight: 700; cursor: pointer; min-height: 44px; padding: 4px 2px;
     }
-    .nav-item {
-      border: none; background: transparent; color: var(--text-muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-size: 11px; font-weight: 600; cursor: pointer;
-      min-height: 44px; padding: 6px 2px;
-      transition: color 0.15s;
-    }
-    .nav-item svg { width: 22px; height: 22px; stroke-width: 1.8; }
-    .nav-item.active { color: var(--accent); }
-    .nav-item.active svg { stroke-width: 2.3; }
+    .bnav-btn.active { color: var(--accent); }
+    .bnav-ico { font-size: 18px; line-height: 1; }
 
-    /* ===== CARDS & TYPOGRAPHY ===== */
+    /* ===== MAIN CONTAINER & CARDS ===== */
+    .main {
+      max-width: 980px; margin: 0 auto;
+      padding: 14px 12px calc(var(--nav-h) + 28px);
+    }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 15px; box-shadow: var(--shadow);
+      margin-bottom: 12px;
     }
-    .card-title {
-      font-size: 16px; font-weight: 700; margin: 0 0 6px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 8px;
     }
-    .muted { color: var(--text-muted); font-size: 13px; }
+    h1, h2, h3, h4 { margin: 0; }
+    h2 { font-size: 18px; font-weight: 800; }
+    h3 { font-size: 15px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
     .small { font-size: 12px; }
     .mono { font-family: var(--mono); }
 
-    .callout {
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      margin: 10px 0;
-      font-size: 13.5px;
-      border: 1px solid var(--ochre-border);
-      background: var(--ochre-bg);
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
-    .callout-title { font-weight: 700; color: var(--ochre); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-    .callout-error { border-color: var(--error-border); background: var(--error-bg); }
-    .callout-error .callout-title { color: var(--error); }
-    .callout-success { border-color: var(--success-border); background: var(--success-bg); }
-    .callout-success .callout-title { color: var(--success); }
 
-    /* ===== BUTTONS & CHIPS ===== */
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 12px; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff; border-radius: var(--r); padding: 16px;
+      margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .hero-days { font-size: 28px; font-weight: 800; line-height: 1.1; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ===== BUTTONS ===== */
     .btn {
-      min-height: 44px; padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface); color: var(--text);
-      font-family: inherit; font-size: 14px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      min-height: 44px; padding: 10px 14px; border-radius: var(--r-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-ochre { background: var(--ochre-bg); color: var(--ochre); border-color: var(--ochre-border); }
-    .btn-error { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
-    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    body.dark .btn-primary { color: #0b1615; }
+    .btn-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .btn-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .btn-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .btn-white { background: #fff; color: #0f766e; border-color: #fff; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
 
-    .subtabs {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
-      scrollbar-width: none;
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     }
-    .subtabs::-webkit-scrollbar { display: none; }
-    .subtab {
-      min-height: 40px; padding: 8px 13px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
-      font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
-    }
-    .subtab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .b-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .b-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .chip {
-      min-height: 36px; padding: 6px 11px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    /* ===== CALLOUTS ===== */
+    .callout {
+      border-radius: var(--r-sm); padding: 12px; margin: 10px 0;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 13.5px;
     }
-    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .c-ok { background: var(--green-soft); border-color: var(--green-border); }
+    .c-err { background: var(--red-soft); border-color: var(--red-border); }
+    .c-warn { background: var(--amber-soft); border-color: var(--amber-border); }
+    .c-info { background: var(--blue-soft); border-color: var(--blue); }
+    .c-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
 
-    .tag {
-      display: inline-block; padding: 2px 7px; border-radius: 6px;
-      background: var(--surface-alt); color: var(--text-muted);
-      font-size: 11px; font-weight: 600;
+    /* ===== SMILEY MATRIX ===== */
+    .comp-row {
+      border-top: 1px solid var(--border); padding: 11px 0;
+      display: flex; flex-direction: column; gap: 7px;
     }
+    .comp-row:first-child { border-top: none; padding-top: 4px; }
+    .smiley-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .sm-btn {
+      min-height: 44px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; padding: 3px 2px;
+    }
+    .sm-btn .e { font-size: 16px; line-height: 1.1; }
+    .sm-btn.s1 { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .sm-btn.s2 { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .sm-btn.s3 { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .sm-btn.s4 { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
 
-    /* ===== INPUTS & MATH KEYBOARD ===== */
-    .math-input-wrap {
-      display: flex; gap: 8px; align-items: stretch; margin-top: 8px;
+    /* ===== MISSION Y-PATH ===== */
+    .path-map {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 14px; overflow: hidden; box-shadow: var(--shadow);
     }
-    .math-input {
-      flex: 1; min-height: 46px; padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
+    .path-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 2; }
+    @media (max-width: 460px) { .path-cols { gap: 8px; } }
+    .path-col-title {
+      text-align: center; font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px;
+      padding: 6px; border-radius: 8px; background: var(--surface-2);
+    }
+    .lvl-node {
+      width: 100%; min-height: 82px; margin-bottom: 10px;
+      border-radius: 12px; border: 2px solid var(--border);
+      background: var(--surface); color: var(--text);
+      padding: 9px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      position: relative; transition: transform 0.1s;
+    }
+    .lvl-node:active:not(:disabled) { transform: scale(0.98); }
+    .lvl-node.open { border-color: var(--accent); background: var(--accent-soft); }
+    .lvl-node.done { border-color: var(--green-border); background: var(--green-soft); }
+    .lvl-node.locked { opacity: 0.55; cursor: not-allowed; background: var(--surface-2); }
+    .lvl-id { font-size: 11px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .lvl-name { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .lvl-stars { font-size: 13px; letter-spacing: 1px; }
+    .boss-wrap { margin-top: 8px; position: relative; z-index: 2; }
+    .boss-node {
+      width: 100%; min-height: 86px; border-radius: 14px;
+      border: 2px solid var(--amber-border); background: var(--amber-soft);
+      color: var(--text); padding: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left;
+    }
+    .boss-node.locked { opacity: 0.55; border-color: var(--border); background: var(--surface-2); cursor: not-allowed; }
+
+    /* ===== TASK PLAYER & HELP BAR ===== */
+    .help-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+    }
+    .eq-box {
+      font-family: var(--mono); font-size: 19px; font-weight: 800;
+      text-align: center; padding: 12px 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--r-sm); margin: 8px 0; overflow-x: auto;
+    }
+    .input-row { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+    .text-inp {
+      flex: 1; min-width: 0; min-height: 46px; padding: 10px 12px;
+      border-radius: var(--r-sm); border: 1.5px solid var(--border);
       background: var(--surface); color: var(--text);
       font-family: var(--mono); font-size: 16px;
-      width: 100%; min-width: 0;
     }
-    .math-input:focus { outline: none; border-color: var(--accent); }
+    .text-inp:focus { outline: none; border-color: var(--accent); }
+    textarea.text-inp { font-size: 12px; min-height: 84px; resize: vertical; }
 
-    .kbd-container {
-      margin-top: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 6px;
-    }
-    .kbd-row {
-      display: grid; gap: 5px; margin-bottom: 5px;
-    }
-    .kbd-row:last-child { margin-bottom: 0; }
-    .kbd-c4 { grid-template-columns: repeat(4, 1fr); }
-    .kbd-c5 { grid-template-columns: repeat(5, 1fr); }
-    .kbd-c6 { grid-template-columns: repeat(6, 1fr); }
-    .kbd-key {
-      min-height: 44px; border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface); color: var(--text);
-      font-family: var(--mono); font-size: 15px; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      user-select: none;
-    }
-    .kbd-key:active { background: var(--accent-soft); color: var(--accent); }
-    .kbd-key.op { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-    .kbd-key.submit { background: var(--accent); color: #fff; border-color: var(--accent); font-family: var(--font); font-size: 14px; }
-
-    /* ===== DASHBOARD & COMPETENCIES ===== */
-    .hero-grid {
-      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px;
-    }
-    @media (min-width: 640px) {
-      .hero-grid { grid-template-columns: 1.2fr 1fr; }
-    }
-    .countdown-box {
-      background: linear-gradient(135deg, var(--accent) 0%, #1F5550 100%);
-      color: #fff; border-radius: var(--radius); padding: 18px;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .countdown-num { font-size: 32px; font-weight: 800; line-height: 1.1; }
-    .focus-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    }
-
-    .comp-item {
-      border-top: 1px solid var(--border); padding: 12px 0;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .comp-item:first-child { border-top: none; padding-top: 4px; }
-    .comp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .comp-text { font-size: 13.5px; font-weight: 500; }
-    .smiley-row {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    }
-    .smiley-btn {
-      min-height: 44px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-alt);
-      color: var(--text-muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 600; padding: 4px 2px; gap: 1px;
-    }
-    .smiley-btn .emo { font-size: 18px; line-height: 1; }
-    .smiley-btn.sel-0 { background: var(--success-bg); border-color: var(--success); color: var(--success); }
-    .smiley-btn.sel-1 { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .smiley-btn.sel-2 { background: var(--ochre-bg); border-color: var(--ochre); color: var(--ochre); }
-    .smiley-btn.sel-3 { background: var(--error-bg); border-color: var(--error); color: var(--error); }
-
-    /* ===== EQUATION STEPS & LISTS ===== */
-    .eq-display {
-      font-family: var(--mono); font-size: 20px; font-weight: 700;
-      padding: 12px 14px; border-radius: var(--radius-sm);
-      background: var(--surface-alt); border: 1px solid var(--border);
-      text-align: center; margin: 10px 0; overflow-x: auto;
-    }
-    .step-log {
-      display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
-    }
-    .step-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 9px;
-      background: var(--surface-alt); border: 1px solid var(--border);
-      font-family: var(--mono); font-size: 15px;
-    }
-    .step-row.clickable { cursor: pointer; }
-    .step-row.clickable:hover { border-color: var(--accent); }
-    .step-row.selected-err { background: var(--error-bg); border-color: var(--error); }
-    .step-row.selected-ok { background: var(--success-bg); border-color: var(--success); }
-    .step-op { color: var(--accent); font-weight: 700; white-space: nowrap; }
-
-    .option-grid {
-      display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px;
-    }
-    @media (min-width: 560px) {
-      .option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-    }
-    .option-btn {
-      min-height: 44px; padding: 10px 12px; border-radius: var(--radius-sm);
+    .opt-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    @media (min-width: 580px) { .opt-list.cols2 { grid-template-columns: 1fr 1fr; } }
+    .opt-btn {
+      min-height: 46px; padding: 10px 12px; border-radius: var(--r-sm);
       border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
       font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer;
     }
-    .option-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
-    .option-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+    .opt-btn.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .opt-btn.ok { border-color: var(--green-border); background: var(--green-soft); color: var(--green); }
+    .opt-btn.bad { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
 
-    /* ===== SVG WRAPPER ===== */
-    .svg-box {
-      width: 100%; background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 8px; margin: 10px 0;
-      display: flex; justify-content: center; align-items: center;
-      overflow: hidden;
+    /* ===== MATH KEYBOARD ===== */
+    .kbd {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 6px; margin-top: 8px;
     }
-    .svg-box svg { width: 100%; max-width: 440px; height: auto; display: block; }
-
-    /* ===== PROGRESS & COLLAPSIBLE ===== */
-    .progress-bar {
-      width: 100%; height: 8px; border-radius: 999px;
-      background: var(--surface-alt); overflow: hidden; margin: 8px 0;
-    }
-    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
-
-    details.merkkasten {
-      border: 1px solid var(--ochre-border); background: var(--ochre-bg);
-      border-radius: var(--radius-sm); padding: 10px 14px; margin: 10px 0;
-    }
-    details.merkkasten summary {
-      cursor: pointer; font-weight: 700; color: var(--ochre); font-size: 13.5px;
-      min-height: 28px; display: flex; align-items: center;
-    }
-    details.merkkasten .mk-body { margin-top: 8px; font-size: 13px; }
-    details.merkkasten ul { margin: 4px 0; padding-left: 18px; }
-
-    .hidden { display: none !important; }
-    .puzzle-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-    .token-btn {
-      min-height: 40px; padding: 6px 11px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--surface-alt);
-      color: var(--text); font-family: var(--mono); font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .token-btn.used { opacity: 0.45; }
-
-    .gap-input {
-      width: 68px; min-height: 36px; text-align: center;
-      border: 1.5px solid var(--accent); border-radius: 7px;
+    .kbd-row { display: grid; gap: 5px; margin-bottom: 5px; }
+    .kbd-row:last-child { margin-bottom: 0; }
+    .kbd-r6 { grid-template-columns: repeat(6, 1fr); }
+    .kbd-r5 { grid-template-columns: repeat(5, 1fr); }
+    .kbd-key {
+      min-height: 44px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface); color: var(--text);
-      font-family: var(--mono); font-size: 14px; font-weight: 700;
-      margin: 0 3px;
+      font-family: var(--mono); font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .kbd-key.op { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+    /* ===== SVG & PROGRESS ===== */
+    .svg-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 6px; margin: 10px 0;
+      display: flex; justify-content: center; align-items: center; overflow: hidden;
+    }
+    .svg-wrap svg { width: 100%; max-width: 420px; height: auto; display: block; }
+    .pbar { width: 100%; height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .pbar > div { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      min-height: 38px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    body.dark .chip.active { color: #0b1615; }
+
+    /* ===== MODAL (EXPLAIN / NOTAUSGANG) ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 16, 24, 0.62);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal {
+      width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .step-line {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 6px; font-family: var(--mono); font-size: 14px;
+    }
+    .step-line.click { cursor: pointer; }
+    .step-line.picked { border-color: var(--red-border); background: var(--red-soft); }
+    .hidden { display: none !important; }
+    .token-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .tok {
+      min-height: 40px; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: var(--mono); font-size: 14px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
-  <header class="app-header">
-    <div class="header-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-title">Mathe-Trainer 8a · 2. Klassenarbeit</span>
-        <span class="brand-sub">Neue Wege 8 · Gymnasium NRW</span>
+        <span class="brand-title">Mathe-Mission 8a</span>
+        <span class="brand-sub">Neue Wege 8 · 2. Klassenarbeit</span>
       </div>
-      <div class="header-badges">
-        <span class="badge" id="hdr-streak" title="Aktueller Streak">🔥 0</span>
-        <span class="badge badge-accent" id="hdr-xp" title="Erfahrungspunkte">0 XP</span>
-        <button class="icon-btn" id="dark-toggle" aria-label="Dark Mode umschalten" title="Hell/Dunkel">🌙</button>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <button data-nav="start" class="active">Start</button>
+        <button data-nav="mission">Mission</button>
+        <button data-nav="frei">Frei</button>
+        <button data-nav="kino">Kino</button>
+        <button data-nav="check">Check</button>
+      </nav>
+      <div class="top-actions">
+        <span class="pill" id="h-streak">🔥 0</span>
+        <span class="pill pill-accent" id="h-xp">0 XP</span>
+        <button class="icon-btn" id="theme-btn" title="Hell/Dunkel" aria-label="Dark Mode umschalten">🌙</button>
       </div>
     </div>
   </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="app-main" id="app-main"></main>
+  <main class="main" id="app"></main>
 
-  <!-- ===== FIXED BOTTOM NAV ===== -->
-  <nav class="bottom-nav" aria-label="Hauptnavigation">
-    <div class="nav-inner">
-      <button class="nav-item active" data-tab="start">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Start</span>
-      </button>
-      <button class="nav-item" data-tab="algebra">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 17l6-10 4 6 6-10"/><path d="M4 20h16"/></svg>
-        <span>Algebra</span>
-      </button>
-      <button class="nav-item" data-tab="texte">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
-        <span>Texte</span>
-      </button>
-      <button class="nav-item" data-tab="geometrie">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12,3 3,20 21,20"/><circle cx="12" cy="14" r="3"/></svg>
-        <span>Geometrie</span>
-      </button>
-      <button class="nav-item" data-tab="klausur">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-        <span>Klausur</span>
-      </button>
-    </div>
+  <!-- ===== MOBILE BOTTOM TABBAR ===== -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bnav-btn active" data-nav="start"><span class="bnav-ico">🏠</span><span>Start</span></button>
+    <button class="bnav-btn" data-nav="mission"><span class="bnav-ico">🗺️</span><span>Mission</span></button>
+    <button class="bnav-btn" data-nav="frei"><span class="bnav-ico">🎯</span><span>Frei</span></button>
+    <button class="bnav-btn" data-nav="kino"><span class="bnav-ico">🎬</span><span>Kino</span></button>
+    <button class="bnav-btn" data-nav="check"><span class="bnav-ico">📋</span><span>Check</span></button>
   </nav>
+
+  <!-- ===== MODAL CONTAINER ===== -->
+  <div id="modal-root" class="hidden"></div>
 
 <script>
 (() => {
   'use strict';
 
   /* =========================================================================
-     1. EXAKTE BRUCH- UND POLYNOM-ENGINE (KEIN EVAL!)
+     1. EXAKTE MATHEMATIK-ENGINE: Fraction, Poly (bis Grad 2), Recursive-Descent
      ========================================================================= */
   const gcd = (a, b) => {
     a = Math.abs(Math.round(a));
@@ -436,428 +418,172 @@
       if (d === 0) throw new Error('Division durch 0');
       if (d < 0) { n = -n; d = -d; }
       const g = gcd(n, d);
-      this.n = n / g;
-      this.d = d / g;
+      this.n = Math.round(n / g);
+      this.d = Math.round(d / g);
     }
-    static fromNumber(v) {
+    static from(v) {
+      if (v instanceof Fraction) return v;
       if (Number.isInteger(v)) return new Fraction(v, 1);
-      const s = v.toString();
-      if (!s.includes('.') && !s.includes('e')) return new Fraction(Math.round(v), 1);
-      const f = Number(v.toFixed(6));
-      const den = 1000000;
-      return new Fraction(Math.round(f * den), den);
+      const scale = 100000;
+      return new Fraction(Math.round(Number(v) * scale), scale);
     }
-    add(o) { return new Fraction(this.n * o.d + o.n * this.d, this.d * o.d); }
-    sub(o) { return new Fraction(this.n * o.d - o.n * this.d, this.d * o.d); }
-    mul(o) { return new Fraction(this.n * o.n, this.d * o.d); }
-    div(o) { if (o.n === 0) throw new Error('Division durch 0'); return new Fraction(this.n * o.d, this.d * o.n); }
+    add(o) { o = Fraction.from(o); return new Fraction(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { o = Fraction.from(o); return new Fraction(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { o = Fraction.from(o); return new Fraction(this.n * o.n, this.d * o.d); }
+    div(o) { o = Fraction.from(o); if (o.n === 0) throw new Error('Division durch 0'); return new Fraction(this.n * o.d, this.d * o.n); }
     neg() { return new Fraction(-this.n, this.d); }
     isZero() { return this.n === 0; }
-    eq(o) { return this.n === o.n && this.d === o.d; }
-    toNumber() { return this.n / this.d; }
-    toString(useComma = true) {
+    eq(o) { o = Fraction.from(o); return this.n === o.n && this.d === o.d; }
+    toNum() { return this.n / this.d; }
+    toString(comma = true) {
       if (this.d === 1) return String(this.n);
-      const num = this.n / this.d;
-      if (Math.abs(num * 100 - Math.round(num * 100)) < 1e-9 && [2,4,5,8,10,20,25,50,100].includes(this.d)) {
-        const s = String(Number(num.toFixed(2)));
-        return useComma ? s.replace('.', ',') : s;
+      const v = this.n / this.d;
+      if ([2, 4, 5, 8, 10, 20, 25, 50, 100].includes(this.d)) {
+        const s = String(Number(v.toFixed(3)));
+        return comma ? s.replace('.', ',') : s;
       }
       return `${this.n}/${this.d}`;
     }
   }
 
-  // Polynom bis Grad 3: c[0] + c[1]*x + c[2]*x^2 + c[3]*x^3
   class Poly {
-    constructor(c0 = 0, c1 = 0, c2 = 0, c3 = 0) {
-      this.c = [c0, c1, c2, c3].map(v => v instanceof Fraction ? v : Fraction.fromNumber(v));
+    constructor(c0 = 0, c1 = 0, c2 = 0) {
+      this.c = [Fraction.from(c0), Fraction.from(c1), Fraction.from(c2)];
     }
-    static zero() { return new Poly(0,0,0,0); }
-    static x() { return new Poly(0,1,0,0); }
-    add(o) { return new Poly(this.c[0].add(o.c[0]), this.c[1].add(o.c[1]), this.c[2].add(o.c[2]), this.c[3].add(o.c[3])); }
-    sub(o) { return new Poly(this.c[0].sub(o.c[0]), this.c[1].sub(o.c[1]), this.c[2].sub(o.c[2]), this.c[3].sub(o.c[3])); }
-    neg() { return new Poly(this.c[0].neg(), this.c[1].neg(), this.c[2].neg(), this.c[3].neg()); }
+    static zero() { return new Poly(0, 0, 0); }
+    static x() { return new Poly(0, 1, 0); }
+    add(o) { return new Poly(this.c[0].add(o.c[0]), this.c[1].add(o.c[1]), this.c[2].add(o.c[2])); }
+    sub(o) { return new Poly(this.c[0].sub(o.c[0]), this.c[1].sub(o.c[1]), this.c[2].sub(o.c[2])); }
+    neg() { return new Poly(this.c[0].neg(), this.c[1].neg(), this.c[2].neg()); }
+    scale(f) { const k = Fraction.from(f); return new Poly(this.c[0].mul(k), this.c[1].mul(k), this.c[2].mul(k)); }
     mul(o) {
-      const r = [new Fraction(0), new Fraction(0), new Fraction(0), new Fraction(0)];
-      for (let i = 0; i < 4; i++) {
-        for (let j = 0; j < 4; j++) {
+      const r = [new Fraction(0), new Fraction(0), new Fraction(0)];
+      for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
           if (this.c[i].isZero() || o.c[j].isZero()) continue;
-          if (i + j >= 4) throw new Error('Grad > 3 nicht unterstützt');
+          if (i + j > 2) throw new Error('Grad > 2 nicht unterstützt');
           r[i + j] = r[i + j].add(this.c[i].mul(o.c[j]));
         }
       }
-      return new Poly(r[0], r[1], r[2], r[3]);
+      return new Poly(r[0], r[1], r[2]);
     }
-    scale(f) {
-      const fr = f instanceof Fraction ? f : Fraction.fromNumber(f);
-      return new Poly(this.c[0].mul(fr), this.c[1].mul(fr), this.c[2].mul(fr), this.c[3].mul(fr));
-    }
-    isZero() { return this.c.every(v => v.isZero()); }
-    isConst() { return this.c[1].isZero() && this.c[2].isZero() && this.c[3].isZero(); }
+    isConst() { return this.c[1].isZero() && this.c[2].isZero(); }
     eq(o) { return this.c.every((v, i) => v.eq(o.c[i])); }
     evalAt(f) {
-      const fr = f instanceof Fraction ? f : Fraction.fromNumber(f);
-      let res = new Fraction(0), p = new Fraction(1);
-      for (let i = 0; i < 4; i++) { res = res.add(this.c[i].mul(p)); p = p.mul(fr); }
-      return res;
-    }
-    toString() {
-      const parts = [];
-      for (let deg = 3; deg >= 0; deg--) {
-        const cf = this.c[deg];
-        if (cf.isZero()) continue;
-        const absF = cf.n < 0 ? cf.neg() : cf;
-        const sign = cf.n < 0 ? '−' : '+';
-        let body = '';
-        if (deg === 0) body = absF.toString();
-        else if (deg === 1) body = (absF.eq(new Fraction(1)) ? '' : absF.toString()) + 'x';
-        else body = (absF.eq(new Fraction(1)) ? '' : absF.toString()) + (deg === 2 ? 'x²' : 'x³');
-        if (parts.length === 0) parts.push((cf.n < 0 ? '−' : '') + body);
-        else parts.push(`${sign} ${body}`);
-      }
-      return parts.length ? parts.join(' ') : '0';
+      const x = Fraction.from(f);
+      return this.c[0].add(this.c[1].mul(x)).add(this.c[2].mul(x).mul(x));
     }
   }
 
-  // Recursive-Descent-Parser für Polynom-Ausdrücke in x
-  function normalizeMathStr(str) {
+  function normMath(str) {
     return String(str || '')
       .replace(/[−–—]/g, '-')
       .replace(/[·×*]/g, '*')
       .replace(/:/g, '/')
       .replace(/²/g, '^2')
-      .replace(/³/g, '^3')
       .replace(/,/g, '.')
       .replace(/<=/g, '≤')
       .replace(/>=/g, '≥')
-      .replace(/[a-wyzA-WYZ]/g, 'x') // erlaubt z.B. a, p, y, s als Variable
+      .replace(/[a-wyzA-WYZ]/g, 'x')
       .replace(/\s+/g, '');
   }
 
   function parsePoly(raw) {
-    const s = normalizeMathStr(raw);
+    const s = normMath(raw);
     if (!s) throw new Error('Leere Eingabe');
     let i = 0;
-
     const peek = () => s[i];
-    const consume = () => s[i++];
+    const eat = () => s[i++];
 
-    function parseExpr() {
-      let left = parseTerm();
+    function expr() {
+      let left = term();
       while (peek() === '+' || peek() === '-') {
-        const op = consume();
-        const right = parseTerm();
+        const op = eat();
+        const right = term();
         left = op === '+' ? left.add(right) : left.sub(right);
       }
       return left;
     }
-
-    function parseTerm() {
-      let left = parseFactor();
+    function term() {
+      let left = factor();
       while (true) {
         const ch = peek();
-        if (ch === '*') {
-          consume();
-          left = left.mul(parseFactor());
-        } else if (ch === '/') {
-          consume();
-          const right = parseFactor();
-          if (!right.isConst() || right.c[0].isZero()) throw new Error('Ungültige Division');
+        if (ch === '*') { eat(); left = left.mul(factor()); }
+        else if (ch === '/') {
+          eat();
+          const right = factor();
+          if (!right.isConst() || right.c[0].isZero()) throw new Error('Division nur durch Zahl ≠ 0');
           left = left.scale(new Fraction(1).div(right.c[0]));
         } else if (ch === 'x' || ch === '(') {
-          // Implizite Multiplikation: 2x, 2(x+1), (x+1)(x-2)
-          left = left.mul(parseFactor());
-        } else {
-          break;
-        }
+          left = left.mul(factor());
+        } else break;
       }
       return left;
     }
-
-    function parseFactor() {
-      if (peek() === '+') { consume(); return parseFactor(); }
-      if (peek() === '-') { consume(); return parseFactor().neg(); }
+    function factor() {
+      if (peek() === '+') { eat(); return factor(); }
+      if (peek() === '-') { eat(); return factor().neg(); }
       let base;
       if (peek() === '(') {
-        consume();
-        base = parseExpr();
-        if (peek() !== ')') throw new Error('Fehlende schließende Klammer');
-        consume();
+        eat(); base = expr();
+        if (peek() !== ')') throw new Error('Fehlende Klammer )');
+        eat();
       } else if (peek() === 'x') {
-        consume();
-        base = Poly.x();
+        eat(); base = Poly.x();
       } else if (/[0-9.]/.test(peek() || '')) {
-        let numStr = '';
-        while (/[0-9.]/.test(peek() || '')) numStr += consume();
-        const val = parseFloat(numStr);
-        if (Number.isNaN(val)) throw new Error('Ungültige Zahl');
-        base = new Poly(Fraction.fromNumber(val));
+        let num = '';
+        while (/[0-9.]/.test(peek() || '')) num += eat();
+        const v = parseFloat(num);
+        if (Number.isNaN(v)) throw new Error('Ungültige Zahl');
+        base = new Poly(Fraction.from(v));
       } else {
-        throw new Error(`Unerwartetes Zeichen: "${peek() || 'Ende'}"`);
+        throw new Error(`Unerwartetes Zeichen "${peek() || 'Ende'}"`);
       }
-
       if (peek() === '^') {
-        consume();
-        let expStr = '';
-        while (/[0-9]/.test(peek() || '')) expStr += consume();
-        const exp = parseInt(expStr, 10);
-        if (Number.isNaN(exp) || exp < 0 || exp > 3) throw new Error('Exponent muss 0, 1, 2 oder 3 sein');
-        let res = new Poly(1);
-        for (let k = 0; k < exp; k++) res = res.mul(base);
-        base = res;
+        eat();
+        const e = parseInt(eat() || '', 10);
+        if (e !== 0 && e !== 1 && e !== 2) throw new Error('Nur ^2 erlaubt');
+        if (e === 0) base = new Poly(1);
+        else if (e === 2) base = base.mul(base);
       }
       return base;
     }
-
-    const res = parseExpr();
-    if (i < s.length) throw new Error(`Unerwartetes Zeichen: "${s[i]}"`);
+    const res = expr();
+    if (i < s.length) throw new Error(`Unerwartetes Zeichen "${s[i]}"`);
     return res;
   }
 
-  function parseEquation(raw) {
+  function parseRel(raw) {
     const clean = String(raw || '').split('|')[0];
     const m = clean.match(/^(.*?)(<=|>=|≤|≥|=|<|>)(.*)$/);
-    if (!m) throw new Error('Kein Gleichheits- oder Ungleichheitszeichen (=, <, >, ≤, ≥) gefunden.');
-    let op = m[2].replace('<=', '≤').replace('>=', '≥');
-    const L = parsePoly(m[1]);
-    const R = parsePoly(m[3]);
-    return { L, R, op };
+    if (!m) throw new Error('Kein =, <, >, ≤ oder ≥ gefunden.');
+    const op = m[2].replace('<=', '≤').replace('>=', '≥');
+    return { L: parsePoly(m[1]), R: parsePoly(m[3]), op };
   }
 
-  function flipOp(op) {
-    if (op === '<') return '>';
-    if (op === '>') return '<';
-    if (op === '≤') return '≥';
-    if (op === '≥') return '≤';
-    return '=';
-  }
+  const flipOp = op => ({ '<': '>', '>': '<', '≤': '≥', '≥': '≤', '=': '=' }[op] || op);
 
-  // Prüft ob zwei Gleichungen/Ungleichungen exakt äquivalent sind
-  function areEquivalent(eq1, eq2) {
-    const d1 = eq1.L.sub(eq1.R);
-    const d2 = eq2.L.sub(eq2.R);
-    if (eq1.op !== eq2.op && eq1.op !== flipOp(eq2.op)) return false;
-
-    // Beide konstant?
+  function areEquivalent(e1, e2) {
+    const d1 = e1.L.sub(e1.R), d2 = e2.L.sub(e2.R);
+    if (e1.op !== e2.op && e1.op !== flipOp(e2.op)) return false;
     if (d1.isConst() && d2.isConst()) {
-      const checkRel = (val, op) => {
-        if (op === '=') return val.isZero();
-        if (op === '<') return val.n < 0;
-        if (op === '>') return val.n > 0;
-        if (op === '≤') return val.n <= 0;
-        if (op === '≥') return val.n >= 0;
-        return false;
-      };
-      return checkRel(d1.c[0], eq1.op) === checkRel(d2.c[0], eq2.op);
+      const ok = (v, op) => op === '=' ? v.isZero() : op === '<' ? v.n < 0 : op === '>' ? v.n > 0 : op === '≤' ? v.n <= 0 : v.n >= 0;
+      return ok(d1.c[0], e1.op) === ok(d2.c[0], e2.op);
     }
     if (d1.isConst() !== d2.isConst()) return false;
-
-    // Finde ersten von 0 verschiedenen Koeffizienten
-    let kIdx = -1;
-    for (let i = 3; i >= 0; i--) {
-      if (!d1.c[i].isZero() || !d2.c[i].isZero()) { kIdx = i; break; }
-    }
-    if (kIdx < 0 || d1.c[kIdx].isZero() || d2.c[kIdx].isZero()) return false;
-    const ratio = d2.c[kIdx].div(d1.c[kIdx]);
+    let idx = -1;
+    for (let k = 2; k >= 0; k--) if (!d1.c[k].isZero() || !d2.c[k].isZero()) { idx = k; break; }
+    if (idx < 0 || d1.c[idx].isZero() || d2.c[idx].isZero()) return false;
+    const ratio = d2.c[idx].div(d1.c[idx]);
     if (!d1.scale(ratio).eq(d2)) return false;
-    if (eq1.op === '=') return eq2.op === '=';
-    return ratio.n > 0 ? eq1.op === eq2.op : flipOp(eq1.op) === eq2.op;
-  }
-
-  function diagnoseTransformError(prev, curr) {
-    const dPrev = prev.L.sub(prev.R);
-    const dCurr = curr.L.sub(curr.R);
-
-    // 1. Ungleichung: Vorzeichen-Umdrehen vergessen oder unnötig umgedreht
-    if (prev.op !== '=') {
-      if (dPrev.c[1].n !== 0 && dCurr.c[1].n !== 0 && dPrev.c[2].isZero() && dCurr.c[2].isZero()) {
-        const ratio = dCurr.c[1].div(dPrev.c[1]);
-        if (dPrev.scale(ratio).eq(dCurr)) {
-          if (ratio.n < 0 && curr.op === prev.op) {
-            return 'Achtung bei Ungleichungen: Du hast mit einer negativen Zahl multipliziert oder dividiert, aber das Relationszeichen nicht umgedreht!';
-          }
-          if (ratio.n > 0 && curr.op === flipOp(prev.op)) {
-            return 'Das Ungleichheitszeichen wird nur beim Multiplizieren oder Dividieren mit einer negativen Zahl umgedreht – hier bleibt es gleich.';
-          }
-        }
-      }
-      // Auch Seiten tauschen ohne Zeichen zu drehen
-      if (prev.L.eq(curr.R) && prev.R.eq(curr.L) && curr.op === prev.op && (prev.op === '<' || prev.op === '>' || prev.op === '≤' || prev.op === '≥')) {
-        return 'Wenn du linke und rechte Seite vertauschst, muss sich das Ungleichheitszeichen mit umdrehen!';
-      }
-    }
-
-    // 2. Vorzeichenfehler beim Hinüberschaffen (Konstante oder x-Term doppelt addiert)
-    if (curr.L.c[0].sub(prev.L.c[0]).eq(prev.R.c[0].sub(curr.R.c[0]).neg()) && !prev.L.c[0].eq(curr.L.c[0])) {
-      return 'Prüfe die Vorzeichen beim Umformen: Was du links abziehst oder addierst, musst du genauso auch rechts machen.';
-    }
-
-    // 3. Fehlendes Mittelglied bei binomischer Formel
-    if (!prev.L.c[2].isZero() || !prev.R.c[2].isZero()) {
-      const diff2 = dPrev.c[2].sub(dCurr.c[2]);
-      if (diff2.isZero() && !dPrev.c[1].eq(dCurr.c[1])) {
-        return 'Denk an die binomische Formel: Bei (a ± b)² fehlt dir möglicherweise das gemischte Glied ±2·a·b!';
-      }
-    }
-
-    // 4. Division nur auf einen Summanden angewandt
-    if (!prev.L.c[1].isZero() && !curr.L.c[1].isZero()) {
-      const r1 = curr.L.c[1].div(prev.L.c[1]);
-      if (!r1.eq(new Fraction(1)) && !prev.L.scale(r1).eq(curr.L) && prev.L.c[0].eq(curr.L.c[0])) {
-        return 'Beim Dividieren oder Multiplizieren musst du jeden Summanden auf beiden Seiten umformen – nicht nur den x-Term!';
-      }
-    }
-
-    return 'Dieser Schritt ist noch nicht gleichwertig zur Zeile davor. Prüfe Vorzeichen, Klammern und ob du links und rechts dieselbe Rechenoperation ausgeführt hast.';
+    if (e1.op === '=') return e2.op === '=';
+    return ratio.n > 0 ? e1.op === e2.op : flipOp(e1.op) === e2.op;
   }
 
   /* =========================================================================
-     2. STATE & LOCALSTORAGE
+     2. EUKLIDISCHE GEOMETRIE-ENGINE (M, W, S, H, Lote, Winkelbögen)
      ========================================================================= */
-  const STORAGE_KEY = 'mathe_trainer_8a_v1';
-  const COMPETENCIES = [
-    { id: 1, title: 'Gleichungen durch Ausmultiplizieren, Ausklammern & Äquivalenzumformungen lösen', ref: 'S. 22, 90, 100, 102', tab: 'algebra', sub: 'eq' },
-    { id: 2, title: 'Gleichungen zielgerichtet umformen & fehlerhafte Umformungen erkennen', ref: 'S. 22, 90, 100, 102', tab: 'algebra', sub: 'err' },
-    { id: 3, title: 'Ungleichungen durch Äquivalenzumformungen lösen', ref: 'AB, S. 27, 91', tab: 'algebra', sub: 'ineq' },
-    { id: 4, title: 'Rätsel & Probleme in Gleichungen/Ungleichungen übersetzen und lösen', ref: 'AB, S. 98, 100', tab: 'texte', sub: 'main' },
-    { id: 5, title: 'Mittelsenkrechte & Winkelhalbierende erklären und konstruieren', ref: 'AB, S. 34, 62', tab: 'geometrie', sub: 'kino' },
-    { id: 6, title: 'Umkreis und Inkreis zu einem Dreieck konstruieren', ref: 'AB, S. 40', tab: 'geometrie', sub: 'kino' },
-    { id: 7, title: 'Seitenhalbierende/Schwerpunkt & Höhen/Höhenschnittpunkt konstruieren', ref: 'AB, S. 40, 41, 62', tab: 'geometrie', sub: 'kino' },
-    { id: 8, title: 'Geometrische Konstruktionen zur Beantwortung von Fragestellungen nutzen', ref: 'S. 61, 63', tab: 'geometrie', sub: 'quiz' },
-    { id: 9, title: 'Dreiecke aus gegebenen Winkel- und Seitenmaßen konstruieren', ref: 'S. 45', tab: 'geometrie', sub: 'hybrid' },
-    { id: 10, title: 'Satz des Thales erklären und rechtwinklige Dreiecke konstruieren', ref: 'S. 61', tab: 'geometrie', sub: 'thales' },
-    { id: 11, title: 'Unbekannte Winkel in Dreiecken mit dem Satz des Thales bestimmen', ref: 'S. 48, 62', tab: 'geometrie', sub: 'thales' },
-  ];
-
-  const MISSING_WORKSHEETS = [
-    'AB – Aus Gleichungen werden Ungleichungen',
-    'AB – Wer war es?',
-    'AB – Die Konstruktion einer Winkelhalbierenden und einer Mittelsenkrechten',
-    'AB – Besondere Linien und Punkte im Dreieck',
-    'AB – Die Höhen und der Höhenschnittpunkt von Dreiecken'
-  ];
-
-  const defaultState = () => ({
-    dark: false,
-    xp: 0,
-    streak: 0,
-    solvedCount: 0,
-    self: Object.fromEntries(COMPETENCIES.map(c => [c.id, 2])), // default "noch nicht so gut"
-    stats: Object.fromEntries(COMPETENCIES.map(c => [c.id, { ok: 0, err: 0 }]))
-  });
-
-  let state = loadState();
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return { ...defaultState(), ...parsed };
-    } catch { return defaultState(); }
-  }
-  function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    updateHeader();
-  }
-  function addXP(pts, compId, isOk) {
-    if (isOk) {
-      state.xp += pts;
-      state.streak += 1;
-      state.solvedCount += 1;
-      if (compId && state.stats[compId]) state.stats[compId].ok += 1;
-    } else {
-      state.streak = 0;
-      if (compId && state.stats[compId]) state.stats[compId].err += 1;
-    }
-    saveState();
-  }
-  function updateHeader() {
-    const s = document.getElementById('hdr-streak');
-    const x = document.getElementById('hdr-xp');
-    if (s) s.textContent = `🔥 ${state.streak}`;
-    if (x) x.textContent = `${state.xp} XP`;
-    document.body.classList.toggle('dark', !!state.dark);
-    const dt = document.getElementById('dark-toggle');
-    if (dt) dt.textContent = state.dark ? '☀️' : '🌙';
-  }
-
-  /* =========================================================================
-     3. EIGENE SMARTPHONE-MATHE-TASTATUR
-     ========================================================================= */
-  let activeInputEl = null;
-  let activeSubmitFn = null;
-
-  function renderMathKeyboard(containerId, inputId, onSubmit) {
-    const wrap = document.getElementById(containerId);
-    if (!wrap) return;
-    activeInputEl = document.getElementById(inputId);
-    activeSubmitFn = onSubmit;
-    wrap.innerHTML = `
-      <div class="kbd-container">
-        <div class="kbd-row kbd-c4">
-          <button type="button" class="kbd-key" data-k="7">7</button>
-          <button type="button" class="kbd-key" data-k="8">8</button>
-          <button type="button" class="kbd-key" data-k="9">9</button>
-          <button type="button" class="kbd-key op" data-k="DEL">⌫</button>
-        </div>
-        <div class="kbd-row kbd-c5">
-          <button type="button" class="kbd-key" data-k="4">4</button>
-          <button type="button" class="kbd-key" data-k="5">5</button>
-          <button type="button" class="kbd-key" data-k="6">6</button>
-          <button type="button" class="kbd-key op" data-k="+">+</button>
-          <button type="button" class="kbd-key op" data-k="-">−</button>
-        </div>
-        <div class="kbd-row kbd-c5">
-          <button type="button" class="kbd-key" data-k="1">1</button>
-          <button type="button" class="kbd-key" data-k="2">2</button>
-          <button type="button" class="kbd-key" data-k="3">3</button>
-          <button type="button" class="kbd-key op" data-k="·">·</button>
-          <button type="button" class="kbd-key op" data-k="/">/</button>
-        </div>
-        <div class="kbd-row kbd-c6">
-          <button type="button" class="kbd-key" data-k="0">0</button>
-          <button type="button" class="kbd-key" data-k=",">,</button>
-          <button type="button" class="kbd-key op" data-k="x">x</button>
-          <button type="button" class="kbd-key op" data-k="x²">x²</button>
-          <button type="button" class="kbd-key" data-k="(">(</button>
-          <button type="button" class="kbd-key" data-k=")">)</button>
-        </div>
-        <div class="kbd-row kbd-c6">
-          <button type="button" class="kbd-key op" data-k="=">=</button>
-          <button type="button" class="kbd-key op" data-k="<">&lt;</button>
-          <button type="button" class="kbd-key op" data-k=">">&gt;</button>
-          <button type="button" class="kbd-key op" data-k="≤">≤</button>
-          <button type="button" class="kbd-key op" data-k="≥">≥</button>
-          <button type="button" class="kbd-key op" data-k="|">|</button>
-        </div>
-        <div class="kbd-row kbd-c4">
-          <button type="button" class="kbd-key" data-k="{">{</button>
-          <button type="button" class="kbd-key" data-k="}">}</button>
-          <button type="button" class="kbd-key" data-k="ℚ">ℚ</button>
-          <button type="button" class="kbd-key submit" data-k="ENTER">Prüfen</button>
-        </div>
-      </div>
-    `;
-    wrap.querySelectorAll('.kbd-key').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const k = btn.dataset.k;
-        const inp = document.getElementById(inputId);
-        if (!inp) return;
-        if (k === 'DEL') {
-          inp.value = inp.value.slice(0, -1);
-        } else if (k === 'ENTER') {
-          if (onSubmit) onSubmit();
-        } else {
-          inp.value += k;
-        }
-        inp.focus();
-      });
-    });
-  }
-
-  /* =========================================================================
-     4. EUKLIDISCHE GEOMETRIE-ENGINE (VEKTOREN, M, W, S, H)
-     ========================================================================= */
-  const Vec = {
+  const Geo = {
     add: (a, b) => ({ x: a.x + b.x, y: a.y + b.y }),
     sub: (a, b) => ({ x: a.x - b.x, y: a.y - b.y }),
     scale: (a, s) => ({ x: a.x * s, y: a.y * s }),
@@ -867,30 +593,32 @@
     norm: a => { const l = Math.hypot(a.x, a.y) || 1; return { x: a.x / l, y: a.y / l }; },
     perp: a => ({ x: -a.y, y: a.x }),
     foot: (P, A, B) => {
-      const AB = Vec.sub(B, A);
-      const t = Vec.dot(Vec.sub(P, A), AB) / (Vec.dot(AB, AB) || 1);
-      return Vec.add(A, Vec.scale(AB, t));
+      const AB = Geo.sub(B, A);
+      const t = Geo.dot(Geo.sub(P, A), AB) / (Geo.dot(AB, AB) || 1);
+      return Geo.add(A, Geo.scale(AB, t));
     },
-    circumcenter: (A, B, C) => {
+    M: (A, B, C) => {
       const d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
-      if (Math.abs(d) < 1e-6) return Vec.mid(A, B);
+      if (Math.abs(d) < 1e-6) return Geo.mid(A, B);
       const a2 = A.x * A.x + A.y * A.y, b2 = B.x * B.x + B.y * B.y, c2 = C.x * C.x + C.y * C.y;
       return {
         x: (a2 * (B.y - C.y) + b2 * (C.y - A.y) + c2 * (A.y - B.y)) / d,
         y: (a2 * (C.x - B.x) + b2 * (A.x - C.x) + c2 * (B.x - A.x)) / d
       };
     },
-    incenter: (A, B, C) => {
-      const a = Vec.dist(B, C), b = Vec.dist(A, C), c = Vec.dist(A, B);
+    W: (A, B, C) => {
+      const a = Geo.dist(B, C), b = Geo.dist(A, C), c = Geo.dist(A, B);
       const p = a + b + c;
       return { x: (a * A.x + b * B.x + c * C.x) / p, y: (a * A.y + b * B.y + c * C.y) / p };
     },
-    centroid: (A, B, C) => ({ x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 }),
-    orthocenter: (A, B, C) => {
-      const M = Vec.circumcenter(A, B, C);
-      return { x: A.x + B.x + C.x - 2 * M.x, y: A.y + B.y + C.y - 2 * M.y };
+    S: (A, B, C) => ({ x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 }),
+    H: (A, B, C) => {
+      const m = Geo.M(A, B, C);
+      return { x: A.x + B.x + C.x - 2 * m.x, y: A.y + B.y + C.y - 2 * m.y };
     },
-    angleArc: (V, P1, P2, r = 24) => {
+    inRadius: (A, B, C) => Geo.dist(Geo.W(A, B, C), Geo.foot(Geo.W(A, B, C), A, B)),
+    circumRadius: (A, B, C) => Geo.dist(Geo.M(A, B, C), A),
+    arcPath: (V, P1, P2, r = 24) => {
       const a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
       const a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
       let diff = a2 - a1;
@@ -898,1098 +626,1275 @@
       while (diff > Math.PI) diff -= 2 * Math.PI;
       const start = diff >= 0 ? a1 : a2;
       const end = diff >= 0 ? a2 : a1;
-      const sweep = Math.abs(diff);
       const x1 = V.x + r * Math.cos(start), y1 = V.y + r * Math.sin(start);
       const x2 = V.x + r * Math.cos(end), y2 = V.y + r * Math.sin(end);
-      const large = sweep > Math.PI ? 1 : 0;
-      const midA = start + sweep / 2;
-      return {
-        d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`,
-        lx: V.x + (r + 14) * Math.cos(midA),
-        ly: V.y + (r + 14) * Math.sin(midA)
-      };
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${Math.abs(diff) > Math.PI ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     }
   };
 
   /* =========================================================================
-     5. NAVIGATION & VIEW ROUTER
+     3. STAMMDATEN: KOMPETENZEN, LEVEL, FEHLERTAGS, CRC32
      ========================================================================= */
-  let currentTab = 'start';
-  let algebraSub = 'eq';
-  let geoSub = 'quiz';
+  const STORAGE_KEY = 'mathe_mission_8a_v2';
 
-  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const COMPETENCIES = [
+    { id: 1, title: 'Gleichungen mit einer Variablen durch Ausmultiplizieren, Ausklammern und Äquivalenzumformungen lösen', ref: 'S. 22 Nr. 10, S. 90 Nr. 5, S. 100 Nr. 12, S. 102 Nr. 7', topic: 'algebra' },
+    { id: 2, title: 'Gleichungen zielgerichtet umformen und fehlerhafte Äquivalenzumformungen erkennen', ref: 'S. 22, S. 100', topic: 'algebra' },
+    { id: 3, title: 'Ungleichungen mit einer Variablen durch Äquivalenzumformungen lösen', ref: 'AB, S. 27 Nr. 8, S. 91 Nr. 8', topic: 'ungl' },
+    { id: 4, title: 'Rätsel und mathematische Probleme in Gleichungen & Ungleichungen übersetzen und lösen', ref: 'AB, S. 98 Nr. 4, 9; S. 100 Nr. 15', topic: 'texte' },
+    { id: 5, title: 'Mittelsenkrechte und Winkelhalbierende erklären und mit Zirkel und Lineal konstruieren', ref: 'AB, S. 34 Nr. 4, 5; S. 62 Nr. 1', topic: 'geo' },
+    { id: 6, title: 'Umkreis (M) und Inkreis (W) eines Dreiecks konstruieren', ref: 'AB, S. 40 Nr. 8, 9', topic: 'geo' },
+    { id: 7, title: 'Seitenhalbierende + Schwerpunkt (S) sowie Höhen + Höhenschnittpunkt (H) konstruieren', ref: 'AB, S. 40 Nr. 12, S. 41 Nr. 14, S. 62 Nr. 1', topic: 'geo' },
+    { id: 8, title: 'Geometrische Konstruktionen zur Beantwortung von Fragestellungen nutzen', ref: 'S. 61 Nr. 2, 3; S. 63 Nr. 9, 12', topic: 'geo' },
+    { id: 9, title: 'Dreiecke aus gegebenen Winkel- und verschiedenen Seitenmaßen (inkl. h, s, w, r_u) konstruieren', ref: 'S. 45 Nr. 4, 5, 6, 11', topic: 'geo' },
+    { id: 10, title: 'Satz des Thales erklären und damit rechtwinklige Dreiecke konstruieren', ref: 'S. 61 Nr. 5', topic: 'thales' },
+    { id: 11, title: 'Unbekannte Winkel in Dreiecken mit dem Satz des Thales bestimmen', ref: 'S. 48 Nr. 8, S. 62 Nr. 3', topic: 'thales' }
+  ];
+
+  const LEVEL_DEFS = [
+    { id: 'A1', path: 'A', title: 'Basis-Gleichungen & Strategie', tasks: 4, topic: 'algebra' },
+    { id: 'A2', path: 'A', title: 'Klammern, Binome & Fehlerjagd', tasks: 4, topic: 'algebra' },
+    { id: 'A3', path: 'A', title: 'Nullprodukt, Brüche & Sonderfälle', tasks: 4, topic: 'algebra' },
+    { id: 'A4', path: 'A', title: 'Ungleichungen & Zahlengerade', tasks: 4, topic: 'ungl' },
+    { id: 'A5', path: 'A', title: 'Rätsel & Text-Übersetzer', tasks: 4, topic: 'texte' },
+    { id: 'G1', path: 'G', title: 'Linien- & Begriffs-Boss', tasks: 5, topic: 'geo' },
+    { id: 'G2', path: 'G', title: 'Mittelsenkrechte & Winkelhalbierende', tasks: 4, topic: 'geo' },
+    { id: 'G3', path: 'G', title: 'Umkreis M, Inkreis W & Schwerpunkt S', tasks: 4, topic: 'geo' },
+    { id: 'G4', path: 'G', title: 'Höhen H & besondere Dreiecke', tasks: 4, topic: 'geo' },
+    { id: 'G5', path: 'G', title: 'Satz des Thales & Winkeldetektiv', tasks: 4, topic: 'thales' },
+    { id: 'BOSS', path: 'B', title: 'Übungsklassenarbeit (Boss)', tasks: 10, topic: 'mix' }
+  ];
+
+  const ERROR_LABELS = {
+    minusklammer: 'Minusklammer −(...)',
+    binom_mittelterm: 'Binom-Mittelterm ±2ab',
+    vorzeichen_ungl: 'Ungleichheitszeichen nicht gedreht',
+    partial_div: 'Nur einen Summanden geteilt',
+    aequiv_vorzeichen: 'Vorzeichen beim Umformen',
+    nullprodukt_vergessen: 'Zweite Lösung beim Nullprodukt vergessen',
+    sonderfall: 'Sonderfall (leer / ℚ) verwechselt',
+    linien_verwechselt: 'Linien/Punkte (M, W, S, H) verwechselt',
+    thales_winkel: 'Thales-Winkel / Basiswinkel',
+    hybrid_lage: 'Lage (innen/außen) oder Eindeutigkeit'
+  };
+
+  const TOPIC_LABELS = {
+    algebra: 'Gleichungen & Terme',
+    ungl: 'Ungleichungen',
+    texte: 'Textaufgaben',
+    geo: 'Besondere Linien & Hybrid',
+    thales: 'Satz des Thales'
+  };
+
+  function crc32(str) {
+    let c = 0xffffffff;
+    for (let i = 0; i < str.length; i++) {
+      c ^= str.charCodeAt(i);
+      for (let j = 0; j < 8; j++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+    return ((c ^ 0xffffffff) >>> 0).toString(16).padStart(8, '0').toUpperCase();
+  }
+  const b64uEnc = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64uDec = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+
+  function makeEmptyState() {
+    const levels = {};
+    LEVEL_DEFS.forEach(l => levels[l.id] = { done: false, stars: 0, bestFirstPct: 0, attempts: 0, hints: 0, notausgang: 0, lastDate: '' });
+    const topics = {};
+    Object.keys(TOPIC_LABELS).forEach(k => topics[k] = { solved: 0, firstTry: 0, explainViews: 0, hintsUsed: 0, notausgangUsed: 0, fastClicks: 0 });
+    return {
+      v: 2, name: 'Lernender', dark: false, xp: 0, streak: 0,
+      self: Object.fromEntries(COMPETENCIES.map(c => [c.id, 3])),
+      levels,
+      topics,
+      errors: Object.fromEntries(Object.keys(ERROR_LABELS).map(k => [k, 0])),
+      hybridSelf: { genau: 0, leicht: 0, verfehlt: 0 }
+    };
+  }
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const r = localStorage.getItem(STORAGE_KEY);
+      if (!r) return makeEmptyState();
+      const p = JSON.parse(r);
+      const base = makeEmptyState();
+      return {
+        ...base, ...p,
+        levels: { ...base.levels, ...(p.levels || {}) },
+        topics: { ...base.topics, ...(p.topics || {}) },
+        errors: { ...base.errors, ...(p.errors || {}) },
+        hybridSelf: { ...base.hybridSelf, ...(p.hybridSelf || {}) },
+        self: { ...base.self, ...(p.self || {}) }
+      };
+    } catch { return makeEmptyState(); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    syncHeader();
+  }
+  function syncHeader() {
+    document.getElementById('h-streak').textContent = `🔥 ${state.streak}`;
+    document.getElementById('h-xp').textContent = `${state.xp} XP`;
+    document.body.classList.toggle('dark', !!state.dark);
+    document.getElementById('theme-btn').textContent = state.dark ? '☀️' : '🌙';
+  }
+  const todayStr = () => new Date().toISOString().slice(0, 10);
+  const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
 
-  function navigate(tab, sub) {
-    currentTab = tab;
-    if (tab === 'algebra' && sub) algebraSub = sub;
-    if (tab === 'geometrie' && sub) geoSub = sub;
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  /* =========================================================================
+     4. MODAL-SYSTEM (ERKLÄR'S MIR! / NOTAUSGANG)
+     ========================================================================= */
+  function openModal(title, html, onClose) {
+    const root = document.getElementById('modal-root');
+    root.classList.remove('hidden');
+    root.innerHTML = `
+      <div class="modal-backdrop" id="m-bg">
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="card-head" style="margin-bottom:10px;">
+            <h3 style="font-size:16px;">${title}</h3>
+            <button class="btn btn-sm" id="m-close">Schließen</button>
+          </div>
+          <div>${html}</div>
+        </div>
+      </div>
+    `;
+    const close = () => { root.classList.add('hidden'); root.innerHTML = ''; if (onClose) onClose(); };
+    root.querySelector('#m-close').addEventListener('click', close);
+    root.querySelector('#m-bg').addEventListener('click', e => { if (e.target.id === 'm-bg') close(); });
+    return { root, close };
+  }
+
+  const EXPLAIN_LIBRARY = {
+    algebra: {
+      title: '💡 Prinzip: Gleichungen zielgerichtet lösen',
+      html: `
+        <div class="callout c-info"><div class="c-title">Günstige Strategie (S. 22)</div>
+          1. Zuerst Klammern lösen & zusammenfassen.<br>
+          2. Alle x-Terme auf eine Seite (addieren/subtrahieren).<br>
+          3. Alle Zahlen ohne x auf die andere Seite.<br>
+          4. Erst am Ende multiplizieren/dividieren!
+        </div>
+        <div class="small muted" style="margin:6px 0;"><strong>Musterbeispiel (andere Zahlen!):</strong></div>
+        <div class="step-line"><span>2·(x − 3) = 14 − 2x</span><span style="color:var(--accent);">Klammer lösen</span></div>
+        <div class="step-line"><span>2x − 6 = 14 − 2x</span><span style="color:var(--accent);">| +2x</span></div>
+        <div class="step-line"><span>4x − 6 = 14</span><span style="color:var(--accent);">| +6</span></div>
+        <div class="step-line"><span>4x = 20</span><span style="color:var(--accent);">| :4 → x = 5</span></div>
+        <div class="callout c-warn"><div class="c-title">Typische Stolperfallen</div>
+          • Bei <strong>−(x + 4)</strong> drehen sich ALLE Vorzeichen in der Klammer: <strong>−x − 4</strong>.<br>
+          • Bei <strong>(a + b)²</strong> nie das Mittelglied <strong>+2ab</strong> vergessen.<br>
+          • Bei <strong>x·(x − 3) = 0</strong> nie durch x teilen! Beide Lösungen: <strong>L = {0; 3}</strong>.
+        </div>`
+    },
+    ungl: {
+      title: '💡 Prinzip: Ungleichungen & Zahlengerade',
+      html: `
+        <div class="callout c-warn"><div class="c-title">Goldene Regel</div>
+          Multipliziert oder dividiert man eine Ungleichung mit einer <strong>negativen Zahl</strong>, so <strong>dreht sich das Zeichen um</strong>!
+        </div>
+        <div class="step-line"><span>−2x + 4 ≤ 10</span><span style="color:var(--accent);">| −4</span></div>
+        <div class="step-line"><span>−2x ≤ 6</span><span style="color:var(--accent);">| :(−2) ↻ Zeichen dreht!</span></div>
+        <div class="step-line"><span>x ≥ −3</span><span style="color:var(--accent);">L = {x | x ≥ −3}</span></div>
+        <div class="callout c-info">
+          <strong>Zahlengerade:</strong><br>
+          • <strong>&lt; oder &gt;</strong> → offener Kreis ○ (Grenze gehört nicht dazu)<br>
+          • <strong>≤ oder ≥</strong> → ausgefüllter Punkt ● (Grenze gehört dazu)
+        </div>`
+    },
+    texte: {
+      title: '💡 Prinzip: Textaufgaben in 3 Schritten übersetzen',
+      html: `
+        <div class="callout c-info">
+          1. <strong>Variable festlegen:</strong> Was wird gesucht? → x.<br>
+          2. <strong>Wörter übersetzen:</strong> „doppelt“ = 2x, „vermindert um 5“ = −5, „zusammen“ = +, „mehr als“ = &gt;.<br>
+          3. <strong>Lösen & Probe am Text!</strong>
+        </div>
+        <div class="step-line"><span>Beispiel: „Das Dreifache minus 4 ist 11.“</span><span style="color:var(--accent);">3x − 4 = 11 → x = 5</span></div>`
+    },
+    geo: {
+      title: '💡 Prinzip: Die 4 besonderen Linien & Punkte',
+      html: `
+        <div class="callout c-info">
+          • <strong>Mittelsenkrechte</strong> → Umkreismittelpunkt <strong>M</strong> (gleicher Abstand zu allen <em>Ecken</em>).<br>
+          • <strong>Winkelhalbierende</strong> → Inkreismittelpunkt <strong>W</strong> (gleicher Abstand zu allen <em>Seiten</em>).<br>
+          • <strong>Seitenhalbierende</strong> → Schwerpunkt <strong>S</strong> (Balancepunkt, <em>immer innen</em>).<br>
+          • <strong>Höhe</strong> → Höhenschnittpunkt <strong>H</strong> (senkrecht zur Gegenseite).
+        </div>
+        <div class="callout c-warn"><div class="c-title">Lage merken!</div>
+          <strong>W</strong> und <strong>S</strong> liegen <em>immer innerhalb</em>.<br>
+          <strong>M</strong> und <strong>H</strong> liegen im stumpfwinkligen Dreieck <em>außerhalb</em>!
+        </div>`
+    },
+    thales: {
+      title: '💡 Prinzip: Satz des Thales & Winkeldetektiv',
+      html: `
+        <div class="callout c-info">
+          Liegt Punkt C auf dem Halbkreis über der Strecke AB, hat das Dreieck ABC bei C <strong>immer einen rechten Winkel (γ = 90°)</strong>.
+        </div>
+        <div class="callout c-warn"><div class="c-title">3-Schritte-Begründungskette</div>
+          1. <strong>Thales:</strong> γ = 90° (da C auf dem Halbkreis liegt).<br>
+          2. <strong>Gleichschenklige Teildreiecke:</strong> MA = MB = MC = r → Basiswinkel sind gleich groß!<br>
+          3. <strong>Winkelsumme im Dreieck:</strong> 180° → fehlenden Winkel ausrechnen.
+        </div>`
+    }
+  };
+
+  /* =========================================================================
+     5. AUFGABEN-GENERATOREN (ALLE TYPEN, DYNAMISCH & GLATT)
+     ========================================================================= */
+  function genLinearEq() {
+    const x = randInt(-5, 8);
+    const a = randInt(2, 6), c = randInt(1, 4);
+    if (a === c) return genLinearEq();
+    const b = randInt(-10, 10);
+    const d = (a - c) * x + b;
+    const eqStr = `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c === 1 ? '' : c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}`;
+    return {
+      kind: 'input', topic: 'algebra',
+      label: 'Lineare Gleichung lösen',
+      prompt: 'Löse die Gleichung (gib z.B. x = 5 oder einfach 5 ein):',
+      display: eqStr,
+      hint: `Bringe zuerst ${c === 1 ? 'x' : c + 'x'} auf die linke Seite (${a}x − ${c}x), danach die Zahl ${b >= 0 ? '− ' + b : '+ ' + Math.abs(b)} auf die rechte Seite.`,
+      solutionSteps: [
+        `${eqStr}   | −${c === 1 ? '' : c}x`,
+        `${a - c}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${d}   | ${b >= 0 ? '−' + b : '+' + Math.abs(b)}`,
+        `${a - c}x = ${(a - c) * x}   | :${a - c}`,
+        `x = ${x}   →   L = {${x}}`
+      ],
+      check(val) {
+        const clean = normMath(val);
+        if (clean === String(x) || clean === `x=${x}` || clean === `L={${x}}` || clean === `{${x}}`) return { ok: true };
+        try {
+          const parsed = parseRel(val);
+          const orig = parseRel(eqStr);
+          if (parsed.op === '=' && areEquivalent(orig, parsed)) {
+            if (parsed.L.eq(Poly.x()) && parsed.R.isConst()) return { ok: true };
+            return { ok: false, msg: 'Dieser Umformungsschritt ist zwar richtig, aber löse bitte noch bis x = … auf!', tag: 'aequiv_vorzeichen' };
+          }
+        } catch {}
+        return { ok: false, msg: `Prüfe die Vorzeichen beim Umformen! Tipp: Die Probe für deinen Wert stimmt nicht.`, tag: 'aequiv_vorzeichen' };
+      }
+    };
+  }
+
+  function genBracketEq() {
+    const x = randInt(-3, 6);
+    const k = randInt(2, 4), m = randInt(1, 5);
+    const n = randInt(1, 4);
+    const rhs = k * (x + m) - (x - n);
+    const eqStr = `${k}·(x + ${m}) − (x − ${n}) = ${rhs}`;
+    return {
+      kind: 'input', topic: 'algebra',
+      label: 'Ausmultiplizieren & Minusklammer',
+      prompt: 'Löse die Klammern sauber auf und bestimme x:',
+      display: eqStr,
+      hint: `Achtung Minusklammer: −(x − ${n}) = −x + ${n}! Multipliziere außerdem ${k}·(x + ${m}) aus.`,
+      solutionSteps: [
+        `${eqStr}`,
+        `${k}x + ${k * m} − x + ${n} = ${rhs}   (Klammern lösen)`,
+        `${k - 1}x + ${k * m + n} = ${rhs}   | −${k * m + n}`,
+        `${k - 1}x = ${(k - 1) * x}   | :${k - 1}  →  x = ${x}`
+      ],
+      check(val) {
+        const clean = normMath(val);
+        if (clean === String(x) || clean === `x=${x}` || clean === `L={${x}}`) return { ok: true };
+        return { ok: false, msg: `Achtung auf die Minusklammer −(x − ${n})! Beide Vorzeichen in der Klammer drehen sich um.`, tag: 'minusklammer' };
+      }
+    };
+  }
+
+  function genErrorHunt() {
+    const pool = [
+      {
+        label: 'Fehlerjagd (Typ „Lisa“, S. 22)',
+        prompt: 'Tippe die fehlerhafte Zeile an und prüfe den Grund:',
+        lines: [
+          { t: '3x − 8 = 12 − x', op: '| +x' },
+          { t: '4x − 8 = 12', op: '| :4' },
+          { t: '4x − 8 = 3', op: '| +8' },
+          { t: '4x = 11', op: '' }
+        ],
+        errIdx: 2,
+        opts: ['Links wurde bei | :4 gar nicht durch 4 geteilt.', 'Vorzeichenfehler bei | +x.', '12 : 4 ist falsch.', 'Kein Fehler.'],
+        ans: 0, tag: 'partial_div',
+        hint: 'Vergleiche Zeile 2 mit Zeile 3: Was ist mit dem Term 4x − 8 passiert?',
+        exp: 'Bei | :4 müssen ALLE Summanden auf beiden Seiten geteilt werden – links wurde überhaupt nicht geteilt.'
+      },
+      {
+        label: 'Fehlerjagd (Typ Binom & Minusklammer)',
+        prompt: 'Welche Zeile enthält den Doppelfehler?',
+        lines: [
+          { t: '(x + 4)² − (x + 16)', op: 'auflösen' },
+          { t: '= x² + 16 − x + 16', op: 'zusammenfassen' },
+          { t: '= x² − x + 32', op: '' }
+        ],
+        errIdx: 1,
+        opts: ['Mittelglied +8x fehlt UND −(x + 16) falsch aufgelöst.', 'x² wurde falsch gerechnet.', '16 + 16 ist 30.', 'Kein Fehler.'],
+        ans: 0, tag: 'binom_mittelterm',
+        hint: 'Schau dir (x + 4)² und −(x + 16) in Zeile 2 ganz genau an.',
+        exp: 'Richtig: (x + 4)² = x² + 8x + 16 und −(x + 16) = −x − 16. Ergebnis: x² + 7x.'
+      }
+    ];
+    const p = pick(pool);
+    return {
+      kind: 'mc', topic: 'algebra',
+      label: p.label, prompt: p.prompt,
+      display: p.lines.map((l, i) => `${i + 1}.  ${l.t}   ${l.op}`).join('\n'),
+      opts: p.opts, ans: p.ans, tag: p.tag,
+      hint: p.hint,
+      solutionSteps: [`Fehler in Zeile ${p.errIdx + 1}: ${p.exp}`]
+    };
+  }
+
+  function genNullprodEq() {
+    const a = randInt(2, 5), b = randInt(2, 7);
+    const eqStr = `${a}x² − ${a * b}x = 0`;
+    return {
+      kind: 'input', topic: 'algebra',
+      label: 'Ausklammern / Satz vom Nullprodukt',
+      prompt: 'Gib BEIDE Lösungen an (z.B. 0; ' + b + '):',
+      display: eqStr,
+      hint: `Klammere ${a}x aus: ${a}x·(x − ${b}) = 0. Wann ist ein Produkt 0?`,
+      solutionSteps: [
+        `${eqStr}`,
+        `${a}x·(x − ${b}) = 0   (Ausklammern)`,
+        `x₁ = 0   oder   x − ${b} = 0  →  x₂ = ${b}`,
+        `L = {0; ${b}}`
+      ],
+      check(val) {
+        const nums = (val.match(/-?\d+/g) || []).map(Number);
+        if (nums.includes(0) && nums.includes(b)) return { ok: true };
+        if (nums.length === 1 && nums[0] === b) return { ok: false, msg: 'Achtung: Du hast x₁ = 0 vergessen! Nie durch x teilen, sondern ausklammern!', tag: 'nullprodukt_vergessen' };
+        return { ok: false, msg: `Klammere ${a}x aus und setze jeden Faktor gleich 0.`, tag: 'nullprodukt_vergessen' };
+      }
+    };
+  }
+
+  function genSpecialEq() {
+    const isEmpty = Math.random() < 0.5;
+    const k = randInt(2, 7);
+    const eqStr = isEmpty ? `3x + ${k} = 3x − ${k}` : `2·(x + ${k}) = 2x + ${2 * k}`;
+    return {
+      kind: 'mc', topic: 'algebra',
+      label: 'Sonderfall erkennen',
+      prompt: 'Welche Lösungsmenge gehört zu dieser Gleichung?',
+      display: eqStr,
+      opts: ['Leere Lösungsmenge L = { }', 'Alle rationalen Zahlen L = ℚ', 'Genau eine Lösung L = {0}', `Genau eine Lösung L = {${k}}`],
+      ans: isEmpty ? 0 : 1, tag: 'sonderfall',
+      hint: isEmpty ? 'Ziehe 3x ab. Ist das Ergebnis wahr oder falsch?' : 'Multipliziere links aus und vergleiche beide Seiten.',
+      solutionSteps: [
+        isEmpty ? `${k} = −${k} ist IMMER falsch → L = { }` : `2x + ${2 * k} = 2x + ${2 * k} ist IMMER wahr → L = ℚ`
+      ]
+    };
+  }
+
+  function genInequalityTask() {
+    const neg = Math.random() < 0.7;
+    const a = randInt(2, 5);
+    const bound = randInt(-4, 5);
+    const b = randInt(-6, 6);
+    const op = pick(['<', '>', '≤', '≥']);
+    const eqStr = neg
+      ? `−${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${-a * bound + b}`
+      : `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${a * bound + b}`;
+    const solOp = neg ? flipOp(op) : op;
+    return {
+      kind: 'ineq', topic: 'ungl',
+      label: neg ? 'Ungleichung (Zeichen drehen!)' : 'Ungleichung lösen',
+      prompt: 'Stelle die Lösungsmenge exakt an der Zahlengeraden ein:',
+      display: eqStr,
+      bound, op: solOp, neg,
+      hint: neg ? `Du musst am Ende durch −${a} teilen – dreht sich das Zeichen um?` : `Teile durch +${a}, das Zeichen bleibt gleich.`,
+      solutionSteps: [
+        `${eqStr}`,
+        `L = {x | x ${solOp} ${bound}}  (${solOp === '≤' || solOp === '≥' ? 'ausgefüllter Punkt ●' : 'offener Kreis ○'})`
+      ]
+    };
+  }
+
+  function genTextTask() {
+    const bank = [
+      {
+        label: 'Zahlenrätsel',
+        prompt: 'Das Doppelte einer Zahl vermindert um 10 ergibt 14.',
+        step1Q: 'Wofür steht x?', opts1: ['gesuchte Zahl', 'Ergebnis 14'], ans1: 0,
+        tokens: ['2x', '−', '10', '=', '14', '+'], target: '2x-10=14', sol: 12,
+        hint: '„doppelt“ = 2x, „vermindert um 10“ = −10.'
+      },
+      {
+        label: 'Altersrätsel',
+        prompt: 'Mutter und Sohn sind zusammen 44 Jahre alt. Die Mutter ist dreimal so alt wie der Sohn.',
+        step1Q: 'Wofür steht x?', opts1: ['Alter des Sohnes', 'Summe 44'], ans1: 0,
+        tokens: ['x', '+', '3x', '=', '44', '−'], target: 'x+3x=44', sol: 11,
+        hint: 'Sohn: x, Mutter: 3x. Zusammen: x + 3x = 44.'
+      },
+      {
+        label: 'Konzert-Ungleichung',
+        prompt: '300 Sitzplätze und 500 Stehplätze. Sitzplätze kosten 10 € mehr als Stehplätze (x). Einnahme > 20 000 €.',
+        step1Q: 'Wofür steht x?', opts1: ['Preis Stehplatz (€)', 'Anzahl Karten'], ans1: 0,
+        tokens: ['800x', '+', '3000', '>', '20000', '<'], target: '800x+3000>20000', sol: 21.25,
+        hint: '300·(x+10) + 500x = 800x + 3000 > 20000.'
+      }
+    ];
+    const t = pick(bank);
+    return {
+      kind: 'text3', topic: 'texte',
+      label: t.label, prompt: t.prompt,
+      step1Q: t.step1Q, opts1: t.opts1, ans1: t.ans1,
+      tokens: t.tokens, target: t.target, sol: t.sol,
+      hint: t.hint,
+      solutionSteps: [`Gleichung/Ungleichung: ${t.target}`, `Lösung: x = ${String(t.sol).replace('.', ',')}`]
+    };
+  }
+
+  function genGeoConcept() {
+    const items = [
+      { q: 'Welche Linie schneidet sich im Umkreismittelpunkt M?', opts: ['Mittelsenkrechte', 'Winkelhalbierende', 'Seitenhalbierende', 'Höhe'], ans: 0, exp: 'M hat von allen drei Ecken denselben Abstand → Mittelsenkrechten.' },
+      { q: 'Welche Linie führt zum Inkreismittelpunkt W?', opts: ['Winkelhalbierende', 'Mittelsenkrechte', 'Seitenhalbierende', 'Höhe'], ans: 0, exp: 'W berührt alle drei Seiten → Winkelhalbierenden.' },
+      { q: 'Welcher Punkt ist der Balancepunkt eines dreieckigen Tisches?', opts: ['Schwerpunkt S', 'Umkreismittelpunkt M', 'Höhenschnittpunkt H', 'Inkreismittelpunkt W'], ans: 0, exp: 'S ist der Schnittpunkt der drei Seitenhalbierenden.' },
+      { q: 'Wahr oder falsch: Der Inkreismittelpunkt W liegt immer innerhalb des Dreiecks.', opts: ['Wahr', 'Falsch'], ans: 0, exp: 'Richtig! W und S liegen immer innerhalb.' },
+      { q: 'Wahr oder falsch: Der Höhenschnittpunkt H liegt im stumpfwinkligen Dreieck immer innen.', opts: ['Wahr', 'Falsch'], ans: 1, exp: 'Falsch! Im stumpfwinkligen Dreieck liegen H und M außerhalb.' }
+    ];
+    const p = pick(items);
+    return {
+      kind: 'mc', topic: 'geo', label: 'Linien & Begriffe',
+      prompt: p.q, display: '', opts: p.opts, ans: p.ans, tag: 'linien_verwechselt',
+      hint: 'Denke an den Merkkasten: Ecken = M, Seiten = W, Balance = S, senkrecht = H.',
+      solutionSteps: [p.exp]
+    };
+  }
+
+  function genHybridTask(mode) {
+    const shapes = {
+      spitz: { A: { x: 80, y: 205 }, B: { x: 300, y: 205 }, C: { x: 185, y: 72 }, lage: 'innerhalb', title: 'spitzwinkliges Dreieck' },
+      stumpf: { A: { x: 135, y: 205 }, B: { x: 310, y: 205 }, C: { x: 65, y: 105 }, lage: 'außerhalb', title: 'stumpfwinkliges Dreieck' }
+    };
+    const sk = mode === 'H' ? 'stumpf' : pick(['spitz', 'stumpf']);
+    const s = shapes[sk];
+    const P = mode === 'M' ? Geo.M(s.A, s.B, s.C) : mode === 'W' ? Geo.W(s.A, s.B, s.C) : mode === 'S' ? Geo.S(s.A, s.B, s.C) : Geo.H(s.A, s.B, s.C);
+    const scalePxPerCm = 32; // 1 cm = 32 px
+    const rCm = mode === 'M' ? +(Geo.circumRadius(s.A, s.B, s.C) / scalePxPerCm).toFixed(1) : mode === 'W' ? +(Geo.inRadius(s.A, s.B, s.C) / scalePxPerCm).toFixed(1) : null;
+    const expectedLage = (mode === 'W' || mode === 'S') ? 'innerhalb' : s.lage;
+    const pName = mode === 'M' ? 'Umkreismittelpunkt M' : mode === 'W' ? 'Inkreismittelpunkt W' : mode === 'S' ? 'Schwerpunkt S' : 'Höhenschnittpunkt H';
+
+    const svgMuster = `
+      <svg viewBox="0 0 380 260">
+        <polygon points="${s.A.x},${s.A.y} ${s.B.x},${s.B.y} ${s.C.x},${s.C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+        ${mode === 'M' ? `<circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="${Geo.circumRadius(s.A, s.B, s.C).toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="2"/>` : ''}
+        ${mode === 'W' ? `<circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="${Geo.inRadius(s.A, s.B, s.C).toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="2"/>` : ''}
+        <circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="5" fill="var(--red)"/>
+        <text x="${P.x + 8}" y="${P.y - 6}" font-size="13" font-weight="800" fill="var(--red)">${mode}</text>
+        <text x="${s.A.x - 14}" y="${s.A.y + 16}" font-size="12" font-weight="700" fill="var(--text)">A</text>
+        <text x="${s.B.x + 6}" y="${s.B.y + 16}" font-size="12" font-weight="700" fill="var(--text)">B</text>
+        <text x="${s.C.x - 4}" y="${s.C.y - 10}" font-size="12" font-weight="700" fill="var(--text)">C</text>
+      </svg>
+    `;
+
+    return {
+      kind: 'hybrid', topic: 'geo',
+      label: `Hybrid-Konstruktion: ${pName}`,
+      prompt: `Konstruiere zuerst auf Papier ein ${s.title} ABC und bestimme den ${pName}. Beantworte dann die Kontrollfrage zur Zeichnung:`,
+      q1: `Wo liegt der Punkt ${mode} bei diesem ${s.title}?`,
+      opts1: ['innerhalb', 'genau auf einer Seite', 'außerhalb'],
+      ans1: ['innerhalb', 'genau auf einer Seite', 'außerhalb'].indexOf(expectedLage),
+      rCm, mode, svgMuster,
+      hint: (mode === 'W' || mode === 'S') ? 'Inkreis W und Schwerpunkt S liegen bei jedem Dreieck innerhalb!' : `Im ${s.title} liegt ${mode} ${expectedLage}!`,
+      solutionSteps: [
+        `Punkt ${mode} liegt ${expectedLage} des Dreiecks.`,
+        rCm ? `Kontrollradius: r ≈ ${String(rCm).replace('.', ',')} cm (±0,3 cm Toleranz).` : `Prüfe den Schnittpunkt mit deiner Papierzeichnung.`
+      ]
+    };
+  }
+
+  function genThalesDetektiv() {
+    const alpha = pick([26, 32, 38, 44, 52, 58, 64]);
+    const beta = 90 - alpha;
+    const rad = (2 * beta * Math.PI) / 180;
+    const M = { x: 190, y: 175 }, R = 110;
+    const A = { x: M.x - R, y: M.y }, B = { x: M.x + R, y: M.y };
+    const C = { x: M.x + R * Math.cos(Math.PI - rad), y: M.y - R * Math.sin(Math.PI - rad) };
+    const svg = `
+      <svg viewBox="0 0 380 210">
+        <path d="M ${A.x} ${A.y} A ${R} ${R} 0 0 1 ${B.x} ${B.y}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5,4"/>
+        <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x.toFixed(1)},${C.y.toFixed(1)}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+        <line x1="${M.x}" y1="${M.y}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="var(--amber)" stroke-width="2"/>
+        <circle cx="${M.x}" cy="${M.y}" r="4" fill="var(--amber)"/>
+        <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="4" fill="var(--accent)"/>
+        <text x="${A.x - 14}" y="${A.y + 16}" font-size="12" font-weight="700" fill="var(--text)">A</text>
+        <text x="${B.x + 6}" y="${B.y + 16}" font-size="12" font-weight="700" fill="var(--text)">B</text>
+        <text x="${M.x - 5}" y="${M.y + 16}" font-size="11" font-weight="700" fill="var(--amber)">M</text>
+        <text x="${C.x - 6}" y="${C.y - 10}" font-size="12" font-weight="700" fill="var(--accent)">C</text>
+        <text x="${A.x + 22}" y="${A.y - 8}" font-size="12" font-weight="800" fill="var(--blue)">α=${alpha}°</text>
+        <text x="${B.x - 44}" y="${B.y - 8}" font-size="12" font-weight="800" fill="var(--red)">β=?</text>
+      </svg>
+    `;
+    return {
+      kind: 'input', topic: 'thales',
+      label: 'Winkeldetektiv (Satz des Thales)',
+      prompt: `Gegeben: α = ${alpha}°. Berechne β in Grad (nur Zahl eingeben):`,
+      svg,
+      hint: 'Nach dem Satz des Thales ist γ = 90°. Winkelsumme im Dreieck ABC ist 180°.',
+      solutionSteps: [
+        '1. Satz des Thales → γ = 90°',
+        `2. Winkelsumme 180° → β = 180° − 90° − ${alpha}° = ${beta}°`
+      ],
+      check(val) {
+        const n = parseInt(normMath(val), 10);
+        if (n === beta) return { ok: true };
+        return { ok: false, msg: `Prüfe deine Rechnung: γ = 90° (Thales). Ziehe 90° und ${alpha}° von 180° ab!`, tag: 'thales_winkel' };
+      }
+    };
+  }
+
+  function buildTasksForLevel(levelId) {
+    switch (levelId) {
+      case 'A1': return [genLinearEq(), genLinearEq(), genLinearEq(), genLinearEq()];
+      case 'A2': return [genBracketEq(), genErrorHunt(), genBracketEq(), genErrorHunt()];
+      case 'A3': return [genNullprodEq(), genSpecialEq(), genNullprodEq(), genSpecialEq()];
+      case 'A4': return [genInequalityTask(), genInequalityTask(), genInequalityTask(), genInequalityTask()];
+      case 'A5': return [genTextTask(), genTextTask(), genTextTask(), genTextTask()];
+      case 'G1': return [genGeoConcept(), genGeoConcept(), genGeoConcept(), genGeoConcept(), genGeoConcept()];
+      case 'G2': return [genHybridTask('M'), genGeoConcept(), genHybridTask('W'), genGeoConcept()];
+      case 'G3': return [genHybridTask('M'), genHybridTask('W'), genHybridTask('S'), genGeoConcept()];
+      case 'G4': return [genHybridTask('H'), genGeoConcept(), genHybridTask('H'), genHybridTask('S')];
+      case 'G5': return [genThalesDetektiv(), genThalesDetektiv(), genThalesDetektiv(), genThalesDetektiv()];
+      case 'BOSS': return [
+        genLinearEq(), genBracketEq(), genErrorHunt(), genNullprodEq(), genInequalityTask(),
+        genTextTask(), genGeoConcept(), genHybridTask('M'), genHybridTask('H'), genThalesDetektiv()
+      ];
+      default: return [genLinearEq()];
+    }
+  }
+
+  /* =========================================================================
+     6. NAVIGATION & VIEWS
+     ========================================================================= */
+  let activeTab = 'start';
+  let activeSession = null; // { levelId, tasks, idx, wrongOnCurrent, hintsOnCurrent, usedNotausgang, totalHints, firstTryOk, startTime, isFree, isBoss, timerSec, timerRef }
+  let kinoIdx = 0, kinoStep = 0, thalesSlider = 65;
+
+  function go(tab) {
+    if (activeSession && activeSession.timerRef) { clearInterval(activeSession.timerRef); activeSession.timerRef = null; }
+    activeSession = null;
+    activeTab = tab;
+    document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function render() {
-    const main = document.getElementById('app-main');
-    if (currentTab === 'start') renderStart(main);
-    else if (currentTab === 'algebra') renderAlgebra(main);
-    else if (currentTab === 'texte') renderTexte(main);
-    else if (currentTab === 'geometrie') renderGeometrie(main);
-    else if (currentTab === 'klausur') renderKlausur(main);
+    const app = document.getElementById('app');
+    if (activeSession) { renderTaskPlayer(app); return; }
+    if (activeTab === 'start') renderStart(app);
+    else if (activeTab === 'mission') renderMission(app);
+    else if (activeTab === 'frei') renderFrei(app);
+    else if (activeTab === 'kino') renderKino(app);
+    else if (activeTab === 'check') renderCheck(app);
   }
 
-  /* =========================================================================
-     TAB 1: START (DASHBOARD & SELBSTEINSCHÄTZUNG)
-     ========================================================================= */
+  function isLevelUnlocked(id) {
+    if (id === 'A1' || id === 'G1') return true;
+    if (id === 'BOSS') return LEVEL_DEFS.filter(l => l.id !== 'BOSS').every(l => state.levels[l.id].done);
+    const prevMap = { A2: 'A1', A3: 'A2', A4: 'A3', A5: 'A4', G2: 'G1', G3: 'G2', G4: 'G3', G5: 'G4' };
+    return !!state.levels[prevMap[id]]?.done;
+  }
+
+  /* ----- TAB 1: START ----- */
   function renderStart(el) {
-    const examDate = new Date('2027-01-14T08:00:00');
-    const now = new Date();
-    const diffDays = Math.ceil((examDate - now) / (1000 * 60 * 60 * 24));
-    const countdownText = diffDays > 0 ? `${diffDays} Tage` : 'Heute / vorbei';
-    const countdownSub = diffDays > 0 ? 'bis zur 2. Klassenarbeit am 14.01.2027' : 'Klassenarbeits-Tag erreicht – weiter viel Erfolg!';
+    const days = Math.ceil((new Date('2027-01-14T08:00:00') - new Date()) / 86400000);
+    const doneLvls = LEVEL_DEFS.filter(l => state.levels[l.id].done).length;
+    const totalStars = LEVEL_DEFS.reduce((s, l) => s + (state.levels[l.id].stars || 0), 0);
+    const nextLvl = LEVEL_DEFS.find(l => isLevelUnlocked(l.id) && !state.levels[l.id].done) || LEVEL_DEFS[0];
 
-    // Schwächste Kompetenz für "Heute 15 Min. dran"
-    const sorted = [...COMPETENCIES].sort((a, b) => {
-      const sa = state.self[a.id] ?? 2, sb = state.self[b.id] ?? 2;
-      if (sb !== sa) return sb - sa;
-      return (state.stats[a.id].ok - state.stats[a.id].err) - (state.stats[b.id].ok - state.stats[b.id].err);
-    });
-    const focus = sorted[0];
-
-    const avgSelf = (COMPETENCIES.reduce((s, c) => s + (3 - (state.self[c.id] ?? 2)), 0) / (COMPETENCIES.length * 3)) * 100;
+    // Fokus-Empfehlung
+    const weakComp = [...COMPETENCIES].sort((a, b) => (state.self[b.id] || 0) - (state.self[a.id] || 0))[0];
 
     el.innerHTML = `
-      <div class="hero-grid">
-        <div class="countdown-box">
+      <div class="hero">
+        <div class="hero-top">
           <div>
-            <div style="font-size:12px; opacity:0.85; font-weight:600;">COUNTDOWN</div>
-            <div class="countdown-num">${countdownText}</div>
-            <div style="font-size:13px; opacity:0.9; margin-top:4px;">${countdownSub}</div>
-          </div>
-          <div style="margin-top:14px; font-size:12px; opacity:0.9;">
-            Gelöste Aufgaben: <strong>${state.solvedCount}</strong> · Sicherheit: <strong>${Math.round(avgSelf)}%</strong>
+            <div class="small" style="opacity:.85; font-weight:700;">COUNTDOWN · 14.01.2027</div>
+            <div class="hero-days">${days > 0 ? days + ' Tage' : 'Klassenarbeit erreicht'}</div>
+            <div class="small" style="opacity:.9;">Mission Klassenarbeit · Gymnasium NRW (Neue Wege 8)</div>
           </div>
         </div>
-        <div class="focus-card">
-          <div>
-            <span class="tag" style="background:var(--ochre-bg); color:var(--ochre);">Heute 15 Min. dran</span>
-            <h3 style="margin:8px 0 4px; font-size:15px;">${focus.title}</h3>
-            <div class="muted">${focus.ref}</div>
-          </div>
-          <button class="btn btn-primary" id="focus-go">Jetzt gezielt üben →</button>
+        <div class="hero-actions">
+          <button class="btn btn-white" id="st-mission">In der Mission weitermachen (${nextLvl.id}) →</button>
+          <button class="btn" style="background:rgba(255,255,255,.15); color:#fff; border-color:rgba(255,255,255,.35);" id="st-check">Fortschritts-Code / Eltern-Check</button>
         </div>
       </div>
 
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="kpi"><div class="kpi-val">${doneLvls} / 11</div><div class="kpi-lbl">Missions-Level</div></div>
+        <div class="kpi"><div class="kpi-val">⭐ ${totalStars} / 33</div><div class="kpi-lbl">Gesamt-Sterne</div></div>
+        <div class="kpi"><div class="kpi-val">🔥 ${state.streak}</div><div class="kpi-lbl">Serie / Streak</div></div>
+        <div class="kpi"><div class="kpi-val">${state.xp}</div><div class="kpi-lbl">XP</div></div>
+      </div>
+
       <div class="card">
-        <div class="card-title">
-          <span>Selbsteinschätzungsbogen</span>
-          <span class="small muted">Tippe zum Speichern</span>
+        <div class="card-head">
+          <h3>Tägliche Fokus-Empfehlung</h3>
+          <span class="badge b-amber">15 Min.</span>
         </div>
-        <div id="comp-list">
-          ${COMPETENCIES.map(c => {
-            const val = state.self[c.id] ?? 2;
-            const st = state.stats[c.id] || { ok: 0, err: 0 };
-            return `
-              <div class="comp-item">
-                <div class="comp-head">
-                  <div>
-                    <div class="comp-text">${c.id}. ${c.title}</div>
-                    <div style="margin-top:3px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                      <span class="tag">${c.ref}</span>
-                      ${(st.ok + st.err > 0) ? `<span class="small muted">Treffer: ${st.ok}/${st.ok + st.err}</span>` : ''}
-                    </div>
-                  </div>
-                </div>
-                <div class="smiley-row">
-                  ${[
-                    { i: 0, emo: '😇', lbl: 'Ganz sicher!' },
-                    { i: 1, emo: '🙂', lbl: 'Kann ich' },
-                    { i: 2, emo: '😕', lbl: 'Noch unsicher' },
-                    { i: 3, emo: '😣', lbl: 'Noch üben!' }
-                  ].map(s => `
-                    <button type="button" class="smiley-btn ${val === s.i ? 'sel-' + s.i : ''}" data-cid="${c.id}" data-val="${s.i}">
-                      <span class="emo">${s.emo}</span>
-                      <span>${s.lbl}</span>
-                    </button>
-                  `).join('')}
-                </div>
+        <p style="margin:4px 0 10px; font-size:14px;">${weakComp.title}</p>
+        <div class="small muted">${weakComp.ref}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Selbsteinschätzungsbogen (11 Kompetenzen)</h3>
+          <span class="small muted">Automatisch gespeichert</span>
+        </div>
+        ${COMPETENCIES.map(c => {
+          const cur = state.self[c.id] || 3;
+          return `
+            <div class="comp-row">
+              <div>
+                <div style="font-size:13.5px; font-weight:600;">${c.id}. ${c.title}</div>
+                <span class="badge" style="margin-top:3px;">${c.ref}</span>
               </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Arbeitsblätter-Platzhalter</span><span class="tag">Optional</span></div>
-        <p class="muted" style="margin:0 0 8px;">Die Buchseiten sind bereits komplett eingearbeitet. Diese 5 Arbeitsblätter kannst du bei Bedarf später ergänzen:</p>
-        <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-muted);">
-          ${MISSING_WORKSHEETS.map(w => `<li>${w}</li>`).join('')}
-        </ul>
-        <div class="btn-row" style="margin-top:14px;">
-          <button class="btn btn-error btn-sm" id="reset-btn">Fortschritt zurücksetzen</button>
-        </div>
-      </div>
-    `;
-
-    el.querySelector('#focus-go').addEventListener('click', () => navigate(focus.tab, focus.sub));
-    el.querySelectorAll('.smiley-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.self[Number(btn.dataset.cid)] = Number(btn.dataset.val);
-        saveState();
-        renderStart(el);
-      });
-    });
-    el.querySelector('#reset-btn').addEventListener('click', () => {
-      if (confirm('Möchtest du wirklich deinen gesamten Lernstand, XP und Streak zurücksetzen?')) {
-        state = defaultState();
-        saveState();
-        renderStart(el);
-      }
-    });
-  }
-
-  /* =========================================================================
-     TAB 2: ALGEBRA (GLEICHUNGEN, UNGLEICHUNGEN, FEHLER, LÜCKEN)
-     ========================================================================= */
-  let eqFilter = 'mix';
-  let currentEq = null;
-  let eqSteps = [];
-  let eqFeedback = null;
-
-  let currentIneq = null;
-  let ineqSolved = false;
-  let nlState = { bound: 0, closed: false, dir: 'gt' };
-
-  let errIdx = 0;
-  let errSelectedLine = -1;
-
-  let gapItem = null;
-
-  function genEquation(type) {
-    const t = type === 'mix' ? pick(['linear', 'klammern', 'nullprod', 'bruch', 'special']) : type;
-    if (t === 'linear') {
-      const x = randInt(-6, 9);
-      const a = randInt(2, 7), c = randInt(1, 5);
-      if (a === c) return genEquation('linear');
-      const b = randInt(-12, 12);
-      const d = (a - c) * x + b;
-      const lhs = `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}`;
-      const rhs = `${c === 1 ? '' : c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}`;
-      return { type: 'linear', label: 'Linear (Strategie)', eqStr: `${lhs} = ${rhs}`, sols: [x], special: null, hint: 'Alle x-Terme auf eine Seite, alle Zahlen auf die andere – zuerst nur addieren/subtrahieren!' };
-    }
-    if (t === 'klammern') {
-      const x = randInt(-4, 6);
-      const k1 = randInt(2, 4), m1 = randInt(-5, 5) || 2;
-      const k2 = randInt(1, 3), m2 = randInt(-4, 4) || -1;
-      if (k1 === k2) return genEquation('klammern');
-      const rightConst = k1 * (x + m1) - k2 * (x + m2);
-      const lhs = `${k1}·(x ${m1 >= 0 ? '+ ' + m1 : '− ' + Math.abs(m1)})`;
-      const rhs = `${k2}·(x ${m2 >= 0 ? '+ ' + m2 : '− ' + Math.abs(m2)}) ${rightConst >= 0 ? '+ ' + rightConst : '− ' + Math.abs(rightConst)}`;
-      return { type: 'klammern', label: 'Klammern & Ausmultiplizieren', eqStr: `${lhs} = ${rhs}`, sols: [x], special: null, hint: 'Zuerst beide Klammern ausmultiplizieren (Vorzeichen beachten!), dann zusammenfassen.' };
-    }
-    if (t === 'nullprod') {
-      const a = randInt(2, 6);
-      const b = randInt(1, 8);
-      if (Math.random() < 0.5) {
-        return { type: 'nullprod', label: 'Ausklammern / Nullprodukt', eqStr: `${a}x² − ${a * b}x = 0`, sols: [0, b], special: 'nullprod', hint: `Klammere ${a}x aus: ${a}x·(x − ${b}) = 0. Ein Produkt ist 0, wenn ein Faktor 0 ist!` };
-      }
-      const c = randInt(2, 6);
-      return { type: 'nullprod', label: 'Nullprodukt', eqStr: `(x − ${b})·(x + ${c}) = 0`, sols: [-c, b], special: 'nullprod', hint: 'Ein Produkt ist 0, wenn einer der beiden Faktoren 0 ist.' };
-    }
-    if (t === 'bruch') {
-      const x = randInt(1, 5) * 2;
-      const c = x / 2 + randInt(1, 6);
-      const b = c - x / 2;
-      return { type: 'bruch', label: 'Bruchgleichung', eqStr: `(1/2)x + ${b} = ${c}`, sols: [x], special: null, hint: 'Strategie: Erst mit dem Hauptnenner (hier 2) durchmultiplizieren oder zuerst −' + b + ' rechnen.' };
-    }
-    // special
-    if (Math.random() < 0.5) {
-      const k = randInt(2, 6);
-      return { type: 'special', label: 'Sonderfall', eqStr: `3x + ${k} = 3x − ${k}`, sols: [], special: 'empty', hint: 'Ziehe 3x auf beiden Seiten ab. Was bleibt stehen?' };
-    }
-    return { type: 'special', label: 'Sonderfall', eqStr: `2·(x + 3) = 2x + 6`, sols: [], special: 'all', hint: 'Multipliziere links aus. Ist die Gleichung für jedes x wahr?' };
-  }
-
-  function genInequality() {
-    const mode = pick(['neg', 'pos', 'empty', 'all']);
-    if (mode === 'neg') {
-      const a = randInt(2, 5);
-      const bound = randInt(-5, 6);
-      const b = randInt(-8, 8);
-      const c = -a * bound + b;
-      const op = pick(['<', '>', '≤', '≥']);
-      return {
-        eqStr: `−${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${c}`,
-        bound,
-        op: flipOp(op),
-        special: null,
-        hint: `Achtung: Beim Dividieren durch −${a} dreht sich das Zeichen um!`
-      };
-    }
-    if (mode === 'pos') {
-      const a = randInt(2, 5);
-      const bound = randInt(-4, 7);
-      const b = randInt(-6, 6);
-      const c = a * bound + b;
-      const op = pick(['<', '>', '≤', '≥']);
-      return {
-        eqStr: `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${c}`,
-        bound, op, special: null,
-        hint: 'Zuerst addieren/subtrahieren, dann durch eine positive Zahl teilen (Zeichen bleibt!).'
-      };
-    }
-    if (mode === 'empty') {
-      return { eqStr: `3x + 2 < 3x − 5`, bound: 0, op: '<', special: 'empty', hint: 'Ziehe 3x ab: 2 < −5 ist immer falsch → L = { }' };
-    }
-    return { eqStr: `4x + 5 > 4x − 1`, bound: 0, op: '>', special: 'all', hint: 'Ziehe 4x ab: 5 > −1 ist immer wahr → L = ℚ' };
-  }
-
-  const ERROR_CASES = [
-    {
-      title: 'Gleichung mit Division (Typ „Lisa“)',
-      lines: [
-        { eq: '3x − 8 = 12 − x', op: '| +x' },
-        { eq: '4x − 8 = 12', op: '| :4' },
-        { eq: '4x − 8 = 3', op: '| +8' },
-        { eq: '4x = 11', op: '| :4' }
-      ],
-      errLine: 2,
-      options: [
-        'Beim | :4 wurde links gar nicht durch 4 geteilt.',
-        'Vorzeichenfehler bei | +x.',
-        'Kein Fehler, nur ein umständlicher Weg.',
-        '12 : 4 ist nicht 3.'
-      ],
-      correctOpt: 0,
-      explain: 'Beim | :4 müssen beide Seiten komplett durch 4 geteilt werden – links wurde überhaupt nicht geteilt! Günstiger wäre zuerst | +8 gewesen.'
-    },
-    {
-      title: 'Überflüssiger Umweg (Typ „Sarah“)',
-      lines: [
-        { eq: '3x − 8 = 12 − x', op: '| +x' },
-        { eq: '4x − 8 = 12', op: '| −12' },
-        { eq: '4x − 20 = 0', op: '| +20' },
-        { eq: '4x = 20', op: '| :4' }
-      ],
-      errLine: 1,
-      options: [
-        'Vorzeichenfehler bei | −12.',
-        'Kein Fehler, nur umständlich (| +8 wäre direkter!).',
-        'Bei | +20 fehlt ein Minus.',
-        '20 : 4 ergibt 4.'
-      ],
-      correctOpt: 1,
-      explain: 'Mathematisch ist jeder Schritt richtig! Aber | −12 und danach | +20 war ein unnötiger Umweg – mit | +8 geht es schneller.'
-    },
-    {
-      title: 'Binomische Formel & Minusklammer',
-      lines: [
-        { eq: '(x + 4)² − (x + 16)', op: 'Klammern lösen' },
-        { eq: '= x² + 16 − x + 16', op: 'Zusammenfassen' },
-        { eq: '= x² − x + 32', op: '' }
-      ],
-      errLine: 1,
-      options: [
-        'Doppelfehler: +8x fehlt UND Minusklammer falsch gelöst (−16).',
-        'x² wurde falsch quadriert.',
-        '16 + 16 ist 30.',
-        'Kein Fehler vorhanden.'
-      ],
-      correctOpt: 0,
-      explain: 'Richtig wäre: (x + 4)² = x² + 8x + 16 und −(x + 16) = −x − 16. Zusammen ergibt das x² + 7x.'
-    },
-    {
-      title: 'Ungleichung mit negativer Zahl',
-      lines: [
-        { eq: '−3x + 5 < 17', op: '| −5' },
-        { eq: '−3x < 12', op: '| :(−3)' },
-        { eq: 'x < −4', op: '' }
-      ],
-      errLine: 2,
-      options: [
-        '17 − 5 ist nicht 12.',
-        'Beim Teilen durch −3 muss sich < in > umdrehen!',
-        'Es muss x > 4 heißen.',
-        'Kein Fehler vorhanden.'
-      ],
-      correctOpt: 1,
-      explain: 'Dividiert man eine Ungleichung durch eine negative Zahl, dreht sich das Relationszeichen um: x > −4.'
-    },
-    {
-      title: 'Durch x dividiert (Lösung verloren)',
-      lines: [
-        { eq: '3x² = 12x', op: '| :x' },
-        { eq: '3x = 12', op: '| :3' },
-        { eq: 'x = 4', op: 'L = {4}' }
-      ],
-      errLine: 0,
-      options: [
-        'Man darf nicht durch x teilen, weil die Lösung x = 0 verloren geht!',
-        '12 : 3 ist 3.',
-        'Man muss zuerst +12x rechnen.',
-        'Kein Fehler vorhanden.'
-      ],
-      correctOpt: 0,
-      explain: 'Statt durch x zu teilen, holt man alles auf eine Seite und klammert aus: 3x·(x − 4) = 0 → L = {0; 4}.'
-    },
-    {
-      title: 'Ungleichartige Terme addiert',
-      lines: [
-        { eq: '3x + x² − 5 = 7', op: 'Zusammenfassen' },
-        { eq: '4x² − 5 = 7', op: '| +5' },
-        { eq: '4x² = 12', op: '' }
-      ],
-      errLine: 1,
-      options: [
-        '3x und x² sind keine gleichartigen Terme und dürfen nicht addiert werden!',
-        '−5 + 5 ist 5.',
-        'Es müsste 3x³ heißen.',
-        'Kein Fehler vorhanden.'
-      ],
-      correctOpt: 0,
-      explain: 'x steht für eine Strecke, x² für eine Fläche – die lassen sich nicht zu 4x² zusammenfassen.'
-    }
-  ];
-
-  function genGapItem() {
-    const type = pick(['b1', 'b2', 'b3']);
-    const a = randInt(2, 9);
-    if (type === 'b1') return { prompt: `(x + ${a})² = x² + `, mid: ` + `, end: ``, ans1: 2 * a, ans2: a * a, label: '1. Binomische Formel' };
-    if (type === 'b2') return { prompt: `(x − ${a})² = x² − `, mid: ` + `, end: ``, ans1: 2 * a, ans2: a * a, label: '2. Binomische Formel' };
-    return { prompt: `(x − `, mid: `)·(x + ${a}) = x² − `, end: ``, ans1: a, ans2: a * a, label: '3. Binomische Formel' };
-  }
-
-  function renderAlgebra(el) {
-    el.innerHTML = `
-      <div class="subtabs">
-        <button class="subtab ${algebraSub === 'eq' ? 'active' : ''}" data-sub="eq">Gleichungen</button>
-        <button class="subtab ${algebraSub === 'ineq' ? 'active' : ''}" data-sub="ineq">Ungleichungen</button>
-        <button class="subtab ${algebraSub === 'err' ? 'active' : ''}" data-sub="err">Finde den Fehler</button>
-        <button class="subtab ${algebraSub === 'gap' ? 'active' : ''}" data-sub="gap">Lücken & Binome</button>
-      </div>
-      <div id="alg-body"></div>
-    `;
-    el.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => { algebraSub = b.dataset.sub; renderAlgebra(el); }));
-    const body = el.querySelector('#alg-body');
-    if (algebraSub === 'eq') renderAlgebraEq(body);
-    else if (algebraSub === 'ineq') renderAlgebraIneq(body);
-    else if (algebraSub === 'err') renderAlgebraErr(body);
-    else renderAlgebraGap(body);
-  }
-
-  function renderAlgebraEq(body) {
-    if (!currentEq) { currentEq = genEquation(eqFilter); eqSteps = [{ eq: currentEq.eqStr, op: '' }]; eqFeedback = null; }
-    const lastEqStr = eqSteps[eqSteps.length - 1].eq;
-
-    body.innerHTML = `
-      <div class="chips">
-        ${[
-          { k: 'mix', l: 'Mix' },
-          { k: 'linear', l: '1. Linear' },
-          { k: 'klammern', l: '2. Klammern' },
-          { k: 'nullprod', l: '3. Nullprodukt' },
-          { k: 'bruch', l: '4. Brüche' },
-          { k: 'special', l: '5. Sonderfälle' }
-        ].map(c => `<button class="chip ${eqFilter === c.k ? 'active' : ''}" data-f="${c.k}">${c.l}</button>`).join('')}
-      </div>
-
-      <details class="merkkasten">
-        <summary>💡 Merkkasten: Günstige Strategie & Regeln</summary>
-        <div class="mk-body">
-          <ul>
-            <li>1. Zuerst addieren/subtrahieren – 2. Alle x-Terme auf eine Seite – 3. Zahlen auf die andere – 4. Zusammenfassen – 5. x isolieren.</li>
-            <li><strong>Nullprodukt:</strong> Ein Produkt ist 0, wenn ein Faktor 0 ist (nicht durch x teilen!).</li>
-            <li><strong>Binome:</strong> (a+b)² = a²+2ab+b² · (a−b)² = a²−2ab+b² · (a+b)(a−b) = a²−b²</li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="card">
-        <div class="card-title">
-          <span>${currentEq.label}</span>
-          <button class="btn btn-sm" id="eq-new">Neue Aufgabe</button>
-        </div>
-        <div class="step-log">
-          ${eqSteps.map((s, i) => `
-            <div class="step-row ${i === 0 ? '' : 'selected-ok'}">
-              <span>${s.eq}</span>
-              <span class="step-op">${s.op}</span>
+              <div class="smiley-grid">
+                ${[
+                  { v: 1, e: '😇', l: 'Ganz sicher' },
+                  { v: 2, e: '🙂', l: 'Kann ich' },
+                  { v: 3, e: '😕', l: 'Noch unsicher' },
+                  { v: 4, e: '😣', l: 'Unbedingt üben' }
+                ].map(s => `<button type="button" class="sm-btn ${cur === s.v ? 's' + s.v : ''}" data-cid="${c.id}" data-v="${s.v}"><span class="e">${s.e}</span><span>${s.l}</span></button>`).join('')}
+              </div>
             </div>
-          `).join('')}
-        </div>
-
-        <label class="small muted">Nächsten Umformungsschritt eingeben (oder finale Lösungsmenge):</label>
-        <div class="math-input-wrap">
-          <input type="text" id="eq-input" class="math-input" inputmode="none" placeholder="z.B. 4x = 20 oder x = 5" />
-          <button class="btn btn-primary" id="eq-check">Prüfen</button>
-        </div>
-        <div id="eq-kbd"></div>
-
-        <div class="btn-row">
-          <button class="btn btn-ochre btn-sm" id="eq-tip">Tipp anzeigen</button>
-          <button class="btn btn-sm" id="eq-sol">Lösung zeigen</button>
-        </div>
-        <div id="eq-fb">
-          ${eqFeedback ? `<div class="callout ${eqFeedback.cls}"><div class="callout-title">${eqFeedback.title}</div>${eqFeedback.msg}</div>` : ''}
+          `;
+        }).join('')}
+        <div class="callout c-info" style="margin-top:10px;">
+          Tipp: Die 5 Arbeitsblätter des Lehrers kannst du ergänzend analog mit einbeziehen.
         </div>
       </div>
     `;
+    el.querySelector('#st-mission').addEventListener('click', () => startLevel(nextLvl.id));
+    el.querySelector('#st-check').addEventListener('click', () => go('check'));
+    el.querySelectorAll('.sm-btn').forEach(b => b.addEventListener('click', () => {
+      state.self[Number(b.dataset.cid)] = Number(b.dataset.v);
+      saveState();
+      renderStart(el);
+    }));
+  }
 
-    const checkStep = () => {
-      const val = (document.getElementById('eq-input').value || '').trim();
-      if (!val) return;
-      // Sonderfall L = { } oder L = Q
-      const norm = val.replace(/\s+/g, '');
-      if (currentEq.special === 'empty' && /L=\{\}|leer/i.test(norm)) {
-        eqFeedback = { cls: 'callout-success', title: 'Richtig!', msg: 'Die Gleichung ist ein Widerspruch, die Lösungsmenge ist leer: <strong>L = { }</strong>.' };
-        addXP(15, 1, true); renderAlgebraEq(body); return;
-      }
-      if (currentEq.special === 'all' && /L=ℚ|L=Q|alle/i.test(norm)) {
-        eqFeedback = { cls: 'callout-success', title: 'Richtig!', msg: 'Die Gleichung ist allgemeingültig: <strong>L = ℚ</strong>.' };
-        addXP(15, 1, true); renderAlgebraEq(body); return;
-      }
-      // Nullprodukt-Direkteingabe
-      if (currentEq.special === 'nullprod' && (norm.includes(';') || /x1|x_1/.test(norm))) {
-        const nums = val.match(/-?\d+/g)?.map(Number) || [];
-        if (currentEq.sols.every(s => nums.includes(s))) {
-          eqFeedback = { cls: 'callout-success', title: 'Perfekt gelöst!', msg: `Beide Lösungen gefunden: <strong>L = {${currentEq.sols.join('; ')}}</strong>.` };
-          addXP(20, 1, true); renderAlgebraEq(body); return;
-        }
-      }
-      try {
-        const prev = parseEquation(lastEqStr);
-        const curr = parseEquation(val);
-        if (areEquivalent(prev, curr)) {
-          eqSteps.push({ eq: val.split('|')[0].trim(), op: val.includes('|') ? '| ' + val.split('|')[1].trim() : '' });
-          const solvedX = (curr.L.eq(Poly.x()) && curr.R.isConst()) || (curr.R.eq(Poly.x()) && curr.L.isConst());
-          if (solvedX && !currentEq.special) {
-            eqFeedback = { cls: 'callout-success', title: 'Gelöst! +15 XP', msg: `Exakt richtig! Lösungsmenge: <strong>L = {${currentEq.sols[0]}}</strong>.` };
-            addXP(15, 1, true);
-          } else {
-            eqFeedback = { cls: 'callout-success', title: 'Schritt ist korrekt!', msg: 'Gut umgeformt – mach einfach mit dem nächsten Schritt weiter.' };
-          }
-        } else {
-          eqFeedback = { cls: 'callout-error', title: 'Noch nicht ganz richtig', msg: diagnoseTransformError(prev, curr) };
-          addXP(0, 1, false);
-        }
-      } catch (e) {
-        eqFeedback = { cls: 'callout-error', title: 'Eingabe prüfen', msg: e.message };
-      }
-      renderAlgebraEq(body);
+  /* ----- TAB 2: MISSION (Y-PFAD) ----- */
+  function renderMission(el) {
+    const aLvls = LEVEL_DEFS.filter(l => l.path === 'A');
+    const gLvls = LEVEL_DEFS.filter(l => l.path === 'G');
+    const boss = LEVEL_DEFS.find(l => l.id === 'BOSS');
+    const bossOpen = isLevelUnlocked('BOSS');
+
+    const nodeHtml = l => {
+      const st = state.levels[l.id];
+      const open = isLevelUnlocked(l.id);
+      const cls = st.done ? 'done' : open ? 'open' : 'locked';
+      const stars = st.done ? '⭐'.repeat(st.stars) + '☆'.repeat(3 - st.stars) : (open ? 'Offen' : '🔒 Gesperrt');
+      return `
+        <button class="lvl-node ${cls}" data-lvl="${l.id}" ${open ? '' : 'disabled'}>
+          <div class="lvl-id"><span>${l.id}</span><span>${st.notausgang > 0 ? '🚪 ' + st.notausgang : ''}</span></div>
+          <div class="lvl-name">${l.title}</div>
+          <div class="lvl-stars">${stars}</div>
+        </button>
+      `;
     };
 
-    renderMathKeyboard('eq-kbd', 'eq-input', checkStep);
-    body.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-      eqFilter = c.dataset.f;
-      currentEq = null;
-      renderAlgebraEq(body);
-    }));
-    body.querySelector('#eq-new').addEventListener('click', () => { currentEq = null; renderAlgebraEq(body); });
-    body.querySelector('#eq-check').addEventListener('click', checkStep);
-    body.querySelector('#eq-tip').addEventListener('click', () => {
-      eqFeedback = { cls: '', title: 'Tipp', msg: currentEq.hint };
-      renderAlgebraEq(body);
-    });
-    body.querySelector('#eq-sol').addEventListener('click', () => {
-      let s = currentEq.special === 'empty' ? 'L = { }' : currentEq.special === 'all' ? 'L = ℚ' : `L = {${currentEq.sols.join('; ')}}`;
-      eqFeedback = { cls: '', title: 'Musterlösung', msg: `${currentEq.hint}<br>Ergebnis: <strong>${s}</strong>` };
-      renderAlgebraEq(body);
-    });
-  }
-
-  function renderAlgebraIneq(body) {
-    if (!currentIneq) { currentIneq = genInequality(); ineqSolved = false; }
-    const q = currentIneq;
-
-    // SVG-Zahlengerade
-    const minV = -6, maxV = 8, x0 = 26, x1 = 394;
-    const toX = v => x0 + ((v - minV) / (maxV - minV)) * (x1 - x0);
-    const bx = toX(Math.max(minV, Math.min(maxV, nlState.bound)));
-    let raySvg = '';
-    if (nlState.dir === 'gt') raySvg = `<line x1="${bx}" y1="36" x2="${x1}" y2="36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="${bx}" cy="36" r="7" fill="${nlState.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`;
-    else if (nlState.dir === 'lt') raySvg = `<line x1="${x0}" y1="36" x2="${bx}" y2="36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="${bx}" cy="36" r="7" fill="${nlState.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`;
-    else if (nlState.dir === 'all') raySvg = `<line x1="${x0}" y1="36" x2="${x1}" y2="36" stroke="var(--accent)" stroke-width="5"/>`;
-
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title">
-          <span>Ungleichung & Zahlengerade</span>
-          <button class="btn btn-sm" id="iq-new">Neue Aufgabe</button>
-        </div>
-        <div class="eq-display">${q.eqStr}</div>
-        <p class="small muted" style="margin:6px 0;">Stelle die Lösungsmenge direkt an der Zahlengeraden ein:</p>
-        <div class="svg-box">
-          <svg viewBox="0 0 420 72">
-            <line x1="16" y1="36" x2="404" y2="36" stroke="var(--text-muted)" stroke-width="2"/>
-            ${Array.from({ length: maxV - minV + 1 }, (_, i) => minV + i).map(v => `
-              <line x1="${toX(v)}" y1="30" x2="${toX(v)}" y2="42" stroke="var(--text-muted)" stroke-width="1.5"/>
-              <text x="${toX(v)}" y="58" text-anchor="middle" font-size="11" fill="var(--text-muted)">${v}</text>
-            `).join('')}
-            ${raySvg}
-          </svg>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
-          <label class="small"><strong>Grenze:</strong></label>
-          <button class="btn btn-sm" id="nl-minus">−</button>
-          <span class="mono" style="min-width:26px; text-align:center; font-weight:700;">${nlState.bound}</span>
-          <button class="btn btn-sm" id="nl-plus">+</button>
-          <button class="btn btn-sm ${nlState.closed ? 'btn-primary' : ''}" id="nl-dot">${nlState.closed ? '● Punkt (≤ / ≥)' : '○ Offen (< / >)'}</button>
-        </div>
-        <div class="chips" style="margin-top:8px;">
-          <button class="chip ${nlState.dir === 'lt' ? 'active' : ''}" data-d="lt">Links (&lt; / ≤)</button>
-          <button class="chip ${nlState.dir === 'gt' ? 'active' : ''}" data-d="gt">Rechts (&gt; / ≥)</button>
-          <button class="chip ${nlState.dir === 'empty' ? 'active' : ''}" data-d="empty">Leer L = { }</button>
-          <button class="chip ${nlState.dir === 'all' ? 'active' : ''}" data-d="all">Alles L = ℚ</button>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="iq-check">Zahlengerade prüfen</button>
-          <button class="btn btn-ochre" id="iq-tip">Tipp</button>
-        </div>
-        <div id="iq-fb"></div>
-      </div>
-    `;
-
-    body.querySelector('#iq-new').addEventListener('click', () => { currentIneq = null; renderAlgebraIneq(body); });
-    body.querySelector('#nl-minus').addEventListener('click', () => { nlState.bound = Math.max(-6, nlState.bound - 1); renderAlgebraIneq(body); });
-    body.querySelector('#nl-plus').addEventListener('click', () => { nlState.bound = Math.min(8, nlState.bound + 1); renderAlgebraIneq(body); });
-    body.querySelector('#nl-dot').addEventListener('click', () => { nlState.closed = !nlState.closed; renderAlgebraIneq(body); });
-    body.querySelectorAll('.chip[data-d]').forEach(c => c.addEventListener('click', () => { nlState.dir = c.dataset.d; renderAlgebraIneq(body); }));
-    body.querySelector('#iq-tip').addEventListener('click', () => {
-      body.querySelector('#iq-fb').innerHTML = `<div class="callout"><div class="callout-title">Tipp</div>${q.hint}</div>`;
-    });
-    body.querySelector('#iq-check').addEventListener('click', () => {
-      let ok = false;
-      if (q.special === 'empty') ok = nlState.dir === 'empty';
-      else if (q.special === 'all') ok = nlState.dir === 'all';
-      else {
-        const expDir = (q.op === '<' || q.op === '≤') ? 'lt' : 'gt';
-        const expClosed = (q.op === '≤' || q.op === '≥');
-        ok = nlState.bound === q.bound && nlState.dir === expDir && nlState.closed === expClosed;
-      }
-      if (ok) {
-        addXP(15, 3, true);
-        const solText = q.special === 'empty' ? 'L = { }' : q.special === 'all' ? 'L = ℚ' : `L = {x | x ${q.op} ${q.bound}}`;
-        body.querySelector('#iq-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +15 XP</div>Exakt dargestellt: <strong>${solText}</strong></div>`;
-      } else {
-        addXP(0, 3, false);
-        body.querySelector('#iq-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Noch nicht ganz</div>${q.hint}</div>`;
-      }
-    });
-  }
-
-  function renderAlgebraErr(body) {
-    const item = ERROR_CASES[errIdx % ERROR_CASES.length];
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title">
-          <span>${item.title} (${(errIdx % ERROR_CASES.length) + 1}/${ERROR_CASES.length})</span>
-          <button class="btn btn-sm" id="err-next">Nächster Fall</button>
-        </div>
-        <p class="small muted">1. Tippe die Zeile an, in der der Fehler steckt (oder der unnötige Umweg passiert):</p>
-        <div class="step-log">
-          ${item.lines.map((l, i) => `
-            <div class="step-row clickable ${errSelectedLine === i ? 'selected-err' : ''}" data-line="${i}">
-              <span>${l.eq}</span>
-              <span class="step-op">${l.op}</span>
-            </div>
-          `).join('')}
-        </div>
-        <p class="small muted" style="margin-top:12px;">2. Wähle die passende Begründung:</p>
-        <div class="option-grid">
-          ${item.options.map((o, i) => `<button class="option-btn" data-opt="${i}">${o}</button>`).join('')}
-        </div>
-        <div id="err-fb"></div>
-      </div>
-    `;
-    body.querySelector('#err-next').addEventListener('click', () => { errIdx++; errSelectedLine = -1; renderAlgebraErr(body); });
-    body.querySelectorAll('.step-row').forEach(r => r.addEventListener('click', () => {
-      errSelectedLine = Number(r.dataset.line);
-      renderAlgebraErr(body);
-    }));
-    body.querySelectorAll('.option-btn').forEach(b => b.addEventListener('click', () => {
-      const oi = Number(b.dataset.opt);
-      const ok = oi === item.correctOpt;
-      if (ok) {
-        b.classList.add('correct');
-        addXP(15, 2, true);
-        body.querySelector('#err-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Genau erkannt! +15 XP</div>${item.explain}</div>`;
-      } else {
-        b.classList.add('wrong');
-        addXP(0, 2, false);
-        body.querySelector('#err-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Nicht ganz</div>Prüfe besonders Zeile ${item.errLine + 1} noch einmal genau.</div>`;
-      }
-    }));
-  }
-
-  function renderAlgebraGap(body) {
-    if (!gapItem) gapItem = genGapItem();
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title"><span>${gapItem.label}</span><button class="btn btn-sm" id="gap-new">Neu</button></div>
-        <div class="eq-display" style="font-size:17px;">
-          ${gapItem.prompt}<input id="g1" class="gap-input" inputmode="numeric" />x${gapItem.mid}<input id="g2" class="gap-input" inputmode="numeric" />${gapItem.end}
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="gap-check">Prüfen</button>
-        </div>
-        <div id="gap-fb"></div>
-      </div>
-    `;
-    body.querySelector('#gap-new').addEventListener('click', () => { gapItem = null; renderAlgebraGap(body); });
-    body.querySelector('#gap-check').addEventListener('click', () => {
-      const v1 = Number(body.querySelector('#g1').value);
-      const v2 = Number(body.querySelector('#g2').value);
-      if (v1 === gapItem.ans1 && v2 === gapItem.ans2) {
-        addXP(10, 1, true);
-        body.querySelector('#gap-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +10 XP</div>Sauber ausgefüllt.</div>`;
-      } else {
-        addXP(0, 1, false);
-        body.querySelector('#gap-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Fast!</div>Erwartet: <strong>${gapItem.ans1}</strong> und <strong>${gapItem.ans2}</strong>.</div>`;
-      }
-    });
-  }
-
-  /* =========================================================================
-     TAB 3: TEXTE (TEXTAUFGABEN-ÜBERSETZER)
-     ========================================================================= */
-  let textIdx = 0;
-  const TEXT_TASKS = [
-    {
-      title: 'Zahlenrätsel',
-      text: 'Das Doppelte einer Zahl vermindert um 12 ergibt 18. Wie heißt die Zahl?',
-      varOpts: ['x = gesuchte Zahl', 'x = das Ergebnis 18'],
-      varAns: 0,
-      tokens: ['2x', '−', '12', '=', '18', '+'],
-      eqTarget: '2x-12=18',
-      sol: 15,
-      hint: '„Das Doppelte einer Zahl“ ist 2x. „Vermindert um 12“ bedeutet −12.'
-    },
-    {
-      title: 'Mutter und Sohn',
-      text: 'Frank und seine Mutter sind zusammen 48 Jahre alt. Die Mutter ist dreimal so alt wie Frank. Wie alt ist Frank?',
-      varOpts: ['x = Alter von Frank', 'x = Summe 48'],
-      varAns: 0,
-      tokens: ['x', '+', '3x', '=', '48', '−'],
-      eqTarget: 'x+3x=48',
-      sol: 12,
-      hint: 'Frank ist x, die Mutter ist 3x. Zusammen: x + 3x = 48.'
-    },
-    {
-      title: 'Rechteck-Umfang',
-      text: 'Ein Rechteck hat den Umfang 40 cm. Die längere Seite ist 4 cm länger als die kürzere Seite x. Wie lang ist x?',
-      varOpts: ['x = kürzere Seite in cm', 'x = Umfang 40 cm'],
-      varAns: 0,
-      tokens: ['4x', '+', '8', '=', '40', '−'],
-      eqTarget: '4x+8=40',
-      sol: 8,
-      hint: 'Umfang: u = x + (x+4) + x + (x+4) = 4x + 8.'
-    },
-    {
-      title: 'Konzert-Ungleichung',
-      text: 'Es werden 300 Sitzplätze und 500 Stehplätze verkauft. Sitzplätze kosten 10 € mehr als Stehplätze (x). Die Einnahme soll größer als 20 000 € sein.',
-      varOpts: ['x = Preis für einen Stehplatz (€)', 'x = Anzahl der Karten'],
-      varAns: 0,
-      tokens: ['800x', '+', '3000', '>', '20000', '<'],
-      eqTarget: '800x+3000>20000',
-      sol: 21.25,
-      hint: '300·(x+10) + 500·x = 800x + 3000 > 20000.'
-    }
-  ];
-
-  function renderTexte(el) {
-    const task = TEXT_TASKS[textIdx % TEXT_TASKS.length];
-    let built = '';
     el.innerHTML = `
       <div class="card">
-        <div class="card-title">
-          <span>${task.title} (${(textIdx % TEXT_TASKS.length) + 1}/${TEXT_TASKS.length})</span>
-          <button class="btn btn-sm" id="txt-next">Nächste Aufgabe</button>
+        <div class="card-head">
+          <h2>Mission Klassenarbeit (Y-Pfad)</h2>
+          <span class="badge b-blue">Strenge Sperre + Notausgang</span>
         </div>
-        <p style="font-size:15px; margin:8px 0 12px;">${task.text}</p>
-
-        <div class="small muted"><strong>Schritt 1:</strong> Variable x festlegen</div>
-        <div class="option-grid cols-2">
-          ${task.varOpts.map((o, i) => `<button class="option-btn" data-vi="${i}">${o}</button>`).join('')}
-        </div>
-
-        <div class="small muted" style="margin-top:14px;"><strong>Schritt 2:</strong> Gleichung/Ungleichung bauen (Bausteine antippen)</div>
-        <div class="eq-display" id="txt-built" style="min-height:48px;">…</div>
-        <div class="puzzle-tokens">
-          ${task.tokens.map(t => `<button class="token-btn" data-tok="${t}">${t}</button>`).join('')}
-          <button class="token-btn" id="txt-clear">⌫ Löschen</button>
-        </div>
-
-        <div class="small muted" style="margin-top:14px;"><strong>Schritt 3:</strong> Ergebnis für x eingeben</div>
-        <div class="math-input-wrap">
-          <input type="text" id="txt-sol" class="math-input" placeholder="z.B. 12" />
-          <button class="btn btn-primary" id="txt-check">Prüfen</button>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-ochre btn-sm" id="txt-tip">Tipp anzeigen</button>
-        </div>
-        <div id="txt-fb"></div>
-      </div>
-    `;
-
-    el.querySelectorAll('.option-btn[data-vi]').forEach(b => b.addEventListener('click', () => {
-      const ok = Number(b.dataset.vi) === task.varAns;
-      el.querySelectorAll('.option-btn[data-vi]').forEach(x => x.classList.remove('correct', 'wrong'));
-      b.classList.add(ok ? 'correct' : 'wrong');
-    }));
-    el.querySelectorAll('.token-btn[data-tok]').forEach(b => b.addEventListener('click', () => {
-      built += b.dataset.tok;
-      el.querySelector('#txt-built').textContent = built;
-    }));
-    el.querySelector('#txt-clear').addEventListener('click', () => {
-      built = '';
-      el.querySelector('#txt-built').textContent = '…';
-    });
-    el.querySelector('#txt-next').addEventListener('click', () => { textIdx++; renderTexte(el); });
-    el.querySelector('#txt-tip').addEventListener('click', () => {
-      el.querySelector('#txt-fb').innerHTML = `<div class="callout"><div class="callout-title">Tipp</div>${task.hint}</div>`;
-    });
-    el.querySelector('#txt-check').addEventListener('click', () => {
-      const rawBuilt = normalizeMathStr(built);
-      const solVal = parseFloat((el.querySelector('#txt-sol').value || '').replace(',', '.'));
-      const eqOk = rawBuilt === task.eqTarget;
-      const solOk = Math.abs(solVal - task.sol) < 0.1;
-      if (eqOk || solOk) {
-        addXP(20, 4, true);
-        el.querySelector('#txt-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Stark gemacht! +20 XP</div>Ansatz: <strong>${task.eqTarget}</strong> · Lösung: <strong>x = ${String(task.sol).replace('.', ',')}</strong></div>`;
-      } else {
-        addXP(0, 4, false);
-        el.querySelector('#txt-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Noch nicht ganz</div>${task.hint}</div>`;
-      }
-    });
-  }
-
-  /* =========================================================================
-     TAB 4: GEOMETRIE (QUIZ, KINO, HYBRID, THALES)
-     ========================================================================= */
-  let quizIdx = 0;
-  let kinoType = 'umkreis';
-  let kinoShape = 'spitz';
-  let kinoStep = 0;
-  let thalesDeg = 60;
-  let detIdx = 0;
-
-  const QUIZ_ITEMS = [
-    { q: 'Welche besondere Linie führt zum Umkreismittelpunkt M?', opts: ['Mittelsenkrechte', 'Winkelhalbierende', 'Seitenhalbierende', 'Höhe'], a: 0, exp: 'M hat von allen drei Eckpunkten denselben Abstand – das leisten die Mittelsenkrechten.' },
-    { q: 'Wo liegt der Inkreismittelpunkt W in einem stumpfwinkligen Dreieck?', opts: ['Immer innerhalb', 'Auf der längsten Seite', 'Immer außerhalb', 'In einer Ecke'], a: 0, exp: 'Sowohl Inkreismittelpunkt W als auch Schwerpunkt S liegen immer innerhalb des Dreiecks!' },
-    { q: 'Welcher Punkt balanciert einen dreieckigen Ecktisch auf einem einzigen Fuß?', opts: ['Schwerpunkt S', 'Umkreismittelpunkt M', 'Höhenschnittpunkt H', 'Inkreismittelpunkt W'], a: 0, exp: 'Der Schwerpunkt S ist der Schnittpunkt der drei Seitenhalbierenden.' },
-    { q: 'Wahr oder falsch: Im stumpfwinkligen Dreieck liegt der Höhenschnittpunkt H außerhalb.', opts: ['Wahr', 'Falsch'], a: 0, exp: 'Richtig! Genau wie M liegt auch H bei stumpfwinkligen Dreiecken außerhalb.' },
-    { q: 'Ein Rasensprenger soll von drei Bäumen gleich weit entfernt sein. Was konstruierst du?', opts: ['Umkreismittelpunkt M', 'Inkreismittelpunkt W', 'Schwerpunkt S', 'Höhenschnittpunkt H'], a: 0, exp: 'Gleicher Abstand zu drei Punkten = Umkreis (Mittelsenkrechten).' },
-    { q: 'Welche Linie halbiert einen Winkel im Dreieck und führt zum Inkreis W?', opts: ['Winkelhalbierende', 'Mittelsenkrechte', 'Seitenhalbierende', 'Höhe'], a: 0, exp: 'Die Winkelhalbierenden schneiden sich im Inkreismittelpunkt W.' }
-  ];
-
-  function renderGeometrie(el) {
-    el.innerHTML = `
-      <div class="subtabs">
-        <button class="subtab ${geoSub === 'quiz' ? 'active' : ''}" data-sub="quiz">Quiz & Begriffe</button>
-        <button class="subtab ${geoSub === 'kino' ? 'active' : ''}" data-sub="kino">Konstruktions-Kino</button>
-        <button class="subtab ${geoSub === 'hybrid' ? 'active' : ''}" data-sub="hybrid">Hybrid (Papier)</button>
-        <button class="subtab ${geoSub === 'thales' ? 'active' : ''}" data-sub="thales">Thales & Winkel</button>
-      </div>
-      <div id="geo-body"></div>
-    `;
-    el.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => { geoSub = b.dataset.sub; renderGeometrie(el); }));
-    const body = el.querySelector('#geo-body');
-    if (geoSub === 'quiz') renderGeoQuiz(body);
-    else if (geoSub === 'kino') renderGeoKino(body);
-    else if (geoSub === 'hybrid') renderGeoHybrid(body);
-    else renderGeoThales(body);
-  }
-
-  function renderGeoQuiz(body) {
-    const item = QUIZ_ITEMS[quizIdx % QUIZ_ITEMS.length];
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title">
-          <span>Verwechslungs-Drill (${(quizIdx % QUIZ_ITEMS.length) + 1}/${QUIZ_ITEMS.length})</span>
-          <button class="btn btn-sm" id="qz-next">Nächste Frage</button>
-        </div>
-        <p style="font-size:15.5px; font-weight:600; margin:10px 0;">${item.q}</p>
-        <div class="option-grid cols-2">
-          ${item.opts.map((o, i) => `<button class="option-btn" data-i="${i}">${o}</button>`).join('')}
-        </div>
-        <div id="qz-fb"></div>
-      </div>
-    `;
-    body.querySelector('#qz-next').addEventListener('click', () => { quizIdx++; renderGeoQuiz(body); });
-    body.querySelectorAll('.option-btn').forEach(b => b.addEventListener('click', () => {
-      const ok = Number(b.dataset.i) === item.a;
-      b.classList.add(ok ? 'correct' : 'wrong');
-      addXP(ok ? 10 : 0, 8, ok);
-      body.querySelector('#qz-fb').innerHTML = `<div class="callout ${ok ? 'callout-success' : 'callout-error'}"><div class="callout-title">${ok ? 'Richtig! +10 XP' : 'Knapp daneben'}</div>${item.exp}</div>`;
-    }));
-  }
-
-  function renderGeoKino(body) {
-    const shapes = {
-      spitz: { A: { x: 80, y: 210 }, B: { x: 310, y: 210 }, C: { x: 185, y: 70 } },
-      recht: { A: { x: 90, y: 210 }, B: { x: 300, y: 210 }, C: { x: 90, y: 75 } },
-      stumpf: { A: { x: 130, y: 210 }, B: { x: 310, y: 210 }, C: { x: 60, y: 95 } }
-    };
-    const { A, B, C } = shapes[kinoShape];
-    const M = Vec.circumcenter(A, B, C);
-    const W = Vec.incenter(A, B, C);
-    const S = Vec.centroid(A, B, C);
-    const H = Vec.orthocenter(A, B, C);
-    const rU = Vec.dist(M, A);
-    const footW = Vec.foot(W, A, B);
-    const rI = Vec.dist(W, footW);
-
-    const stepsMap = {
-      umkreis: [
-        'Start: Dreieck ABC zeichnen.',
-        'Mittelsenkrechte zu Seite AB konstruieren (Zirkelradius > AB/2).',
-        'Mittelsenkrechte zu Seite AC konstruieren → Schnittpunkt M.',
-        'Umkreis um M mit Radius r = MA ziehen (verläuft durch A, B, C!).'
-      ],
-      inkreis: [
-        'Start: Dreieck ABC zeichnen.',
-        'Winkelhalbierende wα und wβ konstruieren → Schnittpunkt W.',
-        'Lot von W auf Seite AB fällen → Berührpunkt (Radius r_i).',
-        'Inkreis um W mit Radius r_i ziehen (berührt alle 3 Seiten!).'
-      ],
-      schwerpunkt: [
-        'Start: Dreieck ABC zeichnen.',
-        'Seitenmitten M_c (von AB) und M_a (von BC) markieren.',
-        'Seitenhalbierende CM_c und AM_a ziehen → Schnittpunkt S.',
-        'Der Schwerpunkt S liegt immer innerhalb des Dreiecks!'
-      ],
-      hoehen: [
-        'Start: Dreieck ABC zeichnen.',
-        'Höhe h_c von C senkrecht auf (ggf. verlängerte) Seite AB zeichnen.',
-        'Höhe h_a von A senkrecht auf BC zeichnen → Schnittpunkt H.',
-        'Hinweis: Im stumpfwinkligen Dreieck liegt H außerhalb!'
-      ]
-    };
-    const steps = stepsMap[kinoType];
-    if (kinoStep >= steps.length) kinoStep = steps.length - 1;
-
-    let extra = '';
-    if (kinoType === 'umkreis') {
-      const mc = Vec.mid(A, B), ma = Vec.mid(A, C);
-      const pc = Vec.perp(Vec.norm(Vec.sub(B, A))), pa = Vec.perp(Vec.norm(Vec.sub(C, A)));
-      if (kinoStep >= 1) extra += `<line x1="${mc.x - pc.x * 130}" y1="${mc.y - pc.y * 130}" x2="${mc.x + pc.x * 130}" y2="${mc.y + pc.y * 130}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/>`;
-      if (kinoStep >= 2) extra += `<line x1="${ma.x - pa.x * 130}" y1="${ma.y - pa.y * 130}" x2="${ma.x + pa.x * 130}" y2="${ma.y + pa.y * 130}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="${M.x}" cy="${M.y}" r="5" fill="var(--error)"/><text x="${M.x + 8}" y="${M.y - 6}" font-size="13" font-weight="700" fill="var(--error)">M</text>`;
-      if (kinoStep >= 3) extra += `<circle cx="${M.x}" cy="${M.y}" r="${rU}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
-    } else if (kinoType === 'inkreis') {
-      if (kinoStep >= 1) extra += `<line x1="${A.x}" y1="${A.y}" x2="${W.x}" y2="${W.y}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><line x1="${B.x}" y1="${B.y}" x2="${W.x}" y2="${W.y}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="${W.x}" cy="${W.y}" r="5" fill="var(--error)"/><text x="${W.x + 8}" y="${W.y - 6}" font-size="13" font-weight="700" fill="var(--error)">W</text>`;
-      if (kinoStep >= 2) extra += `<line x1="${W.x}" y1="${W.y}" x2="${footW.x}" y2="${footW.y}" stroke="var(--error)" stroke-width="2"/>`;
-      if (kinoStep >= 3) extra += `<circle cx="${W.x}" cy="${W.y}" r="${rI}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
-    } else if (kinoType === 'schwerpunkt') {
-      const Mc = Vec.mid(A, B), Ma = Vec.mid(B, C);
-      if (kinoStep >= 1) extra += `<circle cx="${Mc.x}" cy="${Mc.y}" r="4" fill="var(--ochre)"/><circle cx="${Ma.x}" cy="${Ma.y}" r="4" fill="var(--ochre)"/>`;
-      if (kinoStep >= 2) extra += `<line x1="${C.x}" y1="${C.y}" x2="${Mc.x}" y2="${Mc.y}" stroke="var(--ochre)" stroke-width="2"/><line x1="${A.x}" y1="${A.y}" x2="${Ma.x}" y2="${Ma.y}" stroke="var(--ochre)" stroke-width="2"/><circle cx="${S.x}" cy="${S.y}" r="5" fill="var(--error)"/><text x="${S.x + 8}" y="${S.y - 6}" font-size="13" font-weight="700" fill="var(--error)">S</text>`;
-    } else if (kinoType === 'hoehen') {
-      const fc = Vec.foot(C, A, B), fa = Vec.foot(A, B, C);
-      if (kinoStep >= 1) extra += `<line x1="${C.x}" y1="${C.y}" x2="${fc.x}" y2="${fc.y}" stroke="var(--ochre)" stroke-width="2"/>`;
-      if (kinoStep >= 2) extra += `<line x1="${A.x}" y1="${A.y}" x2="${fa.x}" y2="${fa.y}" stroke="var(--ochre)" stroke-width="2"/><circle cx="${H.x}" cy="${H.y}" r="5" fill="var(--error)"/><text x="${H.x + 8}" y="${H.y - 6}" font-size="13" font-weight="700" fill="var(--error)">H</text>`;
-    }
-
-    body.innerHTML = `
-      <div class="chips">
-        <button class="chip ${kinoType === 'umkreis' ? 'active' : ''}" data-kt="umkreis">Umkreis M</button>
-        <button class="chip ${kinoType === 'inkreis' ? 'active' : ''}" data-kt="inkreis">Inkreis W</button>
-        <button class="chip ${kinoType === 'schwerpunkt' ? 'active' : ''}" data-kt="schwerpunkt">Schwerpunkt S</button>
-        <button class="chip ${kinoType === 'hoehen' ? 'active' : ''}" data-kt="hoehen">Höhen H</button>
-      </div>
-      <div class="chips">
-        <button class="chip ${kinoShape === 'spitz' ? 'active' : ''}" data-ks="spitz">spitzwinklig</button>
-        <button class="chip ${kinoShape === 'recht' ? 'active' : ''}" data-ks="recht">rechtwinklig</button>
-        <button class="chip ${kinoShape === 'stumpf' ? 'active' : ''}" data-ks="stumpf">stumpfwinklig</button>
-      </div>
-      <div class="card">
-        <div class="svg-box">
-          <svg viewBox="0 0 380 270">
-            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
-            ${extra}
-            <text x="${A.x - 14}" y="${A.y + 14}" font-size="13" font-weight="700" fill="var(--text)">A</text>
-            <text x="${B.x + 6}" y="${B.y + 14}" font-size="13" font-weight="700" fill="var(--text)">B</text>
-            <text x="${C.x - 4}" y="${C.y - 10}" font-size="13" font-weight="700" fill="var(--text)">C</text>
-          </svg>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${((kinoStep + 1) / steps.length) * 100}%"></div></div>
-        <p style="font-size:14px; font-weight:600; margin:8px 0;">Schritt ${kinoStep + 1}/${steps.length}: ${steps[kinoStep]}</p>
-        <div class="btn-row">
-          <button class="btn" id="kn-prev">← Zurück</button>
-          <button class="btn btn-primary" id="kn-next">Weiter →</button>
-        </div>
-      </div>
-    `;
-
-    body.querySelectorAll('.chip[data-kt]').forEach(c => c.addEventListener('click', () => { kinoType = c.dataset.kt; kinoStep = 0; renderGeoKino(body); }));
-    body.querySelectorAll('.chip[data-ks]').forEach(c => c.addEventListener('click', () => { kinoShape = c.dataset.ks; renderGeoKino(body); }));
-    body.querySelector('#kn-prev').addEventListener('click', () => { kinoStep = Math.max(0, kinoStep - 1); renderGeoKino(body); });
-    body.querySelector('#kn-next').addEventListener('click', () => { kinoStep = Math.min(steps.length - 1, kinoStep + 1); renderGeoKino(body); });
-  }
-
-  function renderGeoHybrid(body) {
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title"><span>Hybrid-Aufgabe: Thales-Dreieck auf Papier</span><span class="tag">S. 45 / S. 61</span></div>
-        <p style="font-size:14px;">Konstruiere ein rechtwinkliges Dreieck ABC mit <strong>c = 7 cm</strong>, <strong>γ = 90°</strong> und <strong>a = 4,2 cm</strong> mit echtem Zirkel und Geodreieck auf Papier.</p>
-        <div class="callout">
-          <div class="callout-title">5-Schritte-Checkliste</div>
-          1. Strecke AB = c = 7 cm zeichnen & Mitte M markieren.<br>
-          2. Thales-Halbkreis um M mit Radius 3,5 cm ziehen.<br>
-          3. Kreisbogen um B mit Radius a = 4,2 cm schneidet Halbkreis in C.<br>
-          4. C mit A und B verbinden.<br>
-          5. Kontrollmaße prüfen!
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="hy-check">Kontrollmaße einblenden</button>
-        </div>
-        <div id="hy-fb"></div>
-      </div>
-    `;
-    body.querySelector('#hy-check').addEventListener('click', () => {
-      const b = Math.sqrt(7 * 7 - 4.2 * 4.2).toFixed(1).replace('.', ',');
-      body.querySelector('#hy-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Kontrollmaße (±2 mm / ±2°)</div>Seite <strong>b ≈ ${b} cm</strong> · Winkel <strong>α ≈ 37°</strong> · Winkel <strong>β ≈ 53°</strong> · Eindeutig konstruierbar (1 Lösung).</div>`;
-      addXP(15, 9, true);
-    });
-  }
-
-  function renderGeoThales(body) {
-    const rad = (thalesDeg * Math.PI) / 180;
-    const M = { x: 190, y: 185 }, R = 120;
-    const A = { x: M.x - R, y: M.y }, B = { x: M.x + R, y: M.y };
-    const C = { x: M.x + R * Math.cos(Math.PI - rad), y: M.y - R * Math.sin(Math.PI - rad) };
-    const alpha = Math.round((180 - thalesDeg) / 2);
-    const beta = 90 - alpha;
-
-    body.innerHTML = `
-      <div class="card">
-        <div class="card-title"><span>Interaktiver Thales-Entdecker</span><span class="tag">S. 48, 61</span></div>
-        <p class="small muted">Ziehe den Regler, um Punkt C über dem Halbkreis zu bewegen:</p>
-        <div class="svg-box">
-          <svg viewBox="0 0 380 220">
-            <path d="M ${A.x} ${A.y} A ${R} ${R} 0 0 1 ${B.x} ${B.y}" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5,4"/>
-            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
-            <line x1="${M.x}" y1="${M.y}" x2="${C.x}" y2="${C.y}" stroke="var(--ochre)" stroke-width="2"/>
-            <circle cx="${M.x}" cy="${M.y}" r="4" fill="var(--ochre)"/>
-            <circle cx="${C.x}" cy="${C.y}" r="5" fill="var(--accent)"/>
-            <text x="${A.x - 14}" y="${A.y + 16}" font-size="13" font-weight="700" fill="var(--text)">A</text>
-            <text x="${B.x + 6}" y="${B.y + 16}" font-size="13" font-weight="700" fill="var(--text)">B</text>
-            <text x="${M.x - 5}" y="${M.y + 18}" font-size="12" font-weight="700" fill="var(--ochre)">M</text>
-            <text x="${C.x - 5}" y="${C.y - 10}" font-size="13" font-weight="700" fill="var(--accent)">C (γ = 90°)</text>
-          </svg>
-        </div>
-        <input type="range" id="th-slider" min="25" max="155" value="${thalesDeg}" style="width:100%; accent-color:var(--accent);" />
-        <div style="display:flex; justify-content:space-around; margin-top:8px; font-weight:700; font-size:14px;">
-          <span>α = ${alpha}°</span>
-          <span style="color:var(--accent);">γ = 90°</span>
-          <span>β = ${beta}°</span>
-        </div>
+        <p class="muted" style="margin:0;">Jedes Level wird erst freigeschaltet, wenn alle Aufgaben des vorherigen gelöst wurden. Nach 3 Fehlversuchen bei derselben Aufgabe öffnet sich der <strong>Notausgang</strong> mit Erklärung & Lösung.</p>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>Winkeldetektiv</span><button class="btn btn-sm" id="det-new">Neue Winkel</button></div>
-        <p style="font-size:14px;">Gegeben im Thaleskreis: <strong>α = ${[28, 34, 40, 52, 65][detIdx % 5]}°</strong>. Wie groß ist <strong>β</strong> und welche Begründung passt?</p>
-        <div class="math-input-wrap">
-          <input type="number" id="det-ans" class="math-input" placeholder="β in Grad" />
-          <button class="btn btn-primary" id="det-check">Prüfen</button>
-        </div>
-        <div id="det-fb"></div>
-      </div>
-    `;
-    body.querySelector('#th-slider').addEventListener('input', e => {
-      thalesDeg = Number(e.target.value);
-      renderGeoThales(body);
-    });
-    body.querySelector('#det-new').addEventListener('click', () => { detIdx++; renderGeoThales(body); });
-    body.querySelector('#det-check').addEventListener('click', () => {
-      const given = [28, 34, 40, 52, 65][detIdx % 5];
-      const val = Number(body.querySelector('#det-ans').value);
-      if (val === 90 - given) {
-        addXP(15, 11, true);
-        body.querySelector('#det-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +15 XP</div>Wegen Satz des Thales ist γ = 90°. Wegen Winkelsumme 180° gilt β = 180° − 90° − ${given}° = <strong>${90 - given}°</strong>.</div>`;
-      } else {
-        addXP(0, 11, false);
-        body.querySelector('#det-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Nicht ganz</div>Tipp: γ ist 90° (Satz des Thales). Ziehe 90° und α von 180° ab.</div>`;
-      }
-    });
-  }
-
-  /* =========================================================================
-     TAB 5: KLAUSUR (SIMULATION)
-     ========================================================================= */
-  let klRunning = false;
-  let klMinutes = 30;
-  let klSecLeft = 0;
-  let klTimer = null;
-
-  function renderKlausur(el) {
-    if (!klRunning) {
-      el.innerHTML = `
-        <div class="card">
-          <div class="card-title"><span>Klassenarbeits-Simulation</span><span class="tag">Mix Algebra & Geometrie</span></div>
-          <p class="muted">Simuliere realistisch den Aufbau deiner Arbeit am 14.01.2027 (ca. 1/3 Gleichungen/Texte, 2/3 Geometrie).</p>
-          <div class="chips">
-            <button class="chip ${klMinutes === 15 ? 'active' : ''}" data-m="15">Kurz-Check (15 Min.)</button>
-            <button class="chip ${klMinutes === 30 ? 'active' : ''}" data-m="30">Halbe Arbeit (30 Min.)</button>
-            <button class="chip ${klMinutes === 45 ? 'active' : ''}" data-m="45">Volle Arbeit (45 Min.)</button>
+      <div class="path-map">
+        <div class="path-cols">
+          <div>
+            <div class="path-col-title">Algebra-Pfad</div>
+            ${aLvls.map(nodeHtml).join('')}
           </div>
-          <button class="btn btn-primary" id="kl-start">Simulation starten</button>
+          <div>
+            <div class="path-col-title">Geometrie-Pfad</div>
+            ${gLvls.map(nodeHtml).join('')}
+          </div>
+        </div>
+        <div class="svg-wrap" style="border:none; margin:0; padding:0; background:transparent;">
+          <svg viewBox="0 0 360 36" style="max-width:360px;">
+            <path d="M 90 0 L 90 18 L 180 18 L 180 36" fill="none" stroke="var(--border)" stroke-width="3"/>
+            <path d="M 270 0 L 270 18 L 180 18" fill="none" stroke="var(--border)" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="boss-wrap">
+          <button class="boss-node ${bossOpen ? '' : 'locked'}" data-lvl="BOSS" ${bossOpen ? '' : 'disabled'}>
+            <div>
+              <div class="small" style="font-weight:800; color:var(--amber);">ENDGEGNER · 45 MINUTEN</div>
+              <div style="font-size:16px; font-weight:800;">${boss.title}</div>
+              <div class="small muted">${bossOpen ? '10 gemischte Aufgaben wie am 14.01.2027' : 'Erst frei, wenn A1–A5 und G1–G5 geschafft sind.'}</div>
+            </div>
+            <div style="font-size:26px;">${bossOpen ? '⚔️' : '🔒'}</div>
+          </button>
+        </div>
+      </div>
+    `;
+    el.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => startLevel(b.dataset.lvl)));
+  }
+
+  function startLevel(levelId) {
+    const tasks = buildTasksForLevel(levelId);
+    activeSession = {
+      levelId, tasks, idx: 0,
+      wrongOnCurrent: 0, hintsOnCurrent: 0,
+      usedNotausgang: 0, totalHints: 0, firstTryOk: 0,
+      taskStartMs: Date.now(),
+      isFree: false, isBoss: levelId === 'BOSS',
+      timerSec: levelId === 'BOSS' ? 45 * 60 : 0,
+      timerRef: null,
+      feedback: null, hybridQ1Done: false, hybridRevealed: false,
+      textStep1Done: false, textBuilt: ''
+    };
+    if (activeSession.isBoss) {
+      activeSession.timerRef = setInterval(() => {
+        if (!activeSession) return;
+        activeSession.timerSec = Math.max(0, activeSession.timerSec - 1);
+        const clk = document.getElementById('boss-clock');
+        if (clk) clk.textContent = `${Math.floor(activeSession.timerSec / 60)}:${String(activeSession.timerSec % 60).padStart(2, '0')}`;
+      }, 1000);
+    }
+    render();
+  }
+
+  function startFree(label, taskArr) {
+    activeSession = {
+      levelId: 'FREI', label, tasks: taskArr, idx: 0,
+      wrongOnCurrent: 0, hintsOnCurrent: 0,
+      usedNotausgang: 0, totalHints: 0, firstTryOk: 0,
+      taskStartMs: Date.now(),
+      isFree: true, isBoss: false, timerSec: 0, timerRef: null,
+      feedback: null, hybridQ1Done: false, hybridRevealed: false,
+      textStep1Done: false, textBuilt: ''
+    };
+    render();
+  }
+
+  /* ----- TASK PLAYER (MISSION & FREI) ----- */
+  function renderTaskPlayer(el) {
+    const s = activeSession;
+    const t = s.tasks[s.idx];
+    const lvlDef = LEVEL_DEFS.find(l => l.id === s.levelId);
+    const pct = Math.round(((s.idx) / s.tasks.length) * 100);
+    const notausgangUnlocked = s.wrongOnCurrent >= 3;
+
+    const recordAttempt = (ok, tag, errMsg) => {
+      const elapsed = Date.now() - s.taskStartMs;
+      if (!ok && elapsed < 4000) state.topics[t.topic].fastClicks += 1;
+      if (ok) {
+        state.topics[t.topic].solved += 1;
+        if (s.wrongOnCurrent === 0) { s.firstTryOk += 1; state.topics[t.topic].firstTry += 1; }
+        state.xp += s.wrongOnCurrent === 0 ? 15 : 10;
+        state.streak += 1;
+        s.feedback = { ok: true, msg: 'Richtig gelöst! Sehr gut.' };
+      } else {
+        s.wrongOnCurrent += 1;
+        state.streak = 0;
+        if (tag && state.errors[tag] !== undefined) state.errors[tag] += 1;
+        s.feedback = { ok: false, msg: errMsg || 'Noch nicht ganz richtig – prüfe deinen Ansatz!' };
+      }
+      saveState();
+      renderTaskPlayer(el);
+    };
+
+    const advanceTask = () => {
+      if (s.idx + 1 >= s.tasks.length) { finishSession(); return; }
+      s.idx += 1;
+      s.wrongOnCurrent = 0; s.hintsOnCurrent = 0;
+      s.feedback = null; s.hybridQ1Done = false; s.hybridRevealed = false;
+      s.textStep1Done = false; s.textBuilt = '';
+      s.taskStartMs = Date.now();
+      renderTaskPlayer(el);
+    };
+
+    let taskBody = '';
+    if (t.kind === 'input') {
+      taskBody = `
+        ${t.svg ? `<div class="svg-wrap">${t.svg}</div>` : ''}
+        ${t.display ? `<div class="eq-box">${t.display}</div>` : ''}
+        <div class="input-row">
+          <input id="tp-inp" class="text-inp" inputmode="none" placeholder="Antwort eingeben..." />
+          <button class="btn btn-primary" id="tp-submit">Prüfen</button>
+        </div>
+        <div class="kbd" id="tp-kbd"></div>
+      `;
+    } else if (t.kind === 'mc') {
+      taskBody = `
+        ${t.display ? `<div class="eq-box" style="text-align:left; font-size:14px; white-space:pre-line;">${t.display}</div>` : ''}
+        <div class="opt-list">
+          ${t.opts.map((o, i) => `<button class="opt-btn" data-mc="${i}">${o}</button>`).join('')}
         </div>
       `;
-      el.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { klMinutes = Number(c.dataset.m); renderKlausur(el); }));
-      el.querySelector('#kl-start').addEventListener('click', () => {
-        klRunning = true;
-        klSecLeft = klMinutes * 60;
-        clearInterval(klTimer);
-        klTimer = setInterval(() => {
-          klSecLeft = Math.max(0, klSecLeft - 1);
-          const tEl = document.getElementById('kl-clock');
-          if (tEl) tEl.textContent = `${Math.floor(klSecLeft / 60)}:${String(klSecLeft % 60).padStart(2, '0')}`;
-          if (klSecLeft === 0) clearInterval(klTimer);
-        }, 1000);
-        renderKlausur(el);
-      });
-      return;
+    } else if (t.kind === 'ineq') {
+      const nl = s.nl || (s.nl = { bound: 0, closed: false, dir: 'gt' });
+      const minV = -6, maxV = 6, x0 = 24, x1 = 376;
+      const toX = v => x0 + ((v - minV) / (maxV - minV)) * (x1 - x0);
+      const bx = toX(nl.bound);
+      const ray = nl.dir === 'gt'
+        ? `<line x1="${bx}" y1="30" x2="${x1}" y2="30" stroke="var(--accent)" stroke-width="5"/><circle cx="${bx}" cy="30" r="7" fill="${nl.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`
+        : `<line x1="${x0}" y1="30" x2="${bx}" y2="30" stroke="var(--accent)" stroke-width="5"/><circle cx="${bx}" cy="30" r="7" fill="${nl.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`;
+      taskBody = `
+        <div class="eq-box">${t.display}</div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 400 62">
+            <line x1="16" y1="30" x2="384" y2="30" stroke="var(--muted)" stroke-width="2"/>
+            ${Array.from({ length: maxV - minV + 1 }, (_, i) => minV + i).map(v => `
+              <line x1="${toX(v)}" y1="24" x2="${toX(v)}" y2="36" stroke="var(--muted)" stroke-width="1.5"/>
+              <text x="${toX(v)}" y="52" text-anchor="middle" font-size="11" fill="var(--muted)">${v}</text>
+            `).join('')}
+            ${ray}
+          </svg>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px;">
+          <button class="btn btn-sm" id="nl-m">−</button>
+          <span class="mono" style="min-width:26px; text-align:center; font-weight:800;">${nl.bound}</span>
+          <button class="btn btn-sm" id="nl-p">+</button>
+          <button class="btn btn-sm ${nl.closed ? 'btn-primary' : ''}" id="nl-c">${nl.closed ? '● Punkt (≤ / ≥)' : '○ Offen (< / >)'}</button>
+          <button class="btn btn-sm ${nl.dir === 'lt' ? 'btn-primary' : ''}" id="nl-lt">Links</button>
+          <button class="btn btn-sm ${nl.dir === 'gt' ? 'btn-primary' : ''}" id="nl-gt">Rechts</button>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:10px;" id="nl-ok">Zahlengerade prüfen</button>
+      `;
+    } else if (t.kind === 'text3') {
+      taskBody = `
+        <div class="callout c-info"><strong>1. ${t.step1Q}</strong></div>
+        <div class="opt-list cols2">
+          ${t.opts1.map((o, i) => `<button class="opt-btn ${s.textStep1Done && i === t.ans1 ? 'ok' : ''}" data-t1="${i}">${o}</button>`).join('')}
+        </div>
+        <div class="callout c-info" style="margin-top:10px;"><strong>2. Gleichung bauen:</strong></div>
+        <div class="eq-box" id="tx-disp">${s.textBuilt || '…'}</div>
+        <div class="token-row">
+          ${t.tokens.map(tok => `<button class="tok" data-tok="${tok}">${tok}</button>`).join('')}
+          <button class="tok" id="tx-clr">⌫</button>
+        </div>
+        <div class="input-row">
+          <input id="tx-sol" class="text-inp" placeholder="Lösung für x" />
+          <button class="btn btn-primary" id="tx-ok">Prüfen</button>
+        </div>
+      `;
+    } else if (t.kind === 'hybrid') {
+      taskBody = `
+        <div class="callout c-warn"><div class="c-title">📐 Papier-Aufgabe (Musterzeichnung verdeckt!)</div>
+          Zeichne zuerst mit echtem Zirkel & Geodreieck auf Papier.
+        </div>
+        ${!s.hybridRevealed ? `
+          <div style="font-weight:700; margin:10px 0 6px;">Kontrollfrage: ${t.q1}</div>
+          <div class="opt-list">
+            ${t.opts1.map((o, i) => `<button class="opt-btn" data-h1="${i}">${o}</button>`).join('')}
+          </div>
+        ` : `
+          <div class="svg-wrap">${t.svgMuster}</div>
+          <div class="callout c-ok"><div class="c-title">Musterzeichnung aufgedeckt!</div>
+            ${t.solutionSteps.join('<br>')}
+          </div>
+          <div style="font-weight:700; margin:8px 0;">Ehrlicher Papier-Selbstcheck:</div>
+          <div class="opt-list cols2">
+            <button class="btn btn-green" data-hs="genau">Passt genau (±2 mm)</button>
+            <button class="btn btn-amber" data-hs="leicht">Leicht verrutscht</button>
+            <button class="btn btn-red" data-hs="verfehlt">Schnittpunkt verfehlt</button>
+          </div>
+        `}
+      `;
     }
 
     el.innerHTML = `
       <div class="card">
-        <div class="card-title">
-          <span>Klausur läuft</span>
-          <span class="badge badge-accent mono" id="kl-clock">${Math.floor(klSecLeft / 60)}:${String(klSecLeft % 60).padStart(2, '0')}</span>
+        <div class="card-head">
+          <div>
+            <span class="badge b-blue">${s.isFree ? 'Freies Training' : s.levelId}</span>
+            <h3 style="margin-top:4px;">${t.label}</h3>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${s.isBoss ? `<span class="badge b-amber mono" id="boss-clock">${Math.floor(s.timerSec / 60)}:${String(s.timerSec % 60).padStart(2, '0')}</span>` : ''}
+            <button class="btn btn-sm" id="tp-exit">Abbrechen</button>
+          </div>
         </div>
-        <div class="step-log">
-          <div class="step-row"><span>1. Löse: 4x − 6 = 2x + 10</span><span class="tag">Algebra</span></div>
-          <div class="step-row"><span>2. Löse: −2x + 3 &lt; 9 (inkl. Zeichenregel!)</span><span class="tag">Ungl.</span></div>
-          <div class="step-row"><span>3. Konstruiere Umkreis M eines spitzwinkligen Dreiecks (Papier)</span><span class="tag">Geo</span></div>
-          <div class="step-row"><span>4. Im Thaleskreis ist α = 35°. Bestimme β mit Begründung.</span><span class="tag">Thales</span></div>
+        <div class="pbar"><div style="width:${pct}%"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin:6px 0 10px;">
+          <span>Aufgabe ${s.idx + 1} / ${s.tasks.length}</span>
+          <span>Fehlversuche: <strong style="color:${s.wrongOnCurrent >= 3 ? 'var(--red)' : 'inherit'};">${s.wrongOnCurrent} / 3</strong></span>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" id="kl-stop">Beenden & Auswerten</button>
+
+        <div class="help-bar">
+          <button class="btn btn-blue" id="btn-explain">💡 Erklär’s mir! (Prinzip)</button>
+          <button class="btn btn-amber" id="btn-hint">🧭 Tipp für diese Aufgabe</button>
         </div>
+
+        <p style="font-size:15px; font-weight:600; margin:6px 0;">${t.prompt}</p>
+        ${taskBody}
+
+        ${s.feedback ? `
+          <div class="callout ${s.feedback.ok ? 'c-ok' : 'c-err'}">
+            <div class="c-title">${s.feedback.ok ? '✅ Geschafft!' : '❌ Hinweis'}</div>
+            ${s.feedback.msg}
+            ${s.feedback.ok ? `<div style="margin-top:10px;"><button class="btn btn-primary" id="tp-next">${s.idx + 1 >= s.tasks.length ? 'Level abschließen →' : 'Nächste Aufgabe →'}</button></div>` : ''}
+          </div>
+        ` : ''}
+
+        ${(notausgangUnlocked && !(s.feedback && s.feedback.ok)) ? `
+          <div style="margin-top:12px;">
+            <button class="btn btn-red" style="width:100%;" id="btn-notausgang">🚪 Notausgang: Erklärung & Lösung anzeigen</button>
+          </div>
+        ` : ''}
       </div>
     `;
-    el.querySelector('#kl-stop').addEventListener('click', () => {
-      clearInterval(klTimer);
-      klRunning = false;
-      addXP(30, 1, true);
-      renderKlausur(el);
+
+    el.querySelector('#tp-exit').addEventListener('click', () => go(s.isFree ? 'frei' : 'mission'));
+    el.querySelector('#btn-explain').addEventListener('click', () => {
+      state.topics[t.topic].explainViews += 1;
+      saveState();
+      const ex = EXPLAIN_LIBRARY[t.topic] || EXPLAIN_LIBRARY.algebra;
+      openModal(ex.title, ex.html);
+    });
+    el.querySelector('#btn-hint').addEventListener('click', () => {
+      if (s.hintsOnCurrent === 0) { s.totalHints += 1; state.topics[t.topic].hintsUsed += 1; }
+      s.hintsOnCurrent += 1;
+      saveState();
+      openModal('🧭 Tipp für diese Aufgabe', `<div class="callout c-warn">${t.hint}</div>`);
+    });
+    const nextBtn = el.querySelector('#tp-next');
+    if (nextBtn) nextBtn.addEventListener('click', advanceTask);
+
+    const naBtn = el.querySelector('#btn-notausgang');
+    if (naBtn) naBtn.addEventListener('click', () => {
+      s.usedNotausgang += 1;
+      state.topics[t.topic].notausgangUsed += 1;
+      saveState();
+      openModal('🚪 Notausgang: Erklärung & Musterlösung', `
+        <div class="callout c-info">${t.hint}</div>
+        ${(t.solutionSteps || []).map(st => `<div class="step-line"><span>${st}</span></div>`).join('')}
+        ${t.svgMuster ? `<div class="svg-wrap">${t.svgMuster}</div>` : ''}
+        <button class="btn btn-primary" style="width:100%; margin-top:10px;" id="na-go">Verstanden – nächste Aufgabe →</button>
+      `, null);
+      document.getElementById('na-go').addEventListener('click', () => {
+        document.getElementById('modal-root').classList.add('hidden');
+        document.getElementById('modal-root').innerHTML = '';
+        advanceTask();
+      });
+    });
+
+    // Eingabe-Events
+    if (t.kind === 'input') {
+      const kbd = el.querySelector('#tp-kbd');
+      kbd.innerHTML = `
+        <div class="kbd-row kbd-r5">${['7','8','9','+','⌫'].map(k => `<button type="button" class="kbd-key ${['+','⌫'].includes(k)?'op':''}" data-k="${k}">${k}</button>`).join('')}</div>
+        <div class="kbd-row kbd-r5">${['4','5','6','−','·'].map(k => `<button type="button" class="kbd-key ${['−','·'].includes(k)?'op':''}" data-k="${k}">${k}</button>`).join('')}</div>
+        <div class="kbd-row kbd-r5">${['1','2','3','/','='].map(k => `<button type="button" class="kbd-key ${['/','='].includes(k)?'op':''}" data-k="${k}">${k}</button>`).join('')}</div>
+        <div class="kbd-row kbd-r6">${['0',',',';','x','x²','('].map(k => `<button type="button" class="kbd-key ${['x','x²'].includes(k)?'op':''}" data-k="${k}">${k}</button>`).join('')}</div>
+      `;
+      const inp = el.querySelector('#tp-inp');
+      kbd.querySelectorAll('.kbd-key').forEach(k => k.addEventListener('click', () => {
+        if (k.dataset.k === '⌫') inp.value = inp.value.slice(0, -1);
+        else inp.value += k.dataset.k;
+        inp.focus();
+      }));
+      el.querySelector('#tp-submit').addEventListener('click', () => {
+        const res = t.check(inp.value);
+        recordAttempt(res.ok, res.tag, res.msg);
+      });
+    } else if (t.kind === 'mc') {
+      el.querySelectorAll('[data-mc]').forEach(b => b.addEventListener('click', () => {
+        const ok = Number(b.dataset.mc) === t.ans;
+        recordAttempt(ok, t.tag, ok ? '' : t.hint);
+      }));
+    } else if (t.kind === 'ineq') {
+      const nl = s.nl;
+      el.querySelector('#nl-m').addEventListener('click', () => { nl.bound = Math.max(-6, nl.bound - 1); renderTaskPlayer(el); });
+      el.querySelector('#nl-p').addEventListener('click', () => { nl.bound = Math.min(6, nl.bound + 1); renderTaskPlayer(el); });
+      el.querySelector('#nl-c').addEventListener('click', () => { nl.closed = !nl.closed; renderTaskPlayer(el); });
+      el.querySelector('#nl-lt').addEventListener('click', () => { nl.dir = 'lt'; renderTaskPlayer(el); });
+      el.querySelector('#nl-gt').addEventListener('click', () => { nl.dir = 'gt'; renderTaskPlayer(el); });
+      el.querySelector('#nl-ok').addEventListener('click', () => {
+        const expDir = (t.op === '<' || t.op === '≤') ? 'lt' : 'gt';
+        const expClosed = (t.op === '≤' || t.op === '≥');
+        const ok = nl.bound === t.bound && nl.dir === expDir && nl.closed === expClosed;
+        recordAttempt(ok, 'vorzeichen_ungl', ok ? '' : t.hint);
+      });
+    } else if (t.kind === 'text3') {
+      el.querySelectorAll('[data-t1]').forEach(b => b.addEventListener('click', () => {
+        if (Number(b.dataset.t1) === t.ans1) s.textStep1Done = true;
+        renderTaskPlayer(el);
+      }));
+      el.querySelectorAll('[data-tok]').forEach(b => b.addEventListener('click', () => {
+        s.textBuilt += b.dataset.tok;
+        el.querySelector('#tx-disp').textContent = s.textBuilt;
+      }));
+      el.querySelector('#tx-clr').addEventListener('click', () => { s.textBuilt = ''; el.querySelector('#tx-disp').textContent = '…'; });
+      el.querySelector('#tx-ok').addEventListener('click', () => {
+        const eqOk = normMath(s.textBuilt) === t.target;
+        const solV = parseFloat((el.querySelector('#tx-sol').value || '').replace(',', '.'));
+        const ok = eqOk || Math.abs(solV - t.sol) < 0.2;
+        recordAttempt(ok, 'aequiv_vorzeichen', ok ? '' : t.hint);
+      });
+    } else if (t.kind === 'hybrid') {
+      el.querySelectorAll('[data-h1]').forEach(b => b.addEventListener('click', () => {
+        const ok = Number(b.dataset.h1) === t.ans1;
+        if (ok) { s.hybridRevealed = true; renderTaskPlayer(el); }
+        else recordAttempt(false, 'hybrid_lage', t.hint);
+      }));
+      el.querySelectorAll('[data-hs]').forEach(b => b.addEventListener('click', () => {
+        state.hybridSelf[b.dataset.hs] = (state.hybridSelf[b.dataset.hs] || 0) + 1;
+        recordAttempt(true);
+      }));
+    }
+  }
+
+  function finishSession() {
+    const s = activeSession;
+    if (s.timerRef) clearInterval(s.timerRef);
+    const firstPct = Math.round((s.firstTryOk / s.tasks.length) * 100);
+    let stars = 1;
+    if (s.usedNotausgang === 0) {
+      stars = (s.totalHints === 0 && firstPct >= 75) ? 3 : 2;
+    }
+    if (!s.isFree && state.levels[s.levelId]) {
+      const lv = state.levels[s.levelId];
+      lv.done = true;
+      lv.stars = Math.max(lv.stars, stars);
+      lv.bestFirstPct = Math.max(lv.bestFirstPct, firstPct);
+      lv.attempts += 1;
+      lv.hints += s.totalHints;
+      lv.notausgang += s.usedNotausgang;
+      lv.lastDate = todayStr();
+      saveState();
+    }
+    const targetTab = s.isFree ? 'frei' : 'mission';
+    openModal('🎉 Level abgeschlossen!', `
+      <div style="text-align:center; padding:8px 0;">
+        <div style="font-size:32px; letter-spacing:4px;">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        <h3 style="margin-top:6px;">${s.isFree ? s.label : s.levelId + ' geschafft!'}</h3>
+        <div class="muted">Erstversuchs-Quote: <strong>${firstPct}%</strong> · Tipps: <strong>${s.totalHints}</strong> · Notausgang: <strong>${s.usedNotausgang}×</strong></div>
+      </div>
+      ${s.usedNotausgang > 0 ? `<div class="callout c-warn">Geschafft – aber ${s.usedNotausgang}× Notausgang genutzt. Wiederhole das Level später mit frischen Zahlen für 2–3 Sterne!</div>` : ''}
+      <button class="btn btn-primary" style="width:100%;" id="fin-ok">Weiter zur Übersicht</button>
+    `);
+    document.getElementById('fin-ok').addEventListener('click', () => {
+      document.getElementById('modal-root').classList.add('hidden');
+      document.getElementById('modal-root').innerHTML = '';
+      go(targetTab);
+    });
+  }
+
+  /* ----- TAB 3: FREI ----- */
+  function renderFrei(el) {
+    const cards = [
+      { t: 'Gleichungen (Basis & Strategie)', d: 'Lineare Gleichungen mit x auf beiden Seiten', fn: () => startFree('Gleichungen', [genLinearEq(), genLinearEq(), genLinearEq()]) },
+      { t: 'Klammern, Binome & Fehlerjagd', d: 'Minusklammern & typische Fehler finden', fn: () => startFree('Klammern & Fehler', [genBracketEq(), genErrorHunt(), genBracketEq()]) },
+      { t: 'Nullprodukt & Sonderfälle', d: 'Ausklammern, L={ }, L=ℚ', fn: () => startFree('Nullprodukt & Sonderfälle', [genNullprodEq(), genSpecialEq(), genNullprodEq()]) },
+      { t: 'Ungleichungen & Zahlengerade', d: 'Zeichen drehen bei negativem Faktor', fn: () => startFree('Ungleichungen', [genInequalityTask(), genInequalityTask(), genInequalityTask()]) },
+      { t: 'Textaufgaben-Übersetzer', d: '3-stufig: Variable → Gleichung → Lösen', fn: () => startFree('Textaufgaben', [genTextTask(), genTextTask()]) },
+      { t: 'Linien- & Begriffs-Trainer', d: 'M, W, S, H & Wahr/Falsch', fn: () => startFree('Begriffe', [genGeoConcept(), genGeoConcept(), genGeoConcept()]) },
+      { t: 'Hybrid-Konstruktionen (Papier)', d: 'Verdeckte Musterzeichnung + Kontrollfragen', fn: () => startFree('Hybrid-Geo', [genHybridTask('M'), genHybridTask('W'), genHybridTask('H')]) },
+      { t: 'Winkeldetektiv (Satz des Thales)', d: 'Halbkreis-SVGs & Winkelberechnung', fn: () => startFree('Thales', [genThalesDetektiv(), genThalesDetektiv(), genThalesDetektiv()]) }
+    ];
+    el.innerHTML = `
+      <div class="card">
+        <h2>Freies Training</h2>
+        <p class="muted" style="margin:4px 0 0;">Ohne Sperren – ideal zum gezielten Wiederholen vor der Klassenarbeit.</p>
+      </div>
+      <div class="grid-2">
+        ${cards.map((c, i) => `
+          <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div><h3>${c.t}</h3><div class="muted" style="margin-top:4px;">${c.d}</div></div>
+            <button class="btn btn-primary btn-sm" data-fr="${i}">Üben →</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    el.querySelectorAll('[data-fr]').forEach(b => b.addEventListener('click', () => cards[Number(b.dataset.fr)].fn()));
+  }
+
+  /* ----- TAB 4: KINO ----- */
+  function renderKino(el) {
+    const items = ['Mittelsenkrechte', 'Winkelhalbierende', 'Umkreis M', 'Inkreis W', 'Schwerpunkt S', 'Höhen H (stumpf)', 'Thales (interaktiv)'];
+    const isThales = kinoIdx === 6;
+
+    let svg = '', stepText = '';
+    if (isThales) {
+      const M = { x: 190, y: 180 }, R = 115;
+      const A = { x: M.x - R, y: M.y }, B = { x: M.x + R, y: M.y };
+      const rad = (thalesSlider * Math.PI) / 180;
+      const C = { x: M.x + R * Math.cos(Math.PI - rad), y: M.y - R * Math.sin(Math.PI - rad) };
+      const alpha = Math.round((180 - thalesSlider) / 2), beta = 90 - alpha;
+      svg = `<svg viewBox="0 0 380 215">
+        <path d="M ${A.x} ${A.y} A ${R} ${R} 0 0 1 ${B.x} ${B.y}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5,4"/>
+        <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x.toFixed(1)},${C.y.toFixed(1)}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+        <line x1="${M.x}" y1="${M.y}" x2="${C.x.toFixed(1)}" y2="${C.y.toFixed(1)}" stroke="var(--amber)" stroke-width="2"/>
+        <circle cx="${M.x}" cy="${M.y}" r="4" fill="var(--amber)"/>
+        <circle cx="${C.x.toFixed(1)}" cy="${C.y.toFixed(1)}" r="5" fill="var(--accent)"/>
+        <text x="${C.x - 16}" y="${C.y - 10}" font-size="12" font-weight="800" fill="var(--accent)">γ = 90°</text>
+      </svg>`;
+      stepText = `α = ${alpha}° · γ = 90° · β = ${beta}° (Bewege den Regler!)`;
+    } else {
+      const A = kinoIdx === 5 ? { x: 130, y: 205 } : { x: 80, y: 205 };
+      const B = { x: 300, y: 205 };
+      const C = kinoIdx === 5 ? { x: 60, y: 95 } : { x: 185, y: 72 };
+      const M = Geo.M(A, B, C), W = Geo.W(A, B, C), S = Geo.S(A, B, C), H = Geo.H(A, B, C);
+      let extra = '';
+      if (kinoIdx === 2) {
+        if (kinoStep >= 1) extra += `<circle cx="${M.x}" cy="${M.y}" r="5" fill="var(--red)"/><text x="${M.x + 8}" y="${M.y - 6}" font-size="13" font-weight="800" fill="var(--red)">M</text>`;
+        if (kinoStep >= 2) extra += `<circle cx="${M.x}" cy="${M.y}" r="${Geo.circumRadius(A, B, C)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+      } else if (kinoIdx === 3) {
+        if (kinoStep >= 1) extra += `<circle cx="${W.x}" cy="${W.y}" r="5" fill="var(--red)"/><text x="${W.x + 8}" y="${W.y - 6}" font-size="13" font-weight="800" fill="var(--red)">W</text>`;
+        if (kinoStep >= 2) extra += `<circle cx="${W.x}" cy="${W.y}" r="${Geo.inRadius(A, B, C)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+      } else if (kinoIdx === 4) {
+        const Mc = Geo.mid(A, B), Ma = Geo.mid(B, C);
+        if (kinoStep >= 1) extra += `<line x1="${C.x}" y1="${C.y}" x2="${Mc.x}" y2="${Mc.y}" stroke="var(--amber)" stroke-width="2"/><line x1="${A.x}" y1="${A.y}" x2="${Ma.x}" y2="${Ma.y}" stroke="var(--amber)" stroke-width="2"/>`;
+        if (kinoStep >= 2) extra += `<circle cx="${S.x}" cy="${S.y}" r="5" fill="var(--red)"/><text x="${S.x + 8}" y="${S.y - 6}" font-size="13" font-weight="800" fill="var(--red)">S</text>`;
+      } else if (kinoIdx === 5) {
+        const fc = Geo.foot(C, A, B);
+        if (kinoStep >= 1) extra += `<line x1="${C.x}" y1="${C.y}" x2="${fc.x}" y2="${fc.y}" stroke="var(--amber)" stroke-width="2"/>`;
+        if (kinoStep >= 2) extra += `<circle cx="${H.x}" cy="${H.y}" r="5" fill="var(--red)"/><text x="${H.x + 8}" y="${H.y - 6}" font-size="13" font-weight="800" fill="var(--red)">H</text>`;
+      }
+      svg = `<svg viewBox="0 0 380 260">
+        <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+        ${extra}
+        <text x="${A.x - 14}" y="${A.y + 15}" font-size="12" font-weight="700" fill="var(--text)">A</text>
+        <text x="${B.x + 6}" y="${B.y + 15}" font-size="12" font-weight="700" fill="var(--text)">B</text>
+        <text x="${C.x - 4}" y="${C.y - 10}" font-size="12" font-weight="700" fill="var(--text)">C</text>
+      </svg>`;
+      stepText = ['Schritt 1: Grundfigur zeichnen', 'Schritt 2: Besondere Linien konstruieren → Schnittpunkt', 'Schritt 3: Ergebnis (Kreis / Punkt) fertigstellen'][kinoStep % 3];
+    }
+
+    el.innerHTML = `
+      <div class="chips">
+        ${items.map((n, i) => `<button class="chip ${kinoIdx === i ? 'active' : ''}" data-ki="${i}">${n}</button>`).join('')}
+      </div>
+      <div class="card">
+        <h3>${items[kinoIdx]}</h3>
+        <div class="svg-wrap">${svg}</div>
+        <p style="font-weight:700; text-align:center; margin:8px 0;">${stepText}</p>
+        ${isThales
+          ? `<input type="range" id="k-sl" min="25" max="155" value="${thalesSlider}" style="width:100%; accent-color:var(--accent);" />`
+          : `<div style="display:flex; gap:8px; justify-content:center;">
+               <button class="btn" id="k-prev">← Zurück</button>
+               <button class="btn btn-primary" id="k-next">Weiter →</button>
+             </div>`
+        }
+      </div>
+    `;
+    el.querySelectorAll('[data-ki]').forEach(b => b.addEventListener('click', () => { kinoIdx = Number(b.dataset.ki); kinoStep = 0; renderKino(el); }));
+    const sl = el.querySelector('#k-sl');
+    if (sl) sl.addEventListener('input', e => { thalesSlider = Number(e.target.value); renderKino(el); });
+    const kp = el.querySelector('#k-prev'), kn = el.querySelector('#k-next');
+    if (kp) kp.addEventListener('click', () => { kinoStep = Math.max(0, kinoStep - 1); renderKino(el); });
+    if (kn) kn.addEventListener('click', () => { kinoStep = Math.min(2, kinoStep + 1); renderKino(el); });
+  }
+
+  /* ----- TAB 5: CHECK (FORTSCHRITTS-CODE & ELTERN-ANSICHT) ----- */
+  function generateCode() {
+    const payload = b64uEnc(JSON.stringify({ ...state, exportedAt: todayStr() }));
+    const sig = crc32(payload);
+    return `MT8V2-${payload}-${sig}`;
+  }
+
+  function decodeCode(raw) {
+    const clean = String(raw || '').trim();
+    const m = clean.match(/^MT8V2-([A-Za-z0-9\-_]+)-([A-Fa-f0-9]{8})$/);
+    if (!m) return { ok: false, err: 'Ungültiges Code-Format (muss mit MT8V2- beginnen).' };
+    if (crc32(m[1]) !== m[2].toUpperCase()) return { ok: false, err: 'Prüfsumme stimmt nicht – es fehlt ein Zeichen oder etwas wurde verändert.' };
+    try { return { ok: true, data: JSON.parse(b64uDec(m[1])) }; }
+    catch { return { ok: false, err: 'Daten im Code konnten nicht gelesen werden.' }; }
+  }
+
+  function renderCheck(el) {
+    const code = generateCode();
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-head">
+          <h2>Fortschritts-Code exportieren</h2>
+          <span class="badge b-green">Offline · Mit Prüfsumme</span>
+        </div>
+        <p class="muted" style="margin:0 0 8px;">Schicke diesen Code zur Kontrolle an deine Eltern oder nutze ihn als Backup.</p>
+        <textarea class="text-inp" id="exp-code" readonly>${code}</textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn btn-primary" id="btn-copy-code">Fortschritts-Code kopieren</button>
+          <button class="btn" id="btn-free-boss">Freie Klausur-Simulation</button>
+        </div>
+        <div id="copy-fb" class="small muted" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Eltern-/Prüf-Ansicht (Code auswerten)</h2>
+        <p class="muted" style="margin:4px 0 8px;">Füge einen Fortschritts-Code ein. Der lokale Spielstand auf diesem Gerät wird dabei <strong>nicht überschrieben</strong>.</p>
+        <textarea class="text-inp" id="imp-code" placeholder="MT8V2-... hier einfügen"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn btn-blue" id="btn-eval-code">Code auswerten</button>
+          <button class="btn btn-amber" id="btn-restore-code">Als meinen Spielstand übernehmen</button>
+        </div>
+        <div id="imp-out"></div>
+      </div>
+
+      <div class="card">
+        <h3>Lokale Daten</h3>
+        <p class="muted" style="margin:4px 0 8px;">Setzt XP, Sterne, Streak und Selbsteinschätzung auf diesem Gerät zurück.</p>
+        <button class="btn btn-red btn-sm" id="btn-reset-all">Alles zurücksetzen</button>
+      </div>
+    `;
+
+    el.querySelector('#btn-copy-code').addEventListener('click', () => {
+      const ta = el.querySelector('#exp-code');
+      ta.select();
+      try { navigator.clipboard.writeText(ta.value); } catch { document.execCommand('copy'); }
+      el.querySelector('#copy-fb').textContent = '✅ Code in die Zwischenablage kopiert!';
+    });
+    el.querySelector('#btn-free-boss').addEventListener('click', () => startFree('Freie Klausur-Simulation', buildTasksForLevel('BOSS')));
+    el.querySelector('#btn-eval-code').addEventListener('click', () => {
+      const res = decodeCode(el.querySelector('#imp-code').value);
+      const out = el.querySelector('#imp-out');
+      if (!res.ok) { out.innerHTML = `<div class="callout c-err">${res.err}</div>`; return; }
+      const d = res.data;
+      const done = LEVEL_DEFS.filter(l => d.levels?.[l.id]?.done).length;
+      const stars = LEVEL_DEFS.reduce((s, l) => s + (d.levels?.[l.id]?.stars || 0), 0);
+      const topErr = Object.entries(d.errors || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      out.innerHTML = `
+        <div class="callout c-ok" style="margin-top:10px;">
+          <div class="c-title">✅ Gültiger Code · Export: ${d.exportedAt || '-'}</div>
+          Missions-Level: <strong>${done} / 11</strong> · Sterne: <strong>${stars} / 33</strong> · XP: <strong>${d.xp || 0}</strong>
+        </div>
+        <h4 style="margin:10px 0 6px;">Top-Fehlerfallen</h4>
+        ${topErr.length ? topErr.map(([k, v]) => `<div class="step-line"><span>${ERROR_LABELS[k] || k}</span><span class="badge b-red">${v}×</span></div>`).join('') : '<div class="muted">Noch keine Fehlerfallen erfasst.</div>'}
+        <h4 style="margin:10px 0 6px;">Hybrid-Papier-Selbstcheck</h4>
+        <div class="small">Genau: <strong>${d.hybridSelf?.genau || 0}</strong> · Leicht verrutscht: <strong>${d.hybridSelf?.leicht || 0}</strong> · Verfehlt: <strong>${d.hybridSelf?.verfehlt || 0}</strong></div>
+      `;
+    });
+    el.querySelector('#btn-restore-code').addEventListener('click', () => {
+      const res = decodeCode(el.querySelector('#imp-code').value);
+      if (!res.ok) { alert(res.err); return; }
+      if (confirm('Willst du diesen Code wirklich als deinen lokalen Spielstand übernehmen?')) {
+        state = { ...makeEmptyState(), ...res.data };
+        saveState();
+        go('start');
+      }
+    });
+    el.querySelector('#btn-reset-all').addEventListener('click', () => {
+      if (confirm('Alle lokalen Daten unwiderruflich löschen?') && confirm('Wirklich sicher?')) {
+        state = makeEmptyState();
+        saveState();
+        go('start');
+      }
     });
   }
 
   /* =========================================================================
      INIT
      ========================================================================= */
-  document.getElementById('dark-toggle').addEventListener('click', () => {
+  document.getElementById('theme-btn').addEventListener('click', () => {
     state.dark = !state.dark;
     saveState();
   });
-  document.querySelectorAll('.nav-item').forEach(btn => {
-    btn.addEventListener('click', () => navigate(btn.dataset.tab));
-  });
+  document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => go(btn.dataset.nav)));
 
-  updateHeader();
+  syncHeader();
   render();
 })();
 </script>
