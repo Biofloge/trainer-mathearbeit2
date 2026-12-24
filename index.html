@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mathe-Trainer 8a · 2. Klassenarbeit</title>
+  <style>
+    /* ===== DESIGN TOKENS & THEME ===== */
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEDE6;
+      --border: #E2DFD7;
+      --text: #1F2933;
+      --text-muted: #5C6773;
+      --accent: #2A6F68;
+      --accent-hover: #215953;
+      --accent-soft: #E6F2F0;
+      --ochre: #C88A2E;
+      --ochre-bg: #FDF6E7;
+      --ochre-border: #EBD3A5;
+      --error: #B84A3E;
+      --error-bg: #FBECEB;
+      --error-border: #E6BCB7;
+      --success: #2E7D4F;
+      --success-bg: #EAF5EE;
+      --success-border: #B7DEC5;
+      --shadow: 0 2px 10px rgba(31, 41, 51, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
+      --header-h: 58px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #151A1E;
+      --surface: #1E252B;
+      --surface-alt: #273038;
+      --border: #333E47;
+      --text: #F0F4F8;
+      --text-muted: #9AA5B1;
+      --accent: #4AA69D;
+      --accent-hover: #5DB9B0;
+      --accent-soft: #1B3331;
+      --ochre: #E0A84E;
+      --ochre-bg: #2E2517;
+      --ochre-border: #594422;
+      --error: #E07A6E;
+      --error-bg: #311E1C;
+      --error-border: #5C312D;
+      --success: #56B87E;
+      --success-bg: #192E22;
+      --success-border: #2C543D;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font);
+      font-size: 15px; line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== LAYOUT ===== */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: var(--header-h);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 14px;
+    }
+    .header-inner {
+      width: 100%; max-width: 920px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      display: flex; flex-direction: column;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .header-badges { display: flex; align-items: center; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .icon-btn {
+      min-width: 40px; min-height: 40px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    .app-main {
+      width: 100%; max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 28px);
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: center;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-inner {
+      width: 100%; max-width: 920px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-item {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      min-height: 44px; padding: 6px 2px;
+      transition: color 0.15s;
+    }
+    .nav-item svg { width: 22px; height: 22px; stroke-width: 1.8; }
+    .nav-item.active { color: var(--accent); }
+    .nav-item.active svg { stroke-width: 2.3; }
+
+    /* ===== CARDS & TYPOGRAPHY ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; margin: 0 0 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .small { font-size: 12px; }
+    .mono { font-family: var(--mono); }
+
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 13.5px;
+      border: 1px solid var(--ochre-border);
+      background: var(--ochre-bg);
+    }
+    .callout-title { font-weight: 700; color: var(--ochre); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .callout-error { border-color: var(--error-border); background: var(--error-bg); }
+    .callout-error .callout-title { color: var(--error); }
+    .callout-success { border-color: var(--success-border); background: var(--success-bg); }
+    .callout-success .callout-title { color: var(--success); }
+
+    /* ===== BUTTONS & CHIPS ===== */
+    .btn {
+      min-height: 44px; padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ochre { background: var(--ochre-bg); color: var(--ochre); border-color: var(--ochre-border); }
+    .btn-error { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .subtabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      min-height: 40px; padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .subtab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      min-height: 36px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-alt); color: var(--text-muted);
+      font-size: 11px; font-weight: 600;
+    }
+
+    /* ===== INPUTS & MATH KEYBOARD ===== */
+    .math-input-wrap {
+      display: flex; gap: 8px; align-items: stretch; margin-top: 8px;
+    }
+    .math-input {
+      flex: 1; min-height: 46px; padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: var(--mono); font-size: 16px;
+      width: 100%; min-width: 0;
+    }
+    .math-input:focus { outline: none; border-color: var(--accent); }
+
+    .kbd-container {
+      margin-top: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+    .kbd-row {
+      display: grid; gap: 5px; margin-bottom: 5px;
+    }
+    .kbd-row:last-child { margin-bottom: 0; }
+    .kbd-c4 { grid-template-columns: repeat(4, 1fr); }
+    .kbd-c5 { grid-template-columns: repeat(5, 1fr); }
+    .kbd-c6 { grid-template-columns: repeat(6, 1fr); }
+    .kbd-key {
+      min-height: 44px; border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: var(--mono); font-size: 15px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+    .kbd-key:active { background: var(--accent-soft); color: var(--accent); }
+    .kbd-key.op { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .kbd-key.submit { background: var(--accent); color: #fff; border-color: var(--accent); font-family: var(--font); font-size: 14px; }
+
+    /* ===== DASHBOARD & COMPETENCIES ===== */
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .hero-grid { grid-template-columns: 1.2fr 1fr; }
+    }
+    .countdown-box {
+      background: linear-gradient(135deg, var(--accent) 0%, #1F5550 100%);
+      color: #fff; border-radius: var(--radius); padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .countdown-num { font-size: 32px; font-weight: 800; line-height: 1.1; }
+    .focus-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+
+    .comp-item {
+      border-top: 1px solid var(--border); padding: 12px 0;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .comp-item:first-child { border-top: none; padding-top: 4px; }
+    .comp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .comp-text { font-size: 13.5px; font-weight: 500; }
+    .smiley-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .smiley-btn {
+      min-height: 44px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text-muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; padding: 4px 2px; gap: 1px;
+    }
+    .smiley-btn .emo { font-size: 18px; line-height: 1; }
+    .smiley-btn.sel-0 { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .smiley-btn.sel-1 { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .smiley-btn.sel-2 { background: var(--ochre-bg); border-color: var(--ochre); color: var(--ochre); }
+    .smiley-btn.sel-3 { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+
+    /* ===== EQUATION STEPS & LISTS ===== */
+    .eq-display {
+      font-family: var(--mono); font-size: 20px; font-weight: 700;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      text-align: center; margin: 10px 0; overflow-x: auto;
+    }
+    .step-log {
+      display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
+    }
+    .step-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 15px;
+    }
+    .step-row.clickable { cursor: pointer; }
+    .step-row.clickable:hover { border-color: var(--accent); }
+    .step-row.selected-err { background: var(--error-bg); border-color: var(--error); }
+    .step-row.selected-ok { background: var(--success-bg); border-color: var(--success); }
+    .step-op { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+    .option-grid {
+      display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 560px) {
+      .option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .option-btn {
+      min-height: 44px; padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .option-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .option-btn.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+
+    /* ===== SVG WRAPPER ===== */
+    .svg-box {
+      width: 100%; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px; margin: 10px 0;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden;
+    }
+    .svg-box svg { width: 100%; max-width: 440px; height: auto; display: block; }
+
+    /* ===== PROGRESS & COLLAPSIBLE ===== */
+    .progress-bar {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--surface-alt); overflow: hidden; margin: 8px 0;
+    }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+    details.merkkasten {
+      border: 1px solid var(--ochre-border); background: var(--ochre-bg);
+      border-radius: var(--radius-sm); padding: 10px 14px; margin: 10px 0;
+    }
+    details.merkkasten summary {
+      cursor: pointer; font-weight: 700; color: var(--ochre); font-size: 13.5px;
+      min-height: 28px; display: flex; align-items: center;
+    }
+    details.merkkasten .mk-body { margin-top: 8px; font-size: 13px; }
+    details.merkkasten ul { margin: 4px 0; padding-left: 18px; }
+
+    .hidden { display: none !important; }
+    .puzzle-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .token-btn {
+      min-height: 40px; padding: 6px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); font-family: var(--mono); font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .token-btn.used { opacity: 0.45; }
+
+    .gap-input {
+      width: 68px; min-height: 36px; text-align: center;
+      border: 1.5px solid var(--accent); border-radius: 7px;
+      background: var(--surface); color: var(--text);
+      font-family: var(--mono); font-size: 14px; font-weight: 700;
+      margin: 0 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">Mathe-Trainer 8a · 2. Klassenarbeit</span>
+        <span class="brand-sub">Neue Wege 8 · Gymnasium NRW</span>
+      </div>
+      <div class="header-badges">
+        <span class="badge" id="hdr-streak" title="Aktueller Streak">🔥 0</span>
+        <span class="badge badge-accent" id="hdr-xp" title="Erfahrungspunkte">0 XP</span>
+        <button class="icon-btn" id="dark-toggle" aria-label="Dark Mode umschalten" title="Hell/Dunkel">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="app-main" id="app-main"></main>
+
+  <!-- ===== FIXED BOTTOM NAV ===== -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <div class="nav-inner">
+      <button class="nav-item active" data-tab="start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Start</span>
+      </button>
+      <button class="nav-item" data-tab="algebra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 17l6-10 4 6 6-10"/><path d="M4 20h16"/></svg>
+        <span>Algebra</span>
+      </button>
+      <button class="nav-item" data-tab="texte">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>
+        <span>Texte</span>
+      </button>
+      <button class="nav-item" data-tab="geometrie">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12,3 3,20 21,20"/><circle cx="12" cy="14" r="3"/></svg>
+        <span>Geometrie</span>
+      </button>
+      <button class="nav-item" data-tab="klausur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <span>Klausur</span>
+      </button>
+    </div>
+  </nav>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. EXAKTE BRUCH- UND POLYNOM-ENGINE (KEIN EVAL!)
+     ========================================================================= */
+  const gcd = (a, b) => {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  };
+
+  class Fraction {
+    constructor(n, d = 1) {
+      if (d === 0) throw new Error('Division durch 0');
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      this.n = n / g;
+      this.d = d / g;
+    }
+    static fromNumber(v) {
+      if (Number.isInteger(v)) return new Fraction(v, 1);
+      const s = v.toString();
+      if (!s.includes('.') && !s.includes('e')) return new Fraction(Math.round(v), 1);
+      const f = Number(v.toFixed(6));
+      const den = 1000000;
+      return new Fraction(Math.round(f * den), den);
+    }
+    add(o) { return new Fraction(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { return new Fraction(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { return new Fraction(this.n * o.n, this.d * o.d); }
+    div(o) { if (o.n === 0) throw new Error('Division durch 0'); return new Fraction(this.n * o.d, this.d * o.n); }
+    neg() { return new Fraction(-this.n, this.d); }
+    isZero() { return this.n === 0; }
+    eq(o) { return this.n === o.n && this.d === o.d; }
+    toNumber() { return this.n / this.d; }
+    toString(useComma = true) {
+      if (this.d === 1) return String(this.n);
+      const num = this.n / this.d;
+      if (Math.abs(num * 100 - Math.round(num * 100)) < 1e-9 && [2,4,5,8,10,20,25,50,100].includes(this.d)) {
+        const s = String(Number(num.toFixed(2)));
+        return useComma ? s.replace('.', ',') : s;
+      }
+      return `${this.n}/${this.d}`;
+    }
+  }
+
+  // Polynom bis Grad 3: c[0] + c[1]*x + c[2]*x^2 + c[3]*x^3
+  class Poly {
+    constructor(c0 = 0, c1 = 0, c2 = 0, c3 = 0) {
+      this.c = [c0, c1, c2, c3].map(v => v instanceof Fraction ? v : Fraction.fromNumber(v));
+    }
+    static zero() { return new Poly(0,0,0,0); }
+    static x() { return new Poly(0,1,0,0); }
+    add(o) { return new Poly(this.c[0].add(o.c[0]), this.c[1].add(o.c[1]), this.c[2].add(o.c[2]), this.c[3].add(o.c[3])); }
+    sub(o) { return new Poly(this.c[0].sub(o.c[0]), this.c[1].sub(o.c[1]), this.c[2].sub(o.c[2]), this.c[3].sub(o.c[3])); }
+    neg() { return new Poly(this.c[0].neg(), this.c[1].neg(), this.c[2].neg(), this.c[3].neg()); }
+    mul(o) {
+      const r = [new Fraction(0), new Fraction(0), new Fraction(0), new Fraction(0)];
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          if (this.c[i].isZero() || o.c[j].isZero()) continue;
+          if (i + j >= 4) throw new Error('Grad > 3 nicht unterstützt');
+          r[i + j] = r[i + j].add(this.c[i].mul(o.c[j]));
+        }
+      }
+      return new Poly(r[0], r[1], r[2], r[3]);
+    }
+    scale(f) {
+      const fr = f instanceof Fraction ? f : Fraction.fromNumber(f);
+      return new Poly(this.c[0].mul(fr), this.c[1].mul(fr), this.c[2].mul(fr), this.c[3].mul(fr));
+    }
+    isZero() { return this.c.every(v => v.isZero()); }
+    isConst() { return this.c[1].isZero() && this.c[2].isZero() && this.c[3].isZero(); }
+    eq(o) { return this.c.every((v, i) => v.eq(o.c[i])); }
+    evalAt(f) {
+      const fr = f instanceof Fraction ? f : Fraction.fromNumber(f);
+      let res = new Fraction(0), p = new Fraction(1);
+      for (let i = 0; i < 4; i++) { res = res.add(this.c[i].mul(p)); p = p.mul(fr); }
+      return res;
+    }
+    toString() {
+      const parts = [];
+      for (let deg = 3; deg >= 0; deg--) {
+        const cf = this.c[deg];
+        if (cf.isZero()) continue;
+        const absF = cf.n < 0 ? cf.neg() : cf;
+        const sign = cf.n < 0 ? '−' : '+';
+        let body = '';
+        if (deg === 0) body = absF.toString();
+        else if (deg === 1) body = (absF.eq(new Fraction(1)) ? '' : absF.toString()) + 'x';
+        else body = (absF.eq(new Fraction(1)) ? '' : absF.toString()) + (deg === 2 ? 'x²' : 'x³');
+        if (parts.length === 0) parts.push((cf.n < 0 ? '−' : '') + body);
+        else parts.push(`${sign} ${body}`);
+      }
+      return parts.length ? parts.join(' ') : '0';
+    }
+  }
+
+  // Recursive-Descent-Parser für Polynom-Ausdrücke in x
+  function normalizeMathStr(str) {
+    return String(str || '')
+      .replace(/[−–—]/g, '-')
+      .replace(/[·×*]/g, '*')
+      .replace(/:/g, '/')
+      .replace(/²/g, '^2')
+      .replace(/³/g, '^3')
+      .replace(/,/g, '.')
+      .replace(/<=/g, '≤')
+      .replace(/>=/g, '≥')
+      .replace(/[a-wyzA-WYZ]/g, 'x') // erlaubt z.B. a, p, y, s als Variable
+      .replace(/\s+/g, '');
+  }
+
+  function parsePoly(raw) {
+    const s = normalizeMathStr(raw);
+    if (!s) throw new Error('Leere Eingabe');
+    let i = 0;
+
+    const peek = () => s[i];
+    const consume = () => s[i++];
+
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = consume();
+        const right = parseTerm();
+        left = op === '+' ? left.add(right) : left.sub(right);
+      }
+      return left;
+    }
+
+    function parseTerm() {
+      let left = parseFactor();
+      while (true) {
+        const ch = peek();
+        if (ch === '*') {
+          consume();
+          left = left.mul(parseFactor());
+        } else if (ch === '/') {
+          consume();
+          const right = parseFactor();
+          if (!right.isConst() || right.c[0].isZero()) throw new Error('Ungültige Division');
+          left = left.scale(new Fraction(1).div(right.c[0]));
+        } else if (ch === 'x' || ch === '(') {
+          // Implizite Multiplikation: 2x, 2(x+1), (x+1)(x-2)
+          left = left.mul(parseFactor());
+        } else {
+          break;
+        }
+      }
+      return left;
+    }
+
+    function parseFactor() {
+      if (peek() === '+') { consume(); return parseFactor(); }
+      if (peek() === '-') { consume(); return parseFactor().neg(); }
+      let base;
+      if (peek() === '(') {
+        consume();
+        base = parseExpr();
+        if (peek() !== ')') throw new Error('Fehlende schließende Klammer');
+        consume();
+      } else if (peek() === 'x') {
+        consume();
+        base = Poly.x();
+      } else if (/[0-9.]/.test(peek() || '')) {
+        let numStr = '';
+        while (/[0-9.]/.test(peek() || '')) numStr += consume();
+        const val = parseFloat(numStr);
+        if (Number.isNaN(val)) throw new Error('Ungültige Zahl');
+        base = new Poly(Fraction.fromNumber(val));
+      } else {
+        throw new Error(`Unerwartetes Zeichen: "${peek() || 'Ende'}"`);
+      }
+
+      if (peek() === '^') {
+        consume();
+        let expStr = '';
+        while (/[0-9]/.test(peek() || '')) expStr += consume();
+        const exp = parseInt(expStr, 10);
+        if (Number.isNaN(exp) || exp < 0 || exp > 3) throw new Error('Exponent muss 0, 1, 2 oder 3 sein');
+        let res = new Poly(1);
+        for (let k = 0; k < exp; k++) res = res.mul(base);
+        base = res;
+      }
+      return base;
+    }
+
+    const res = parseExpr();
+    if (i < s.length) throw new Error(`Unerwartetes Zeichen: "${s[i]}"`);
+    return res;
+  }
+
+  function parseEquation(raw) {
+    const clean = String(raw || '').split('|')[0];
+    const m = clean.match(/^(.*?)(<=|>=|≤|≥|=|<|>)(.*)$/);
+    if (!m) throw new Error('Kein Gleichheits- oder Ungleichheitszeichen (=, <, >, ≤, ≥) gefunden.');
+    let op = m[2].replace('<=', '≤').replace('>=', '≥');
+    const L = parsePoly(m[1]);
+    const R = parsePoly(m[3]);
+    return { L, R, op };
+  }
+
+  function flipOp(op) {
+    if (op === '<') return '>';
+    if (op === '>') return '<';
+    if (op === '≤') return '≥';
+    if (op === '≥') return '≤';
+    return '=';
+  }
+
+  // Prüft ob zwei Gleichungen/Ungleichungen exakt äquivalent sind
+  function areEquivalent(eq1, eq2) {
+    const d1 = eq1.L.sub(eq1.R);
+    const d2 = eq2.L.sub(eq2.R);
+    if (eq1.op !== eq2.op && eq1.op !== flipOp(eq2.op)) return false;
+
+    // Beide konstant?
+    if (d1.isConst() && d2.isConst()) {
+      const checkRel = (val, op) => {
+        if (op === '=') return val.isZero();
+        if (op === '<') return val.n < 0;
+        if (op === '>') return val.n > 0;
+        if (op === '≤') return val.n <= 0;
+        if (op === '≥') return val.n >= 0;
+        return false;
+      };
+      return checkRel(d1.c[0], eq1.op) === checkRel(d2.c[0], eq2.op);
+    }
+    if (d1.isConst() !== d2.isConst()) return false;
+
+    // Finde ersten von 0 verschiedenen Koeffizienten
+    let kIdx = -1;
+    for (let i = 3; i >= 0; i--) {
+      if (!d1.c[i].isZero() || !d2.c[i].isZero()) { kIdx = i; break; }
+    }
+    if (kIdx < 0 || d1.c[kIdx].isZero() || d2.c[kIdx].isZero()) return false;
+    const ratio = d2.c[kIdx].div(d1.c[kIdx]);
+    if (!d1.scale(ratio).eq(d2)) return false;
+    if (eq1.op === '=') return eq2.op === '=';
+    return ratio.n > 0 ? eq1.op === eq2.op : flipOp(eq1.op) === eq2.op;
+  }
+
+  function diagnoseTransformError(prev, curr) {
+    const dPrev = prev.L.sub(prev.R);
+    const dCurr = curr.L.sub(curr.R);
+
+    // 1. Ungleichung: Vorzeichen-Umdrehen vergessen oder unnötig umgedreht
+    if (prev.op !== '=') {
+      if (dPrev.c[1].n !== 0 && dCurr.c[1].n !== 0 && dPrev.c[2].isZero() && dCurr.c[2].isZero()) {
+        const ratio = dCurr.c[1].div(dPrev.c[1]);
+        if (dPrev.scale(ratio).eq(dCurr)) {
+          if (ratio.n < 0 && curr.op === prev.op) {
+            return 'Achtung bei Ungleichungen: Du hast mit einer negativen Zahl multipliziert oder dividiert, aber das Relationszeichen nicht umgedreht!';
+          }
+          if (ratio.n > 0 && curr.op === flipOp(prev.op)) {
+            return 'Das Ungleichheitszeichen wird nur beim Multiplizieren oder Dividieren mit einer negativen Zahl umgedreht – hier bleibt es gleich.';
+          }
+        }
+      }
+      // Auch Seiten tauschen ohne Zeichen zu drehen
+      if (prev.L.eq(curr.R) && prev.R.eq(curr.L) && curr.op === prev.op && (prev.op === '<' || prev.op === '>' || prev.op === '≤' || prev.op === '≥')) {
+        return 'Wenn du linke und rechte Seite vertauschst, muss sich das Ungleichheitszeichen mit umdrehen!';
+      }
+    }
+
+    // 2. Vorzeichenfehler beim Hinüberschaffen (Konstante oder x-Term doppelt addiert)
+    if (curr.L.c[0].sub(prev.L.c[0]).eq(prev.R.c[0].sub(curr.R.c[0]).neg()) && !prev.L.c[0].eq(curr.L.c[0])) {
+      return 'Prüfe die Vorzeichen beim Umformen: Was du links abziehst oder addierst, musst du genauso auch rechts machen.';
+    }
+
+    // 3. Fehlendes Mittelglied bei binomischer Formel
+    if (!prev.L.c[2].isZero() || !prev.R.c[2].isZero()) {
+      const diff2 = dPrev.c[2].sub(dCurr.c[2]);
+      if (diff2.isZero() && !dPrev.c[1].eq(dCurr.c[1])) {
+        return 'Denk an die binomische Formel: Bei (a ± b)² fehlt dir möglicherweise das gemischte Glied ±2·a·b!';
+      }
+    }
+
+    // 4. Division nur auf einen Summanden angewandt
+    if (!prev.L.c[1].isZero() && !curr.L.c[1].isZero()) {
+      const r1 = curr.L.c[1].div(prev.L.c[1]);
+      if (!r1.eq(new Fraction(1)) && !prev.L.scale(r1).eq(curr.L) && prev.L.c[0].eq(curr.L.c[0])) {
+        return 'Beim Dividieren oder Multiplizieren musst du jeden Summanden auf beiden Seiten umformen – nicht nur den x-Term!';
+      }
+    }
+
+    return 'Dieser Schritt ist noch nicht gleichwertig zur Zeile davor. Prüfe Vorzeichen, Klammern und ob du links und rechts dieselbe Rechenoperation ausgeführt hast.';
+  }
+
+  /* =========================================================================
+     2. STATE & LOCALSTORAGE
+     ========================================================================= */
+  const STORAGE_KEY = 'mathe_trainer_8a_v1';
+  const COMPETENCIES = [
+    { id: 1, title: 'Gleichungen durch Ausmultiplizieren, Ausklammern & Äquivalenzumformungen lösen', ref: 'S. 22, 90, 100, 102', tab: 'algebra', sub: 'eq' },
+    { id: 2, title: 'Gleichungen zielgerichtet umformen & fehlerhafte Umformungen erkennen', ref: 'S. 22, 90, 100, 102', tab: 'algebra', sub: 'err' },
+    { id: 3, title: 'Ungleichungen durch Äquivalenzumformungen lösen', ref: 'AB, S. 27, 91', tab: 'algebra', sub: 'ineq' },
+    { id: 4, title: 'Rätsel & Probleme in Gleichungen/Ungleichungen übersetzen und lösen', ref: 'AB, S. 98, 100', tab: 'texte', sub: 'main' },
+    { id: 5, title: 'Mittelsenkrechte & Winkelhalbierende erklären und konstruieren', ref: 'AB, S. 34, 62', tab: 'geometrie', sub: 'kino' },
+    { id: 6, title: 'Umkreis und Inkreis zu einem Dreieck konstruieren', ref: 'AB, S. 40', tab: 'geometrie', sub: 'kino' },
+    { id: 7, title: 'Seitenhalbierende/Schwerpunkt & Höhen/Höhenschnittpunkt konstruieren', ref: 'AB, S. 40, 41, 62', tab: 'geometrie', sub: 'kino' },
+    { id: 8, title: 'Geometrische Konstruktionen zur Beantwortung von Fragestellungen nutzen', ref: 'S. 61, 63', tab: 'geometrie', sub: 'quiz' },
+    { id: 9, title: 'Dreiecke aus gegebenen Winkel- und Seitenmaßen konstruieren', ref: 'S. 45', tab: 'geometrie', sub: 'hybrid' },
+    { id: 10, title: 'Satz des Thales erklären und rechtwinklige Dreiecke konstruieren', ref: 'S. 61', tab: 'geometrie', sub: 'thales' },
+    { id: 11, title: 'Unbekannte Winkel in Dreiecken mit dem Satz des Thales bestimmen', ref: 'S. 48, 62', tab: 'geometrie', sub: 'thales' },
+  ];
+
+  const MISSING_WORKSHEETS = [
+    'AB – Aus Gleichungen werden Ungleichungen',
+    'AB – Wer war es?',
+    'AB – Die Konstruktion einer Winkelhalbierenden und einer Mittelsenkrechten',
+    'AB – Besondere Linien und Punkte im Dreieck',
+    'AB – Die Höhen und der Höhenschnittpunkt von Dreiecken'
+  ];
+
+  const defaultState = () => ({
+    dark: false,
+    xp: 0,
+    streak: 0,
+    solvedCount: 0,
+    self: Object.fromEntries(COMPETENCIES.map(c => [c.id, 2])), // default "noch nicht so gut"
+    stats: Object.fromEntries(COMPETENCIES.map(c => [c.id, { ok: 0, err: 0 }]))
+  });
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return { ...defaultState(), ...parsed };
+    } catch { return defaultState(); }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    updateHeader();
+  }
+  function addXP(pts, compId, isOk) {
+    if (isOk) {
+      state.xp += pts;
+      state.streak += 1;
+      state.solvedCount += 1;
+      if (compId && state.stats[compId]) state.stats[compId].ok += 1;
+    } else {
+      state.streak = 0;
+      if (compId && state.stats[compId]) state.stats[compId].err += 1;
+    }
+    saveState();
+  }
+  function updateHeader() {
+    const s = document.getElementById('hdr-streak');
+    const x = document.getElementById('hdr-xp');
+    if (s) s.textContent = `🔥 ${state.streak}`;
+    if (x) x.textContent = `${state.xp} XP`;
+    document.body.classList.toggle('dark', !!state.dark);
+    const dt = document.getElementById('dark-toggle');
+    if (dt) dt.textContent = state.dark ? '☀️' : '🌙';
+  }
+
+  /* =========================================================================
+     3. EIGENE SMARTPHONE-MATHE-TASTATUR
+     ========================================================================= */
+  let activeInputEl = null;
+  let activeSubmitFn = null;
+
+  function renderMathKeyboard(containerId, inputId, onSubmit) {
+    const wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    activeInputEl = document.getElementById(inputId);
+    activeSubmitFn = onSubmit;
+    wrap.innerHTML = `
+      <div class="kbd-container">
+        <div class="kbd-row kbd-c4">
+          <button type="button" class="kbd-key" data-k="7">7</button>
+          <button type="button" class="kbd-key" data-k="8">8</button>
+          <button type="button" class="kbd-key" data-k="9">9</button>
+          <button type="button" class="kbd-key op" data-k="DEL">⌫</button>
+        </div>
+        <div class="kbd-row kbd-c5">
+          <button type="button" class="kbd-key" data-k="4">4</button>
+          <button type="button" class="kbd-key" data-k="5">5</button>
+          <button type="button" class="kbd-key" data-k="6">6</button>
+          <button type="button" class="kbd-key op" data-k="+">+</button>
+          <button type="button" class="kbd-key op" data-k="-">−</button>
+        </div>
+        <div class="kbd-row kbd-c5">
+          <button type="button" class="kbd-key" data-k="1">1</button>
+          <button type="button" class="kbd-key" data-k="2">2</button>
+          <button type="button" class="kbd-key" data-k="3">3</button>
+          <button type="button" class="kbd-key op" data-k="·">·</button>
+          <button type="button" class="kbd-key op" data-k="/">/</button>
+        </div>
+        <div class="kbd-row kbd-c6">
+          <button type="button" class="kbd-key" data-k="0">0</button>
+          <button type="button" class="kbd-key" data-k=",">,</button>
+          <button type="button" class="kbd-key op" data-k="x">x</button>
+          <button type="button" class="kbd-key op" data-k="x²">x²</button>
+          <button type="button" class="kbd-key" data-k="(">(</button>
+          <button type="button" class="kbd-key" data-k=")">)</button>
+        </div>
+        <div class="kbd-row kbd-c6">
+          <button type="button" class="kbd-key op" data-k="=">=</button>
+          <button type="button" class="kbd-key op" data-k="<">&lt;</button>
+          <button type="button" class="kbd-key op" data-k=">">&gt;</button>
+          <button type="button" class="kbd-key op" data-k="≤">≤</button>
+          <button type="button" class="kbd-key op" data-k="≥">≥</button>
+          <button type="button" class="kbd-key op" data-k="|">|</button>
+        </div>
+        <div class="kbd-row kbd-c4">
+          <button type="button" class="kbd-key" data-k="{">{</button>
+          <button type="button" class="kbd-key" data-k="}">}</button>
+          <button type="button" class="kbd-key" data-k="ℚ">ℚ</button>
+          <button type="button" class="kbd-key submit" data-k="ENTER">Prüfen</button>
+        </div>
+      </div>
+    `;
+    wrap.querySelectorAll('.kbd-key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.k;
+        const inp = document.getElementById(inputId);
+        if (!inp) return;
+        if (k === 'DEL') {
+          inp.value = inp.value.slice(0, -1);
+        } else if (k === 'ENTER') {
+          if (onSubmit) onSubmit();
+        } else {
+          inp.value += k;
+        }
+        inp.focus();
+      });
+    });
+  }
+
+  /* =========================================================================
+     4. EUKLIDISCHE GEOMETRIE-ENGINE (VEKTOREN, M, W, S, H)
+     ========================================================================= */
+  const Vec = {
+    add: (a, b) => ({ x: a.x + b.x, y: a.y + b.y }),
+    sub: (a, b) => ({ x: a.x - b.x, y: a.y - b.y }),
+    scale: (a, s) => ({ x: a.x * s, y: a.y * s }),
+    mid: (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }),
+    dist: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+    dot: (a, b) => a.x * b.x + a.y * b.y,
+    norm: a => { const l = Math.hypot(a.x, a.y) || 1; return { x: a.x / l, y: a.y / l }; },
+    perp: a => ({ x: -a.y, y: a.x }),
+    foot: (P, A, B) => {
+      const AB = Vec.sub(B, A);
+      const t = Vec.dot(Vec.sub(P, A), AB) / (Vec.dot(AB, AB) || 1);
+      return Vec.add(A, Vec.scale(AB, t));
+    },
+    circumcenter: (A, B, C) => {
+      const d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+      if (Math.abs(d) < 1e-6) return Vec.mid(A, B);
+      const a2 = A.x * A.x + A.y * A.y, b2 = B.x * B.x + B.y * B.y, c2 = C.x * C.x + C.y * C.y;
+      return {
+        x: (a2 * (B.y - C.y) + b2 * (C.y - A.y) + c2 * (A.y - B.y)) / d,
+        y: (a2 * (C.x - B.x) + b2 * (A.x - C.x) + c2 * (B.x - A.x)) / d
+      };
+    },
+    incenter: (A, B, C) => {
+      const a = Vec.dist(B, C), b = Vec.dist(A, C), c = Vec.dist(A, B);
+      const p = a + b + c;
+      return { x: (a * A.x + b * B.x + c * C.x) / p, y: (a * A.y + b * B.y + c * C.y) / p };
+    },
+    centroid: (A, B, C) => ({ x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 }),
+    orthocenter: (A, B, C) => {
+      const M = Vec.circumcenter(A, B, C);
+      return { x: A.x + B.x + C.x - 2 * M.x, y: A.y + B.y + C.y - 2 * M.y };
+    },
+    angleArc: (V, P1, P2, r = 24) => {
+      const a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
+      const a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const start = diff >= 0 ? a1 : a2;
+      const end = diff >= 0 ? a2 : a1;
+      const sweep = Math.abs(diff);
+      const x1 = V.x + r * Math.cos(start), y1 = V.y + r * Math.sin(start);
+      const x2 = V.x + r * Math.cos(end), y2 = V.y + r * Math.sin(end);
+      const large = sweep > Math.PI ? 1 : 0;
+      const midA = start + sweep / 2;
+      return {
+        d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+        lx: V.x + (r + 14) * Math.cos(midA),
+        ly: V.y + (r + 14) * Math.sin(midA)
+      };
+    }
+  };
+
+  /* =========================================================================
+     5. NAVIGATION & VIEW ROUTER
+     ========================================================================= */
+  let currentTab = 'start';
+  let algebraSub = 'eq';
+  let geoSub = 'quiz';
+
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  function navigate(tab, sub) {
+    currentTab = tab;
+    if (tab === 'algebra' && sub) algebraSub = sub;
+    if (tab === 'geometrie' && sub) geoSub = sub;
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function render() {
+    const main = document.getElementById('app-main');
+    if (currentTab === 'start') renderStart(main);
+    else if (currentTab === 'algebra') renderAlgebra(main);
+    else if (currentTab === 'texte') renderTexte(main);
+    else if (currentTab === 'geometrie') renderGeometrie(main);
+    else if (currentTab === 'klausur') renderKlausur(main);
+  }
+
+  /* =========================================================================
+     TAB 1: START (DASHBOARD & SELBSTEINSCHÄTZUNG)
+     ========================================================================= */
+  function renderStart(el) {
+    const examDate = new Date('2027-01-14T08:00:00');
+    const now = new Date();
+    const diffDays = Math.ceil((examDate - now) / (1000 * 60 * 60 * 24));
+    const countdownText = diffDays > 0 ? `${diffDays} Tage` : 'Heute / vorbei';
+    const countdownSub = diffDays > 0 ? 'bis zur 2. Klassenarbeit am 14.01.2027' : 'Klassenarbeits-Tag erreicht – weiter viel Erfolg!';
+
+    // Schwächste Kompetenz für "Heute 15 Min. dran"
+    const sorted = [...COMPETENCIES].sort((a, b) => {
+      const sa = state.self[a.id] ?? 2, sb = state.self[b.id] ?? 2;
+      if (sb !== sa) return sb - sa;
+      return (state.stats[a.id].ok - state.stats[a.id].err) - (state.stats[b.id].ok - state.stats[b.id].err);
+    });
+    const focus = sorted[0];
+
+    const avgSelf = (COMPETENCIES.reduce((s, c) => s + (3 - (state.self[c.id] ?? 2)), 0) / (COMPETENCIES.length * 3)) * 100;
+
+    el.innerHTML = `
+      <div class="hero-grid">
+        <div class="countdown-box">
+          <div>
+            <div style="font-size:12px; opacity:0.85; font-weight:600;">COUNTDOWN</div>
+            <div class="countdown-num">${countdownText}</div>
+            <div style="font-size:13px; opacity:0.9; margin-top:4px;">${countdownSub}</div>
+          </div>
+          <div style="margin-top:14px; font-size:12px; opacity:0.9;">
+            Gelöste Aufgaben: <strong>${state.solvedCount}</strong> · Sicherheit: <strong>${Math.round(avgSelf)}%</strong>
+          </div>
+        </div>
+        <div class="focus-card">
+          <div>
+            <span class="tag" style="background:var(--ochre-bg); color:var(--ochre);">Heute 15 Min. dran</span>
+            <h3 style="margin:8px 0 4px; font-size:15px;">${focus.title}</h3>
+            <div class="muted">${focus.ref}</div>
+          </div>
+          <button class="btn btn-primary" id="focus-go">Jetzt gezielt üben →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Selbsteinschätzungsbogen</span>
+          <span class="small muted">Tippe zum Speichern</span>
+        </div>
+        <div id="comp-list">
+          ${COMPETENCIES.map(c => {
+            const val = state.self[c.id] ?? 2;
+            const st = state.stats[c.id] || { ok: 0, err: 0 };
+            return `
+              <div class="comp-item">
+                <div class="comp-head">
+                  <div>
+                    <div class="comp-text">${c.id}. ${c.title}</div>
+                    <div style="margin-top:3px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                      <span class="tag">${c.ref}</span>
+                      ${(st.ok + st.err > 0) ? `<span class="small muted">Treffer: ${st.ok}/${st.ok + st.err}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="smiley-row">
+                  ${[
+                    { i: 0, emo: '😇', lbl: 'Ganz sicher!' },
+                    { i: 1, emo: '🙂', lbl: 'Kann ich' },
+                    { i: 2, emo: '😕', lbl: 'Noch unsicher' },
+                    { i: 3, emo: '😣', lbl: 'Noch üben!' }
+                  ].map(s => `
+                    <button type="button" class="smiley-btn ${val === s.i ? 'sel-' + s.i : ''}" data-cid="${c.id}" data-val="${s.i}">
+                      <span class="emo">${s.emo}</span>
+                      <span>${s.lbl}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Arbeitsblätter-Platzhalter</span><span class="tag">Optional</span></div>
+        <p class="muted" style="margin:0 0 8px;">Die Buchseiten sind bereits komplett eingearbeitet. Diese 5 Arbeitsblätter kannst du bei Bedarf später ergänzen:</p>
+        <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-muted);">
+          ${MISSING_WORKSHEETS.map(w => `<li>${w}</li>`).join('')}
+        </ul>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-error btn-sm" id="reset-btn">Fortschritt zurücksetzen</button>
+        </div>
+      </div>
+    `;
+
+    el.querySelector('#focus-go').addEventListener('click', () => navigate(focus.tab, focus.sub));
+    el.querySelectorAll('.smiley-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.self[Number(btn.dataset.cid)] = Number(btn.dataset.val);
+        saveState();
+        renderStart(el);
+      });
+    });
+    el.querySelector('#reset-btn').addEventListener('click', () => {
+      if (confirm('Möchtest du wirklich deinen gesamten Lernstand, XP und Streak zurücksetzen?')) {
+        state = defaultState();
+        saveState();
+        renderStart(el);
+      }
+    });
+  }
+
+  /* =========================================================================
+     TAB 2: ALGEBRA (GLEICHUNGEN, UNGLEICHUNGEN, FEHLER, LÜCKEN)
+     ========================================================================= */
+  let eqFilter = 'mix';
+  let currentEq = null;
+  let eqSteps = [];
+  let eqFeedback = null;
+
+  let currentIneq = null;
+  let ineqSolved = false;
+  let nlState = { bound: 0, closed: false, dir: 'gt' };
+
+  let errIdx = 0;
+  let errSelectedLine = -1;
+
+  let gapItem = null;
+
+  function genEquation(type) {
+    const t = type === 'mix' ? pick(['linear', 'klammern', 'nullprod', 'bruch', 'special']) : type;
+    if (t === 'linear') {
+      const x = randInt(-6, 9);
+      const a = randInt(2, 7), c = randInt(1, 5);
+      if (a === c) return genEquation('linear');
+      const b = randInt(-12, 12);
+      const d = (a - c) * x + b;
+      const lhs = `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}`;
+      const rhs = `${c === 1 ? '' : c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}`;
+      return { type: 'linear', label: 'Linear (Strategie)', eqStr: `${lhs} = ${rhs}`, sols: [x], special: null, hint: 'Alle x-Terme auf eine Seite, alle Zahlen auf die andere – zuerst nur addieren/subtrahieren!' };
+    }
+    if (t === 'klammern') {
+      const x = randInt(-4, 6);
+      const k1 = randInt(2, 4), m1 = randInt(-5, 5) || 2;
+      const k2 = randInt(1, 3), m2 = randInt(-4, 4) || -1;
+      if (k1 === k2) return genEquation('klammern');
+      const rightConst = k1 * (x + m1) - k2 * (x + m2);
+      const lhs = `${k1}·(x ${m1 >= 0 ? '+ ' + m1 : '− ' + Math.abs(m1)})`;
+      const rhs = `${k2}·(x ${m2 >= 0 ? '+ ' + m2 : '− ' + Math.abs(m2)}) ${rightConst >= 0 ? '+ ' + rightConst : '− ' + Math.abs(rightConst)}`;
+      return { type: 'klammern', label: 'Klammern & Ausmultiplizieren', eqStr: `${lhs} = ${rhs}`, sols: [x], special: null, hint: 'Zuerst beide Klammern ausmultiplizieren (Vorzeichen beachten!), dann zusammenfassen.' };
+    }
+    if (t === 'nullprod') {
+      const a = randInt(2, 6);
+      const b = randInt(1, 8);
+      if (Math.random() < 0.5) {
+        return { type: 'nullprod', label: 'Ausklammern / Nullprodukt', eqStr: `${a}x² − ${a * b}x = 0`, sols: [0, b], special: 'nullprod', hint: `Klammere ${a}x aus: ${a}x·(x − ${b}) = 0. Ein Produkt ist 0, wenn ein Faktor 0 ist!` };
+      }
+      const c = randInt(2, 6);
+      return { type: 'nullprod', label: 'Nullprodukt', eqStr: `(x − ${b})·(x + ${c}) = 0`, sols: [-c, b], special: 'nullprod', hint: 'Ein Produkt ist 0, wenn einer der beiden Faktoren 0 ist.' };
+    }
+    if (t === 'bruch') {
+      const x = randInt(1, 5) * 2;
+      const c = x / 2 + randInt(1, 6);
+      const b = c - x / 2;
+      return { type: 'bruch', label: 'Bruchgleichung', eqStr: `(1/2)x + ${b} = ${c}`, sols: [x], special: null, hint: 'Strategie: Erst mit dem Hauptnenner (hier 2) durchmultiplizieren oder zuerst −' + b + ' rechnen.' };
+    }
+    // special
+    if (Math.random() < 0.5) {
+      const k = randInt(2, 6);
+      return { type: 'special', label: 'Sonderfall', eqStr: `3x + ${k} = 3x − ${k}`, sols: [], special: 'empty', hint: 'Ziehe 3x auf beiden Seiten ab. Was bleibt stehen?' };
+    }
+    return { type: 'special', label: 'Sonderfall', eqStr: `2·(x + 3) = 2x + 6`, sols: [], special: 'all', hint: 'Multipliziere links aus. Ist die Gleichung für jedes x wahr?' };
+  }
+
+  function genInequality() {
+    const mode = pick(['neg', 'pos', 'empty', 'all']);
+    if (mode === 'neg') {
+      const a = randInt(2, 5);
+      const bound = randInt(-5, 6);
+      const b = randInt(-8, 8);
+      const c = -a * bound + b;
+      const op = pick(['<', '>', '≤', '≥']);
+      return {
+        eqStr: `−${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${c}`,
+        bound,
+        op: flipOp(op),
+        special: null,
+        hint: `Achtung: Beim Dividieren durch −${a} dreht sich das Zeichen um!`
+      };
+    }
+    if (mode === 'pos') {
+      const a = randInt(2, 5);
+      const bound = randInt(-4, 7);
+      const b = randInt(-6, 6);
+      const c = a * bound + b;
+      const op = pick(['<', '>', '≤', '≥']);
+      return {
+        eqStr: `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} ${op} ${c}`,
+        bound, op, special: null,
+        hint: 'Zuerst addieren/subtrahieren, dann durch eine positive Zahl teilen (Zeichen bleibt!).'
+      };
+    }
+    if (mode === 'empty') {
+      return { eqStr: `3x + 2 < 3x − 5`, bound: 0, op: '<', special: 'empty', hint: 'Ziehe 3x ab: 2 < −5 ist immer falsch → L = { }' };
+    }
+    return { eqStr: `4x + 5 > 4x − 1`, bound: 0, op: '>', special: 'all', hint: 'Ziehe 4x ab: 5 > −1 ist immer wahr → L = ℚ' };
+  }
+
+  const ERROR_CASES = [
+    {
+      title: 'Gleichung mit Division (Typ „Lisa“)',
+      lines: [
+        { eq: '3x − 8 = 12 − x', op: '| +x' },
+        { eq: '4x − 8 = 12', op: '| :4' },
+        { eq: '4x − 8 = 3', op: '| +8' },
+        { eq: '4x = 11', op: '| :4' }
+      ],
+      errLine: 2,
+      options: [
+        'Beim | :4 wurde links gar nicht durch 4 geteilt.',
+        'Vorzeichenfehler bei | +x.',
+        'Kein Fehler, nur ein umständlicher Weg.',
+        '12 : 4 ist nicht 3.'
+      ],
+      correctOpt: 0,
+      explain: 'Beim | :4 müssen beide Seiten komplett durch 4 geteilt werden – links wurde überhaupt nicht geteilt! Günstiger wäre zuerst | +8 gewesen.'
+    },
+    {
+      title: 'Überflüssiger Umweg (Typ „Sarah“)',
+      lines: [
+        { eq: '3x − 8 = 12 − x', op: '| +x' },
+        { eq: '4x − 8 = 12', op: '| −12' },
+        { eq: '4x − 20 = 0', op: '| +20' },
+        { eq: '4x = 20', op: '| :4' }
+      ],
+      errLine: 1,
+      options: [
+        'Vorzeichenfehler bei | −12.',
+        'Kein Fehler, nur umständlich (| +8 wäre direkter!).',
+        'Bei | +20 fehlt ein Minus.',
+        '20 : 4 ergibt 4.'
+      ],
+      correctOpt: 1,
+      explain: 'Mathematisch ist jeder Schritt richtig! Aber | −12 und danach | +20 war ein unnötiger Umweg – mit | +8 geht es schneller.'
+    },
+    {
+      title: 'Binomische Formel & Minusklammer',
+      lines: [
+        { eq: '(x + 4)² − (x + 16)', op: 'Klammern lösen' },
+        { eq: '= x² + 16 − x + 16', op: 'Zusammenfassen' },
+        { eq: '= x² − x + 32', op: '' }
+      ],
+      errLine: 1,
+      options: [
+        'Doppelfehler: +8x fehlt UND Minusklammer falsch gelöst (−16).',
+        'x² wurde falsch quadriert.',
+        '16 + 16 ist 30.',
+        'Kein Fehler vorhanden.'
+      ],
+      correctOpt: 0,
+      explain: 'Richtig wäre: (x + 4)² = x² + 8x + 16 und −(x + 16) = −x − 16. Zusammen ergibt das x² + 7x.'
+    },
+    {
+      title: 'Ungleichung mit negativer Zahl',
+      lines: [
+        { eq: '−3x + 5 < 17', op: '| −5' },
+        { eq: '−3x < 12', op: '| :(−3)' },
+        { eq: 'x < −4', op: '' }
+      ],
+      errLine: 2,
+      options: [
+        '17 − 5 ist nicht 12.',
+        'Beim Teilen durch −3 muss sich < in > umdrehen!',
+        'Es muss x > 4 heißen.',
+        'Kein Fehler vorhanden.'
+      ],
+      correctOpt: 1,
+      explain: 'Dividiert man eine Ungleichung durch eine negative Zahl, dreht sich das Relationszeichen um: x > −4.'
+    },
+    {
+      title: 'Durch x dividiert (Lösung verloren)',
+      lines: [
+        { eq: '3x² = 12x', op: '| :x' },
+        { eq: '3x = 12', op: '| :3' },
+        { eq: 'x = 4', op: 'L = {4}' }
+      ],
+      errLine: 0,
+      options: [
+        'Man darf nicht durch x teilen, weil die Lösung x = 0 verloren geht!',
+        '12 : 3 ist 3.',
+        'Man muss zuerst +12x rechnen.',
+        'Kein Fehler vorhanden.'
+      ],
+      correctOpt: 0,
+      explain: 'Statt durch x zu teilen, holt man alles auf eine Seite und klammert aus: 3x·(x − 4) = 0 → L = {0; 4}.'
+    },
+    {
+      title: 'Ungleichartige Terme addiert',
+      lines: [
+        { eq: '3x + x² − 5 = 7', op: 'Zusammenfassen' },
+        { eq: '4x² − 5 = 7', op: '| +5' },
+        { eq: '4x² = 12', op: '' }
+      ],
+      errLine: 1,
+      options: [
+        '3x und x² sind keine gleichartigen Terme und dürfen nicht addiert werden!',
+        '−5 + 5 ist 5.',
+        'Es müsste 3x³ heißen.',
+        'Kein Fehler vorhanden.'
+      ],
+      correctOpt: 0,
+      explain: 'x steht für eine Strecke, x² für eine Fläche – die lassen sich nicht zu 4x² zusammenfassen.'
+    }
+  ];
+
+  function genGapItem() {
+    const type = pick(['b1', 'b2', 'b3']);
+    const a = randInt(2, 9);
+    if (type === 'b1') return { prompt: `(x + ${a})² = x² + `, mid: ` + `, end: ``, ans1: 2 * a, ans2: a * a, label: '1. Binomische Formel' };
+    if (type === 'b2') return { prompt: `(x − ${a})² = x² − `, mid: ` + `, end: ``, ans1: 2 * a, ans2: a * a, label: '2. Binomische Formel' };
+    return { prompt: `(x − `, mid: `)·(x + ${a}) = x² − `, end: ``, ans1: a, ans2: a * a, label: '3. Binomische Formel' };
+  }
+
+  function renderAlgebra(el) {
+    el.innerHTML = `
+      <div class="subtabs">
+        <button class="subtab ${algebraSub === 'eq' ? 'active' : ''}" data-sub="eq">Gleichungen</button>
+        <button class="subtab ${algebraSub === 'ineq' ? 'active' : ''}" data-sub="ineq">Ungleichungen</button>
+        <button class="subtab ${algebraSub === 'err' ? 'active' : ''}" data-sub="err">Finde den Fehler</button>
+        <button class="subtab ${algebraSub === 'gap' ? 'active' : ''}" data-sub="gap">Lücken & Binome</button>
+      </div>
+      <div id="alg-body"></div>
+    `;
+    el.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => { algebraSub = b.dataset.sub; renderAlgebra(el); }));
+    const body = el.querySelector('#alg-body');
+    if (algebraSub === 'eq') renderAlgebraEq(body);
+    else if (algebraSub === 'ineq') renderAlgebraIneq(body);
+    else if (algebraSub === 'err') renderAlgebraErr(body);
+    else renderAlgebraGap(body);
+  }
+
+  function renderAlgebraEq(body) {
+    if (!currentEq) { currentEq = genEquation(eqFilter); eqSteps = [{ eq: currentEq.eqStr, op: '' }]; eqFeedback = null; }
+    const lastEqStr = eqSteps[eqSteps.length - 1].eq;
+
+    body.innerHTML = `
+      <div class="chips">
+        ${[
+          { k: 'mix', l: 'Mix' },
+          { k: 'linear', l: '1. Linear' },
+          { k: 'klammern', l: '2. Klammern' },
+          { k: 'nullprod', l: '3. Nullprodukt' },
+          { k: 'bruch', l: '4. Brüche' },
+          { k: 'special', l: '5. Sonderfälle' }
+        ].map(c => `<button class="chip ${eqFilter === c.k ? 'active' : ''}" data-f="${c.k}">${c.l}</button>`).join('')}
+      </div>
+
+      <details class="merkkasten">
+        <summary>💡 Merkkasten: Günstige Strategie & Regeln</summary>
+        <div class="mk-body">
+          <ul>
+            <li>1. Zuerst addieren/subtrahieren – 2. Alle x-Terme auf eine Seite – 3. Zahlen auf die andere – 4. Zusammenfassen – 5. x isolieren.</li>
+            <li><strong>Nullprodukt:</strong> Ein Produkt ist 0, wenn ein Faktor 0 ist (nicht durch x teilen!).</li>
+            <li><strong>Binome:</strong> (a+b)² = a²+2ab+b² · (a−b)² = a²−2ab+b² · (a+b)(a−b) = a²−b²</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="card">
+        <div class="card-title">
+          <span>${currentEq.label}</span>
+          <button class="btn btn-sm" id="eq-new">Neue Aufgabe</button>
+        </div>
+        <div class="step-log">
+          ${eqSteps.map((s, i) => `
+            <div class="step-row ${i === 0 ? '' : 'selected-ok'}">
+              <span>${s.eq}</span>
+              <span class="step-op">${s.op}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <label class="small muted">Nächsten Umformungsschritt eingeben (oder finale Lösungsmenge):</label>
+        <div class="math-input-wrap">
+          <input type="text" id="eq-input" class="math-input" inputmode="none" placeholder="z.B. 4x = 20 oder x = 5" />
+          <button class="btn btn-primary" id="eq-check">Prüfen</button>
+        </div>
+        <div id="eq-kbd"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-ochre btn-sm" id="eq-tip">Tipp anzeigen</button>
+          <button class="btn btn-sm" id="eq-sol">Lösung zeigen</button>
+        </div>
+        <div id="eq-fb">
+          ${eqFeedback ? `<div class="callout ${eqFeedback.cls}"><div class="callout-title">${eqFeedback.title}</div>${eqFeedback.msg}</div>` : ''}
+        </div>
+      </div>
+    `;
+
+    const checkStep = () => {
+      const val = (document.getElementById('eq-input').value || '').trim();
+      if (!val) return;
+      // Sonderfall L = { } oder L = Q
+      const norm = val.replace(/\s+/g, '');
+      if (currentEq.special === 'empty' && /L=\{\}|leer/i.test(norm)) {
+        eqFeedback = { cls: 'callout-success', title: 'Richtig!', msg: 'Die Gleichung ist ein Widerspruch, die Lösungsmenge ist leer: <strong>L = { }</strong>.' };
+        addXP(15, 1, true); renderAlgebraEq(body); return;
+      }
+      if (currentEq.special === 'all' && /L=ℚ|L=Q|alle/i.test(norm)) {
+        eqFeedback = { cls: 'callout-success', title: 'Richtig!', msg: 'Die Gleichung ist allgemeingültig: <strong>L = ℚ</strong>.' };
+        addXP(15, 1, true); renderAlgebraEq(body); return;
+      }
+      // Nullprodukt-Direkteingabe
+      if (currentEq.special === 'nullprod' && (norm.includes(';') || /x1|x_1/.test(norm))) {
+        const nums = val.match(/-?\d+/g)?.map(Number) || [];
+        if (currentEq.sols.every(s => nums.includes(s))) {
+          eqFeedback = { cls: 'callout-success', title: 'Perfekt gelöst!', msg: `Beide Lösungen gefunden: <strong>L = {${currentEq.sols.join('; ')}}</strong>.` };
+          addXP(20, 1, true); renderAlgebraEq(body); return;
+        }
+      }
+      try {
+        const prev = parseEquation(lastEqStr);
+        const curr = parseEquation(val);
+        if (areEquivalent(prev, curr)) {
+          eqSteps.push({ eq: val.split('|')[0].trim(), op: val.includes('|') ? '| ' + val.split('|')[1].trim() : '' });
+          const solvedX = (curr.L.eq(Poly.x()) && curr.R.isConst()) || (curr.R.eq(Poly.x()) && curr.L.isConst());
+          if (solvedX && !currentEq.special) {
+            eqFeedback = { cls: 'callout-success', title: 'Gelöst! +15 XP', msg: `Exakt richtig! Lösungsmenge: <strong>L = {${currentEq.sols[0]}}</strong>.` };
+            addXP(15, 1, true);
+          } else {
+            eqFeedback = { cls: 'callout-success', title: 'Schritt ist korrekt!', msg: 'Gut umgeformt – mach einfach mit dem nächsten Schritt weiter.' };
+          }
+        } else {
+          eqFeedback = { cls: 'callout-error', title: 'Noch nicht ganz richtig', msg: diagnoseTransformError(prev, curr) };
+          addXP(0, 1, false);
+        }
+      } catch (e) {
+        eqFeedback = { cls: 'callout-error', title: 'Eingabe prüfen', msg: e.message };
+      }
+      renderAlgebraEq(body);
+    };
+
+    renderMathKeyboard('eq-kbd', 'eq-input', checkStep);
+    body.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+      eqFilter = c.dataset.f;
+      currentEq = null;
+      renderAlgebraEq(body);
+    }));
+    body.querySelector('#eq-new').addEventListener('click', () => { currentEq = null; renderAlgebraEq(body); });
+    body.querySelector('#eq-check').addEventListener('click', checkStep);
+    body.querySelector('#eq-tip').addEventListener('click', () => {
+      eqFeedback = { cls: '', title: 'Tipp', msg: currentEq.hint };
+      renderAlgebraEq(body);
+    });
+    body.querySelector('#eq-sol').addEventListener('click', () => {
+      let s = currentEq.special === 'empty' ? 'L = { }' : currentEq.special === 'all' ? 'L = ℚ' : `L = {${currentEq.sols.join('; ')}}`;
+      eqFeedback = { cls: '', title: 'Musterlösung', msg: `${currentEq.hint}<br>Ergebnis: <strong>${s}</strong>` };
+      renderAlgebraEq(body);
+    });
+  }
+
+  function renderAlgebraIneq(body) {
+    if (!currentIneq) { currentIneq = genInequality(); ineqSolved = false; }
+    const q = currentIneq;
+
+    // SVG-Zahlengerade
+    const minV = -6, maxV = 8, x0 = 26, x1 = 394;
+    const toX = v => x0 + ((v - minV) / (maxV - minV)) * (x1 - x0);
+    const bx = toX(Math.max(minV, Math.min(maxV, nlState.bound)));
+    let raySvg = '';
+    if (nlState.dir === 'gt') raySvg = `<line x1="${bx}" y1="36" x2="${x1}" y2="36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="${bx}" cy="36" r="7" fill="${nlState.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`;
+    else if (nlState.dir === 'lt') raySvg = `<line x1="${x0}" y1="36" x2="${bx}" y2="36" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="${bx}" cy="36" r="7" fill="${nlState.closed ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="3"/>`;
+    else if (nlState.dir === 'all') raySvg = `<line x1="${x0}" y1="36" x2="${x1}" y2="36" stroke="var(--accent)" stroke-width="5"/>`;
+
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Ungleichung & Zahlengerade</span>
+          <button class="btn btn-sm" id="iq-new">Neue Aufgabe</button>
+        </div>
+        <div class="eq-display">${q.eqStr}</div>
+        <p class="small muted" style="margin:6px 0;">Stelle die Lösungsmenge direkt an der Zahlengeraden ein:</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 420 72">
+            <line x1="16" y1="36" x2="404" y2="36" stroke="var(--text-muted)" stroke-width="2"/>
+            ${Array.from({ length: maxV - minV + 1 }, (_, i) => minV + i).map(v => `
+              <line x1="${toX(v)}" y1="30" x2="${toX(v)}" y2="42" stroke="var(--text-muted)" stroke-width="1.5"/>
+              <text x="${toX(v)}" y="58" text-anchor="middle" font-size="11" fill="var(--text-muted)">${v}</text>
+            `).join('')}
+            ${raySvg}
+          </svg>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
+          <label class="small"><strong>Grenze:</strong></label>
+          <button class="btn btn-sm" id="nl-minus">−</button>
+          <span class="mono" style="min-width:26px; text-align:center; font-weight:700;">${nlState.bound}</span>
+          <button class="btn btn-sm" id="nl-plus">+</button>
+          <button class="btn btn-sm ${nlState.closed ? 'btn-primary' : ''}" id="nl-dot">${nlState.closed ? '● Punkt (≤ / ≥)' : '○ Offen (< / >)'}</button>
+        </div>
+        <div class="chips" style="margin-top:8px;">
+          <button class="chip ${nlState.dir === 'lt' ? 'active' : ''}" data-d="lt">Links (&lt; / ≤)</button>
+          <button class="chip ${nlState.dir === 'gt' ? 'active' : ''}" data-d="gt">Rechts (&gt; / ≥)</button>
+          <button class="chip ${nlState.dir === 'empty' ? 'active' : ''}" data-d="empty">Leer L = { }</button>
+          <button class="chip ${nlState.dir === 'all' ? 'active' : ''}" data-d="all">Alles L = ℚ</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="iq-check">Zahlengerade prüfen</button>
+          <button class="btn btn-ochre" id="iq-tip">Tipp</button>
+        </div>
+        <div id="iq-fb"></div>
+      </div>
+    `;
+
+    body.querySelector('#iq-new').addEventListener('click', () => { currentIneq = null; renderAlgebraIneq(body); });
+    body.querySelector('#nl-minus').addEventListener('click', () => { nlState.bound = Math.max(-6, nlState.bound - 1); renderAlgebraIneq(body); });
+    body.querySelector('#nl-plus').addEventListener('click', () => { nlState.bound = Math.min(8, nlState.bound + 1); renderAlgebraIneq(body); });
+    body.querySelector('#nl-dot').addEventListener('click', () => { nlState.closed = !nlState.closed; renderAlgebraIneq(body); });
+    body.querySelectorAll('.chip[data-d]').forEach(c => c.addEventListener('click', () => { nlState.dir = c.dataset.d; renderAlgebraIneq(body); }));
+    body.querySelector('#iq-tip').addEventListener('click', () => {
+      body.querySelector('#iq-fb').innerHTML = `<div class="callout"><div class="callout-title">Tipp</div>${q.hint}</div>`;
+    });
+    body.querySelector('#iq-check').addEventListener('click', () => {
+      let ok = false;
+      if (q.special === 'empty') ok = nlState.dir === 'empty';
+      else if (q.special === 'all') ok = nlState.dir === 'all';
+      else {
+        const expDir = (q.op === '<' || q.op === '≤') ? 'lt' : 'gt';
+        const expClosed = (q.op === '≤' || q.op === '≥');
+        ok = nlState.bound === q.bound && nlState.dir === expDir && nlState.closed === expClosed;
+      }
+      if (ok) {
+        addXP(15, 3, true);
+        const solText = q.special === 'empty' ? 'L = { }' : q.special === 'all' ? 'L = ℚ' : `L = {x | x ${q.op} ${q.bound}}`;
+        body.querySelector('#iq-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +15 XP</div>Exakt dargestellt: <strong>${solText}</strong></div>`;
+      } else {
+        addXP(0, 3, false);
+        body.querySelector('#iq-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Noch nicht ganz</div>${q.hint}</div>`;
+      }
+    });
+  }
+
+  function renderAlgebraErr(body) {
+    const item = ERROR_CASES[errIdx % ERROR_CASES.length];
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>${item.title} (${(errIdx % ERROR_CASES.length) + 1}/${ERROR_CASES.length})</span>
+          <button class="btn btn-sm" id="err-next">Nächster Fall</button>
+        </div>
+        <p class="small muted">1. Tippe die Zeile an, in der der Fehler steckt (oder der unnötige Umweg passiert):</p>
+        <div class="step-log">
+          ${item.lines.map((l, i) => `
+            <div class="step-row clickable ${errSelectedLine === i ? 'selected-err' : ''}" data-line="${i}">
+              <span>${l.eq}</span>
+              <span class="step-op">${l.op}</span>
+            </div>
+          `).join('')}
+        </div>
+        <p class="small muted" style="margin-top:12px;">2. Wähle die passende Begründung:</p>
+        <div class="option-grid">
+          ${item.options.map((o, i) => `<button class="option-btn" data-opt="${i}">${o}</button>`).join('')}
+        </div>
+        <div id="err-fb"></div>
+      </div>
+    `;
+    body.querySelector('#err-next').addEventListener('click', () => { errIdx++; errSelectedLine = -1; renderAlgebraErr(body); });
+    body.querySelectorAll('.step-row').forEach(r => r.addEventListener('click', () => {
+      errSelectedLine = Number(r.dataset.line);
+      renderAlgebraErr(body);
+    }));
+    body.querySelectorAll('.option-btn').forEach(b => b.addEventListener('click', () => {
+      const oi = Number(b.dataset.opt);
+      const ok = oi === item.correctOpt;
+      if (ok) {
+        b.classList.add('correct');
+        addXP(15, 2, true);
+        body.querySelector('#err-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Genau erkannt! +15 XP</div>${item.explain}</div>`;
+      } else {
+        b.classList.add('wrong');
+        addXP(0, 2, false);
+        body.querySelector('#err-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Nicht ganz</div>Prüfe besonders Zeile ${item.errLine + 1} noch einmal genau.</div>`;
+      }
+    }));
+  }
+
+  function renderAlgebraGap(body) {
+    if (!gapItem) gapItem = genGapItem();
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>${gapItem.label}</span><button class="btn btn-sm" id="gap-new">Neu</button></div>
+        <div class="eq-display" style="font-size:17px;">
+          ${gapItem.prompt}<input id="g1" class="gap-input" inputmode="numeric" />x${gapItem.mid}<input id="g2" class="gap-input" inputmode="numeric" />${gapItem.end}
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="gap-check">Prüfen</button>
+        </div>
+        <div id="gap-fb"></div>
+      </div>
+    `;
+    body.querySelector('#gap-new').addEventListener('click', () => { gapItem = null; renderAlgebraGap(body); });
+    body.querySelector('#gap-check').addEventListener('click', () => {
+      const v1 = Number(body.querySelector('#g1').value);
+      const v2 = Number(body.querySelector('#g2').value);
+      if (v1 === gapItem.ans1 && v2 === gapItem.ans2) {
+        addXP(10, 1, true);
+        body.querySelector('#gap-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +10 XP</div>Sauber ausgefüllt.</div>`;
+      } else {
+        addXP(0, 1, false);
+        body.querySelector('#gap-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Fast!</div>Erwartet: <strong>${gapItem.ans1}</strong> und <strong>${gapItem.ans2}</strong>.</div>`;
+      }
+    });
+  }
+
+  /* =========================================================================
+     TAB 3: TEXTE (TEXTAUFGABEN-ÜBERSETZER)
+     ========================================================================= */
+  let textIdx = 0;
+  const TEXT_TASKS = [
+    {
+      title: 'Zahlenrätsel',
+      text: 'Das Doppelte einer Zahl vermindert um 12 ergibt 18. Wie heißt die Zahl?',
+      varOpts: ['x = gesuchte Zahl', 'x = das Ergebnis 18'],
+      varAns: 0,
+      tokens: ['2x', '−', '12', '=', '18', '+'],
+      eqTarget: '2x-12=18',
+      sol: 15,
+      hint: '„Das Doppelte einer Zahl“ ist 2x. „Vermindert um 12“ bedeutet −12.'
+    },
+    {
+      title: 'Mutter und Sohn',
+      text: 'Frank und seine Mutter sind zusammen 48 Jahre alt. Die Mutter ist dreimal so alt wie Frank. Wie alt ist Frank?',
+      varOpts: ['x = Alter von Frank', 'x = Summe 48'],
+      varAns: 0,
+      tokens: ['x', '+', '3x', '=', '48', '−'],
+      eqTarget: 'x+3x=48',
+      sol: 12,
+      hint: 'Frank ist x, die Mutter ist 3x. Zusammen: x + 3x = 48.'
+    },
+    {
+      title: 'Rechteck-Umfang',
+      text: 'Ein Rechteck hat den Umfang 40 cm. Die längere Seite ist 4 cm länger als die kürzere Seite x. Wie lang ist x?',
+      varOpts: ['x = kürzere Seite in cm', 'x = Umfang 40 cm'],
+      varAns: 0,
+      tokens: ['4x', '+', '8', '=', '40', '−'],
+      eqTarget: '4x+8=40',
+      sol: 8,
+      hint: 'Umfang: u = x + (x+4) + x + (x+4) = 4x + 8.'
+    },
+    {
+      title: 'Konzert-Ungleichung',
+      text: 'Es werden 300 Sitzplätze und 500 Stehplätze verkauft. Sitzplätze kosten 10 € mehr als Stehplätze (x). Die Einnahme soll größer als 20 000 € sein.',
+      varOpts: ['x = Preis für einen Stehplatz (€)', 'x = Anzahl der Karten'],
+      varAns: 0,
+      tokens: ['800x', '+', '3000', '>', '20000', '<'],
+      eqTarget: '800x+3000>20000',
+      sol: 21.25,
+      hint: '300·(x+10) + 500·x = 800x + 3000 > 20000.'
+    }
+  ];
+
+  function renderTexte(el) {
+    const task = TEXT_TASKS[textIdx % TEXT_TASKS.length];
+    let built = '';
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>${task.title} (${(textIdx % TEXT_TASKS.length) + 1}/${TEXT_TASKS.length})</span>
+          <button class="btn btn-sm" id="txt-next">Nächste Aufgabe</button>
+        </div>
+        <p style="font-size:15px; margin:8px 0 12px;">${task.text}</p>
+
+        <div class="small muted"><strong>Schritt 1:</strong> Variable x festlegen</div>
+        <div class="option-grid cols-2">
+          ${task.varOpts.map((o, i) => `<button class="option-btn" data-vi="${i}">${o}</button>`).join('')}
+        </div>
+
+        <div class="small muted" style="margin-top:14px;"><strong>Schritt 2:</strong> Gleichung/Ungleichung bauen (Bausteine antippen)</div>
+        <div class="eq-display" id="txt-built" style="min-height:48px;">…</div>
+        <div class="puzzle-tokens">
+          ${task.tokens.map(t => `<button class="token-btn" data-tok="${t}">${t}</button>`).join('')}
+          <button class="token-btn" id="txt-clear">⌫ Löschen</button>
+        </div>
+
+        <div class="small muted" style="margin-top:14px;"><strong>Schritt 3:</strong> Ergebnis für x eingeben</div>
+        <div class="math-input-wrap">
+          <input type="text" id="txt-sol" class="math-input" placeholder="z.B. 12" />
+          <button class="btn btn-primary" id="txt-check">Prüfen</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ochre btn-sm" id="txt-tip">Tipp anzeigen</button>
+        </div>
+        <div id="txt-fb"></div>
+      </div>
+    `;
+
+    el.querySelectorAll('.option-btn[data-vi]').forEach(b => b.addEventListener('click', () => {
+      const ok = Number(b.dataset.vi) === task.varAns;
+      el.querySelectorAll('.option-btn[data-vi]').forEach(x => x.classList.remove('correct', 'wrong'));
+      b.classList.add(ok ? 'correct' : 'wrong');
+    }));
+    el.querySelectorAll('.token-btn[data-tok]').forEach(b => b.addEventListener('click', () => {
+      built += b.dataset.tok;
+      el.querySelector('#txt-built').textContent = built;
+    }));
+    el.querySelector('#txt-clear').addEventListener('click', () => {
+      built = '';
+      el.querySelector('#txt-built').textContent = '…';
+    });
+    el.querySelector('#txt-next').addEventListener('click', () => { textIdx++; renderTexte(el); });
+    el.querySelector('#txt-tip').addEventListener('click', () => {
+      el.querySelector('#txt-fb').innerHTML = `<div class="callout"><div class="callout-title">Tipp</div>${task.hint}</div>`;
+    });
+    el.querySelector('#txt-check').addEventListener('click', () => {
+      const rawBuilt = normalizeMathStr(built);
+      const solVal = parseFloat((el.querySelector('#txt-sol').value || '').replace(',', '.'));
+      const eqOk = rawBuilt === task.eqTarget;
+      const solOk = Math.abs(solVal - task.sol) < 0.1;
+      if (eqOk || solOk) {
+        addXP(20, 4, true);
+        el.querySelector('#txt-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Stark gemacht! +20 XP</div>Ansatz: <strong>${task.eqTarget}</strong> · Lösung: <strong>x = ${String(task.sol).replace('.', ',')}</strong></div>`;
+      } else {
+        addXP(0, 4, false);
+        el.querySelector('#txt-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Noch nicht ganz</div>${task.hint}</div>`;
+      }
+    });
+  }
+
+  /* =========================================================================
+     TAB 4: GEOMETRIE (QUIZ, KINO, HYBRID, THALES)
+     ========================================================================= */
+  let quizIdx = 0;
+  let kinoType = 'umkreis';
+  let kinoShape = 'spitz';
+  let kinoStep = 0;
+  let thalesDeg = 60;
+  let detIdx = 0;
+
+  const QUIZ_ITEMS = [
+    { q: 'Welche besondere Linie führt zum Umkreismittelpunkt M?', opts: ['Mittelsenkrechte', 'Winkelhalbierende', 'Seitenhalbierende', 'Höhe'], a: 0, exp: 'M hat von allen drei Eckpunkten denselben Abstand – das leisten die Mittelsenkrechten.' },
+    { q: 'Wo liegt der Inkreismittelpunkt W in einem stumpfwinkligen Dreieck?', opts: ['Immer innerhalb', 'Auf der längsten Seite', 'Immer außerhalb', 'In einer Ecke'], a: 0, exp: 'Sowohl Inkreismittelpunkt W als auch Schwerpunkt S liegen immer innerhalb des Dreiecks!' },
+    { q: 'Welcher Punkt balanciert einen dreieckigen Ecktisch auf einem einzigen Fuß?', opts: ['Schwerpunkt S', 'Umkreismittelpunkt M', 'Höhenschnittpunkt H', 'Inkreismittelpunkt W'], a: 0, exp: 'Der Schwerpunkt S ist der Schnittpunkt der drei Seitenhalbierenden.' },
+    { q: 'Wahr oder falsch: Im stumpfwinkligen Dreieck liegt der Höhenschnittpunkt H außerhalb.', opts: ['Wahr', 'Falsch'], a: 0, exp: 'Richtig! Genau wie M liegt auch H bei stumpfwinkligen Dreiecken außerhalb.' },
+    { q: 'Ein Rasensprenger soll von drei Bäumen gleich weit entfernt sein. Was konstruierst du?', opts: ['Umkreismittelpunkt M', 'Inkreismittelpunkt W', 'Schwerpunkt S', 'Höhenschnittpunkt H'], a: 0, exp: 'Gleicher Abstand zu drei Punkten = Umkreis (Mittelsenkrechten).' },
+    { q: 'Welche Linie halbiert einen Winkel im Dreieck und führt zum Inkreis W?', opts: ['Winkelhalbierende', 'Mittelsenkrechte', 'Seitenhalbierende', 'Höhe'], a: 0, exp: 'Die Winkelhalbierenden schneiden sich im Inkreismittelpunkt W.' }
+  ];
+
+  function renderGeometrie(el) {
+    el.innerHTML = `
+      <div class="subtabs">
+        <button class="subtab ${geoSub === 'quiz' ? 'active' : ''}" data-sub="quiz">Quiz & Begriffe</button>
+        <button class="subtab ${geoSub === 'kino' ? 'active' : ''}" data-sub="kino">Konstruktions-Kino</button>
+        <button class="subtab ${geoSub === 'hybrid' ? 'active' : ''}" data-sub="hybrid">Hybrid (Papier)</button>
+        <button class="subtab ${geoSub === 'thales' ? 'active' : ''}" data-sub="thales">Thales & Winkel</button>
+      </div>
+      <div id="geo-body"></div>
+    `;
+    el.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => { geoSub = b.dataset.sub; renderGeometrie(el); }));
+    const body = el.querySelector('#geo-body');
+    if (geoSub === 'quiz') renderGeoQuiz(body);
+    else if (geoSub === 'kino') renderGeoKino(body);
+    else if (geoSub === 'hybrid') renderGeoHybrid(body);
+    else renderGeoThales(body);
+  }
+
+  function renderGeoQuiz(body) {
+    const item = QUIZ_ITEMS[quizIdx % QUIZ_ITEMS.length];
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Verwechslungs-Drill (${(quizIdx % QUIZ_ITEMS.length) + 1}/${QUIZ_ITEMS.length})</span>
+          <button class="btn btn-sm" id="qz-next">Nächste Frage</button>
+        </div>
+        <p style="font-size:15.5px; font-weight:600; margin:10px 0;">${item.q}</p>
+        <div class="option-grid cols-2">
+          ${item.opts.map((o, i) => `<button class="option-btn" data-i="${i}">${o}</button>`).join('')}
+        </div>
+        <div id="qz-fb"></div>
+      </div>
+    `;
+    body.querySelector('#qz-next').addEventListener('click', () => { quizIdx++; renderGeoQuiz(body); });
+    body.querySelectorAll('.option-btn').forEach(b => b.addEventListener('click', () => {
+      const ok = Number(b.dataset.i) === item.a;
+      b.classList.add(ok ? 'correct' : 'wrong');
+      addXP(ok ? 10 : 0, 8, ok);
+      body.querySelector('#qz-fb').innerHTML = `<div class="callout ${ok ? 'callout-success' : 'callout-error'}"><div class="callout-title">${ok ? 'Richtig! +10 XP' : 'Knapp daneben'}</div>${item.exp}</div>`;
+    }));
+  }
+
+  function renderGeoKino(body) {
+    const shapes = {
+      spitz: { A: { x: 80, y: 210 }, B: { x: 310, y: 210 }, C: { x: 185, y: 70 } },
+      recht: { A: { x: 90, y: 210 }, B: { x: 300, y: 210 }, C: { x: 90, y: 75 } },
+      stumpf: { A: { x: 130, y: 210 }, B: { x: 310, y: 210 }, C: { x: 60, y: 95 } }
+    };
+    const { A, B, C } = shapes[kinoShape];
+    const M = Vec.circumcenter(A, B, C);
+    const W = Vec.incenter(A, B, C);
+    const S = Vec.centroid(A, B, C);
+    const H = Vec.orthocenter(A, B, C);
+    const rU = Vec.dist(M, A);
+    const footW = Vec.foot(W, A, B);
+    const rI = Vec.dist(W, footW);
+
+    const stepsMap = {
+      umkreis: [
+        'Start: Dreieck ABC zeichnen.',
+        'Mittelsenkrechte zu Seite AB konstruieren (Zirkelradius > AB/2).',
+        'Mittelsenkrechte zu Seite AC konstruieren → Schnittpunkt M.',
+        'Umkreis um M mit Radius r = MA ziehen (verläuft durch A, B, C!).'
+      ],
+      inkreis: [
+        'Start: Dreieck ABC zeichnen.',
+        'Winkelhalbierende wα und wβ konstruieren → Schnittpunkt W.',
+        'Lot von W auf Seite AB fällen → Berührpunkt (Radius r_i).',
+        'Inkreis um W mit Radius r_i ziehen (berührt alle 3 Seiten!).'
+      ],
+      schwerpunkt: [
+        'Start: Dreieck ABC zeichnen.',
+        'Seitenmitten M_c (von AB) und M_a (von BC) markieren.',
+        'Seitenhalbierende CM_c und AM_a ziehen → Schnittpunkt S.',
+        'Der Schwerpunkt S liegt immer innerhalb des Dreiecks!'
+      ],
+      hoehen: [
+        'Start: Dreieck ABC zeichnen.',
+        'Höhe h_c von C senkrecht auf (ggf. verlängerte) Seite AB zeichnen.',
+        'Höhe h_a von A senkrecht auf BC zeichnen → Schnittpunkt H.',
+        'Hinweis: Im stumpfwinkligen Dreieck liegt H außerhalb!'
+      ]
+    };
+    const steps = stepsMap[kinoType];
+    if (kinoStep >= steps.length) kinoStep = steps.length - 1;
+
+    let extra = '';
+    if (kinoType === 'umkreis') {
+      const mc = Vec.mid(A, B), ma = Vec.mid(A, C);
+      const pc = Vec.perp(Vec.norm(Vec.sub(B, A))), pa = Vec.perp(Vec.norm(Vec.sub(C, A)));
+      if (kinoStep >= 1) extra += `<line x1="${mc.x - pc.x * 130}" y1="${mc.y - pc.y * 130}" x2="${mc.x + pc.x * 130}" y2="${mc.y + pc.y * 130}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/>`;
+      if (kinoStep >= 2) extra += `<line x1="${ma.x - pa.x * 130}" y1="${ma.y - pa.y * 130}" x2="${ma.x + pa.x * 130}" y2="${ma.y + pa.y * 130}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="${M.x}" cy="${M.y}" r="5" fill="var(--error)"/><text x="${M.x + 8}" y="${M.y - 6}" font-size="13" font-weight="700" fill="var(--error)">M</text>`;
+      if (kinoStep >= 3) extra += `<circle cx="${M.x}" cy="${M.y}" r="${rU}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+    } else if (kinoType === 'inkreis') {
+      if (kinoStep >= 1) extra += `<line x1="${A.x}" y1="${A.y}" x2="${W.x}" y2="${W.y}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><line x1="${B.x}" y1="${B.y}" x2="${W.x}" y2="${W.y}" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5,4"/><circle cx="${W.x}" cy="${W.y}" r="5" fill="var(--error)"/><text x="${W.x + 8}" y="${W.y - 6}" font-size="13" font-weight="700" fill="var(--error)">W</text>`;
+      if (kinoStep >= 2) extra += `<line x1="${W.x}" y1="${W.y}" x2="${footW.x}" y2="${footW.y}" stroke="var(--error)" stroke-width="2"/>`;
+      if (kinoStep >= 3) extra += `<circle cx="${W.x}" cy="${W.y}" r="${rI}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+    } else if (kinoType === 'schwerpunkt') {
+      const Mc = Vec.mid(A, B), Ma = Vec.mid(B, C);
+      if (kinoStep >= 1) extra += `<circle cx="${Mc.x}" cy="${Mc.y}" r="4" fill="var(--ochre)"/><circle cx="${Ma.x}" cy="${Ma.y}" r="4" fill="var(--ochre)"/>`;
+      if (kinoStep >= 2) extra += `<line x1="${C.x}" y1="${C.y}" x2="${Mc.x}" y2="${Mc.y}" stroke="var(--ochre)" stroke-width="2"/><line x1="${A.x}" y1="${A.y}" x2="${Ma.x}" y2="${Ma.y}" stroke="var(--ochre)" stroke-width="2"/><circle cx="${S.x}" cy="${S.y}" r="5" fill="var(--error)"/><text x="${S.x + 8}" y="${S.y - 6}" font-size="13" font-weight="700" fill="var(--error)">S</text>`;
+    } else if (kinoType === 'hoehen') {
+      const fc = Vec.foot(C, A, B), fa = Vec.foot(A, B, C);
+      if (kinoStep >= 1) extra += `<line x1="${C.x}" y1="${C.y}" x2="${fc.x}" y2="${fc.y}" stroke="var(--ochre)" stroke-width="2"/>`;
+      if (kinoStep >= 2) extra += `<line x1="${A.x}" y1="${A.y}" x2="${fa.x}" y2="${fa.y}" stroke="var(--ochre)" stroke-width="2"/><circle cx="${H.x}" cy="${H.y}" r="5" fill="var(--error)"/><text x="${H.x + 8}" y="${H.y - 6}" font-size="13" font-weight="700" fill="var(--error)">H</text>`;
+    }
+
+    body.innerHTML = `
+      <div class="chips">
+        <button class="chip ${kinoType === 'umkreis' ? 'active' : ''}" data-kt="umkreis">Umkreis M</button>
+        <button class="chip ${kinoType === 'inkreis' ? 'active' : ''}" data-kt="inkreis">Inkreis W</button>
+        <button class="chip ${kinoType === 'schwerpunkt' ? 'active' : ''}" data-kt="schwerpunkt">Schwerpunkt S</button>
+        <button class="chip ${kinoType === 'hoehen' ? 'active' : ''}" data-kt="hoehen">Höhen H</button>
+      </div>
+      <div class="chips">
+        <button class="chip ${kinoShape === 'spitz' ? 'active' : ''}" data-ks="spitz">spitzwinklig</button>
+        <button class="chip ${kinoShape === 'recht' ? 'active' : ''}" data-ks="recht">rechtwinklig</button>
+        <button class="chip ${kinoShape === 'stumpf' ? 'active' : ''}" data-ks="stumpf">stumpfwinklig</button>
+      </div>
+      <div class="card">
+        <div class="svg-box">
+          <svg viewBox="0 0 380 270">
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+            ${extra}
+            <text x="${A.x - 14}" y="${A.y + 14}" font-size="13" font-weight="700" fill="var(--text)">A</text>
+            <text x="${B.x + 6}" y="${B.y + 14}" font-size="13" font-weight="700" fill="var(--text)">B</text>
+            <text x="${C.x - 4}" y="${C.y - 10}" font-size="13" font-weight="700" fill="var(--text)">C</text>
+          </svg>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${((kinoStep + 1) / steps.length) * 100}%"></div></div>
+        <p style="font-size:14px; font-weight:600; margin:8px 0;">Schritt ${kinoStep + 1}/${steps.length}: ${steps[kinoStep]}</p>
+        <div class="btn-row">
+          <button class="btn" id="kn-prev">← Zurück</button>
+          <button class="btn btn-primary" id="kn-next">Weiter →</button>
+        </div>
+      </div>
+    `;
+
+    body.querySelectorAll('.chip[data-kt]').forEach(c => c.addEventListener('click', () => { kinoType = c.dataset.kt; kinoStep = 0; renderGeoKino(body); }));
+    body.querySelectorAll('.chip[data-ks]').forEach(c => c.addEventListener('click', () => { kinoShape = c.dataset.ks; renderGeoKino(body); }));
+    body.querySelector('#kn-prev').addEventListener('click', () => { kinoStep = Math.max(0, kinoStep - 1); renderGeoKino(body); });
+    body.querySelector('#kn-next').addEventListener('click', () => { kinoStep = Math.min(steps.length - 1, kinoStep + 1); renderGeoKino(body); });
+  }
+
+  function renderGeoHybrid(body) {
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>Hybrid-Aufgabe: Thales-Dreieck auf Papier</span><span class="tag">S. 45 / S. 61</span></div>
+        <p style="font-size:14px;">Konstruiere ein rechtwinkliges Dreieck ABC mit <strong>c = 7 cm</strong>, <strong>γ = 90°</strong> und <strong>a = 4,2 cm</strong> mit echtem Zirkel und Geodreieck auf Papier.</p>
+        <div class="callout">
+          <div class="callout-title">5-Schritte-Checkliste</div>
+          1. Strecke AB = c = 7 cm zeichnen & Mitte M markieren.<br>
+          2. Thales-Halbkreis um M mit Radius 3,5 cm ziehen.<br>
+          3. Kreisbogen um B mit Radius a = 4,2 cm schneidet Halbkreis in C.<br>
+          4. C mit A und B verbinden.<br>
+          5. Kontrollmaße prüfen!
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="hy-check">Kontrollmaße einblenden</button>
+        </div>
+        <div id="hy-fb"></div>
+      </div>
+    `;
+    body.querySelector('#hy-check').addEventListener('click', () => {
+      const b = Math.sqrt(7 * 7 - 4.2 * 4.2).toFixed(1).replace('.', ',');
+      body.querySelector('#hy-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Kontrollmaße (±2 mm / ±2°)</div>Seite <strong>b ≈ ${b} cm</strong> · Winkel <strong>α ≈ 37°</strong> · Winkel <strong>β ≈ 53°</strong> · Eindeutig konstruierbar (1 Lösung).</div>`;
+      addXP(15, 9, true);
+    });
+  }
+
+  function renderGeoThales(body) {
+    const rad = (thalesDeg * Math.PI) / 180;
+    const M = { x: 190, y: 185 }, R = 120;
+    const A = { x: M.x - R, y: M.y }, B = { x: M.x + R, y: M.y };
+    const C = { x: M.x + R * Math.cos(Math.PI - rad), y: M.y - R * Math.sin(Math.PI - rad) };
+    const alpha = Math.round((180 - thalesDeg) / 2);
+    const beta = 90 - alpha;
+
+    body.innerHTML = `
+      <div class="card">
+        <div class="card-title"><span>Interaktiver Thales-Entdecker</span><span class="tag">S. 48, 61</span></div>
+        <p class="small muted">Ziehe den Regler, um Punkt C über dem Halbkreis zu bewegen:</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 380 220">
+            <path d="M ${A.x} ${A.y} A ${R} ${R} 0 0 1 ${B.x} ${B.y}" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="5,4"/>
+            <polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="2"/>
+            <line x1="${M.x}" y1="${M.y}" x2="${C.x}" y2="${C.y}" stroke="var(--ochre)" stroke-width="2"/>
+            <circle cx="${M.x}" cy="${M.y}" r="4" fill="var(--ochre)"/>
+            <circle cx="${C.x}" cy="${C.y}" r="5" fill="var(--accent)"/>
+            <text x="${A.x - 14}" y="${A.y + 16}" font-size="13" font-weight="700" fill="var(--text)">A</text>
+            <text x="${B.x + 6}" y="${B.y + 16}" font-size="13" font-weight="700" fill="var(--text)">B</text>
+            <text x="${M.x - 5}" y="${M.y + 18}" font-size="12" font-weight="700" fill="var(--ochre)">M</text>
+            <text x="${C.x - 5}" y="${C.y - 10}" font-size="13" font-weight="700" fill="var(--accent)">C (γ = 90°)</text>
+          </svg>
+        </div>
+        <input type="range" id="th-slider" min="25" max="155" value="${thalesDeg}" style="width:100%; accent-color:var(--accent);" />
+        <div style="display:flex; justify-content:space-around; margin-top:8px; font-weight:700; font-size:14px;">
+          <span>α = ${alpha}°</span>
+          <span style="color:var(--accent);">γ = 90°</span>
+          <span>β = ${beta}°</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Winkeldetektiv</span><button class="btn btn-sm" id="det-new">Neue Winkel</button></div>
+        <p style="font-size:14px;">Gegeben im Thaleskreis: <strong>α = ${[28, 34, 40, 52, 65][detIdx % 5]}°</strong>. Wie groß ist <strong>β</strong> und welche Begründung passt?</p>
+        <div class="math-input-wrap">
+          <input type="number" id="det-ans" class="math-input" placeholder="β in Grad" />
+          <button class="btn btn-primary" id="det-check">Prüfen</button>
+        </div>
+        <div id="det-fb"></div>
+      </div>
+    `;
+    body.querySelector('#th-slider').addEventListener('input', e => {
+      thalesDeg = Number(e.target.value);
+      renderGeoThales(body);
+    });
+    body.querySelector('#det-new').addEventListener('click', () => { detIdx++; renderGeoThales(body); });
+    body.querySelector('#det-check').addEventListener('click', () => {
+      const given = [28, 34, 40, 52, 65][detIdx % 5];
+      const val = Number(body.querySelector('#det-ans').value);
+      if (val === 90 - given) {
+        addXP(15, 11, true);
+        body.querySelector('#det-fb').innerHTML = `<div class="callout callout-success"><div class="callout-title">Richtig! +15 XP</div>Wegen Satz des Thales ist γ = 90°. Wegen Winkelsumme 180° gilt β = 180° − 90° − ${given}° = <strong>${90 - given}°</strong>.</div>`;
+      } else {
+        addXP(0, 11, false);
+        body.querySelector('#det-fb').innerHTML = `<div class="callout callout-error"><div class="callout-title">Nicht ganz</div>Tipp: γ ist 90° (Satz des Thales). Ziehe 90° und α von 180° ab.</div>`;
+      }
+    });
+  }
+
+  /* =========================================================================
+     TAB 5: KLAUSUR (SIMULATION)
+     ========================================================================= */
+  let klRunning = false;
+  let klMinutes = 30;
+  let klSecLeft = 0;
+  let klTimer = null;
+
+  function renderKlausur(el) {
+    if (!klRunning) {
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>Klassenarbeits-Simulation</span><span class="tag">Mix Algebra & Geometrie</span></div>
+          <p class="muted">Simuliere realistisch den Aufbau deiner Arbeit am 14.01.2027 (ca. 1/3 Gleichungen/Texte, 2/3 Geometrie).</p>
+          <div class="chips">
+            <button class="chip ${klMinutes === 15 ? 'active' : ''}" data-m="15">Kurz-Check (15 Min.)</button>
+            <button class="chip ${klMinutes === 30 ? 'active' : ''}" data-m="30">Halbe Arbeit (30 Min.)</button>
+            <button class="chip ${klMinutes === 45 ? 'active' : ''}" data-m="45">Volle Arbeit (45 Min.)</button>
+          </div>
+          <button class="btn btn-primary" id="kl-start">Simulation starten</button>
+        </div>
+      `;
+      el.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { klMinutes = Number(c.dataset.m); renderKlausur(el); }));
+      el.querySelector('#kl-start').addEventListener('click', () => {
+        klRunning = true;
+        klSecLeft = klMinutes * 60;
+        clearInterval(klTimer);
+        klTimer = setInterval(() => {
+          klSecLeft = Math.max(0, klSecLeft - 1);
+          const tEl = document.getElementById('kl-clock');
+          if (tEl) tEl.textContent = `${Math.floor(klSecLeft / 60)}:${String(klSecLeft % 60).padStart(2, '0')}`;
+          if (klSecLeft === 0) clearInterval(klTimer);
+        }, 1000);
+        renderKlausur(el);
+      });
+      return;
+    }
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Klausur läuft</span>
+          <span class="badge badge-accent mono" id="kl-clock">${Math.floor(klSecLeft / 60)}:${String(klSecLeft % 60).padStart(2, '0')}</span>
+        </div>
+        <div class="step-log">
+          <div class="step-row"><span>1. Löse: 4x − 6 = 2x + 10</span><span class="tag">Algebra</span></div>
+          <div class="step-row"><span>2. Löse: −2x + 3 &lt; 9 (inkl. Zeichenregel!)</span><span class="tag">Ungl.</span></div>
+          <div class="step-row"><span>3. Konstruiere Umkreis M eines spitzwinkligen Dreiecks (Papier)</span><span class="tag">Geo</span></div>
+          <div class="step-row"><span>4. Im Thaleskreis ist α = 35°. Bestimme β mit Begründung.</span><span class="tag">Thales</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="kl-stop">Beenden & Auswerten</button>
+        </div>
+      </div>
+    `;
+    el.querySelector('#kl-stop').addEventListener('click', () => {
+      clearInterval(klTimer);
+      klRunning = false;
+      addXP(30, 1, true);
+      renderKlausur(el);
+    });
+  }
+
+  /* =========================================================================
+     INIT
+     ========================================================================= */
+  document.getElementById('dark-toggle').addEventListener('click', () => {
+    state.dark = !state.dark;
+    saveState();
+  });
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.tab));
+  });
+
+  updateHeader();
+  render();
+})();
+</script>
+</body>
+</html>
